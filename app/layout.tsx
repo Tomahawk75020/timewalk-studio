@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Timewalk Studio — Création IA & Patrimoine | Studio Ferber Paris XX",
+  title: "Timewalk Studio | Création IA & Patrimoine | Studio Ferber Paris XX",
   description:
     "Faites dialoguer vos publics avec les grandes œuvres du patrimoine. Un studio complet, de l'idée à la diffusion, sécurisé par le Legal Data Space.",
 };
@@ -63,6 +63,20 @@ export default function RootLayout({
               </Link>
             </nav>
           </div>
+          <nav
+            aria-label="Menu mobile"
+            className="flex items-center justify-between border-t border-studio-paper/10 px-6 text-[11px] font-medium uppercase tracking-[0.12em] text-studio-paper/80 md:hidden"
+          >
+            <Link href="/studio" className="py-4 transition hover:text-studio-brass">
+              Le Studio
+            </Link>
+            <Link href="/droit-et-data" className="py-4 transition hover:text-studio-brass">
+              Droit &amp; Data
+            </Link>
+            <Link href="/contact" className="py-4 text-studio-brass">
+              Contact
+            </Link>
+          </nav>
         </header>
 
         <main className="flex-1">{children}</main>
@@ -74,7 +88,7 @@ export default function RootLayout({
                 Studio Ferber Paris XX
               </p>
               <p className="mt-1 text-xs text-studio-slate">
-                SAS Timewalk Studio — 6 rue Pierre Mouillard, 75020 Paris
+                SAS Timewalk Studio, 6 rue Pierre Mouillard, 75020 Paris
               </p>
             </div>
             <div className="flex items-center gap-6 text-[12px] uppercase tracking-[0.28em] text-studio-slate">
