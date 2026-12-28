@@ -16,10 +16,20 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const MENU = [
+  ["/demonstrateur", "Démonstrateur"],
+  ["/lyceens", "Espace Lycéens"],
+  ["/droit-et-data", "Droit & Data"],
+  ["/studio", "Le Studio"],
+];
+
 export const metadata: Metadata = {
-  title: "Timewalk Studio | Création IA & Patrimoine | Studio Ferber Paris XX",
+  title: {
+    default: "Timewalk Studio | Dialoguer avec les œuvres du patrimoine",
+    template: "%s | Timewalk Studio",
+  },
   description:
-    "Faites dialoguer vos publics avec les grandes œuvres du patrimoine. Un studio complet, de l'idée à la diffusion, sécurisé par le Legal Data Space.",
+    "Plateforme d’avatars et d’agents conversationnels fondés sur des textes du domaine public, avec des droits tracés.",
 };
 
 export default function RootLayout({
@@ -48,13 +58,15 @@ export default function RootLayout({
                 </span>
               </span>
             </Link>
-            <nav className="hidden md:flex items-center gap-8 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-paper/80">
-              <Link href="/studio" className="transition hover:text-studio-brass">
-                Le Studio
-              </Link>
-              <Link href="/droit-et-data" className="transition hover:text-studio-brass">
-                Droit &amp; Data
-              </Link>
+            <nav
+              aria-label="Menu principal"
+              className="hidden items-center gap-7 text-[12px] font-medium uppercase tracking-[0.14em] text-studio-paper/80 lg:flex"
+            >
+              {MENU.map(([href, nom]) => (
+                <Link key={href} href={href} className="transition hover:text-studio-brass">
+                  {nom}
+                </Link>
+              ))}
               <Link
                 href="/contact"
                 className="rounded-sm border border-studio-brass px-4 py-2 text-studio-brass transition hover:bg-studio-brass hover:text-studio-black"
@@ -65,24 +77,20 @@ export default function RootLayout({
           </div>
           <nav
             aria-label="Menu mobile"
-            className="flex items-center justify-between border-t border-studio-paper/10 px-6 text-[11px] font-medium uppercase tracking-[0.12em] text-studio-paper/80 md:hidden"
+            className="flex gap-6 overflow-x-auto whitespace-nowrap border-t border-studio-paper/10 px-6 text-[13px] font-medium text-studio-paper/85 lg:hidden"
           >
-            <Link href="/studio" className="py-4 transition hover:text-studio-brass">
-              Le Studio
-            </Link>
-            <Link href="/droit-et-data" className="py-4 transition hover:text-studio-brass">
-              Droit &amp; Data
-            </Link>
-            <Link href="/contact" className="py-4 text-studio-brass">
-              Contact
-            </Link>
+            {[...MENU, ["/contact", "Contact"]].map(([href, nom]) => (
+              <Link key={href} href={href} className="py-4 transition hover:text-studio-brass">
+                {nom}
+              </Link>
+            ))}
           </nav>
         </header>
 
         <main className="flex-1">{children}</main>
 
-        <footer className="border-t border-studio-brass/40 bg-studio-anthracite py-12 px-6">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <footer className="border-t border-studio-brass/40 bg-studio-anthracite py-12">
+          <div className="mx-auto flex max-w-6xl flex-col px-6 gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-[12px] font-medium uppercase tracking-[0.28em] text-studio-brass">
                 Studio Ferber Paris XX
@@ -91,7 +99,7 @@ export default function RootLayout({
                 SAS Timewalk Studio, 6 rue Pierre Mouillard, 75020 Paris
               </p>
             </div>
-            <div className="flex items-center gap-6 text-[12px] uppercase tracking-[0.28em] text-studio-slate">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px] text-studio-paper/75">
               <a
                 href="https://www.linkedin.com/company/timewalkstudio/"
                 target="_blank"
@@ -100,8 +108,9 @@ export default function RootLayout({
               >
                 LinkedIn
               </a>
-              <span className="text-studio-paper/30">|</span>
-              <span>Sécurisé Legal Data Space</span>
+              <Link href="/mentions-legales" className="transition hover:text-studio-paper">
+                Mentions légales
+              </Link>
             </div>
           </div>
         </footer>

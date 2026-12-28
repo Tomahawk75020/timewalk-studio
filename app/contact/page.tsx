@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Contact" };
+
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-20">

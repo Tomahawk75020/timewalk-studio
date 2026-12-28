@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Le Studio" };
 
 const METIERS = [
   {
@@ -9,9 +12,9 @@ const METIERS = [
   },
   {
     numero: "02",
-    titre: "Production de contenus & films IA",
+    titre: "Séquences animées, voix et musique",
     description:
-      "De l’intention créative à la livraison finale : scénarisation assistée, direction artistique, génération audio/vidéo (sous modèles Google) et montage. Des créations originales, sans plagiat ni copier-coller, prêtes pour le web, les événements et les réseaux.",
+      "Nous donnons une image et une voix aux personnages du catalogue avec les outils de Google : Veo pour l’animation, Nano Banana pour l’image, Lyria pour la musique. Chaque contenu généré porte une mention visible.",
   },
   {
     numero: "03",
@@ -23,7 +26,7 @@ const METIERS = [
     numero: "04",
     titre: "Pôle Valorisation & Distribution",
     description:
-      "Une œuvre n’a d’impact que lorsqu’elle rencontre son public. Nous vous accompagnons dans la diffusion (web, festivals, circuits éducatifs) et dans la structuration de vos modèles d’exploitation (abonnements, licences B2B, paiement à l’usage).",
+      "Nous vous accompagnons dans la diffusion (web, festivals, circuits éducatifs) et dans la structuration de vos modèles d’exploitation (abonnements, licences B2B, paiement à l’usage).",
   },
 ];
 

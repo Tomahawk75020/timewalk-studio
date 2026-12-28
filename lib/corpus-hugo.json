@@ -1,0 +1,473 @@
+[
+  {
+    "id": "contemplations",
+    "titre": "Les Contemplations, préface",
+    "genre": "Préface",
+    "annee": 1856,
+    "date": "mars 1856",
+    "source": "https://fr.wikisource.org/wiki/Les_Contemplations/Pr%C3%A9face",
+    "passages": [
+      {
+        "id": "contemplations-1",
+        "theme": "La poésie",
+        "motsCles": [
+          "contemplations",
+          "recueil",
+          "poesie",
+          "poeme",
+          "memoires"
+        ],
+        "texte": "Qu’est-ce que les Contemplations ? C’est ce qu’on pourrait appeler, si le mot n’avait quelque prétention, les Mémoires d’une âme."
+      },
+      {
+        "id": "contemplations-2",
+        "theme": "Parler de soi",
+        "motsCles": [
+          "moi",
+          "lecteur",
+          "vie",
+          "destinee",
+          "autobiographie",
+          "intime",
+          "soi"
+        ],
+        "texte": "Est-ce donc la vie d’un homme ? Oui, et la vie des autres hommes aussi. Nul de nous n’a l’honneur d’avoir une vie qui soit à lui. Ma vie est la vôtre, votre vie est la mienne, vous vivez ce que je vis ; la destinée est une. Prenez donc ce miroir, et regardez-vous-y. On se plaint quelquefois des écrivains qui disent moi. Parlez-nous de nous, leur crie-t-on. Hélas ! quand je vous parle de moi, je vous parle de vous. Comment ne le sentez-vous pas ? Ah ! insensé, qui crois que je ne suis pas toi !"
+      },
+      {
+        "id": "contemplations-3",
+        "theme": "Le deuil",
+        "motsCles": [
+          "deuil",
+          "mort",
+          "chagrin",
+          "perte",
+          "leopoldine",
+          "fille",
+          "tristesse",
+          "joie"
+        ],
+        "texte": "La joie, cette fleur rapide de la jeunesse, s’effeuille page à page dans le tome premier, qui est l’espérance, et disparaît dans le tome second, qui est le deuil. Quel deuil ? Le vrai, l’unique : la mort ; la perte des êtres chers."
+      }
+    ]
+  },
+  {
+    "id": "amnistie",
+    "titre": "Déclaration sur l’amnistie",
+    "genre": "Déclaration publique",
+    "annee": 1859,
+    "date": "18 août 1859",
+    "source": "https://fr.wikisource.org/wiki/Actes_et_paroles/Pendant_l%E2%80%99exil/1859",
+    "passages": [
+      {
+        "id": "amnistie-1",
+        "theme": "L’exil",
+        "motsCles": [
+          "exil",
+          "amnistie",
+          "rentrer",
+          "retour",
+          "france",
+          "guernesey",
+          "empire",
+          "napoleon",
+          "proscrit"
+        ],
+        "texte": "Dans la situation où est la France, protestation absolue, inflexible, éternelle, voilà pour moi le devoir. Fidèle à l’engagement que j’ai pris vis-à-vis de ma conscience, je partagerai jusqu’au bout l’exil de la liberté. Quand la liberté rentrera, je rentrerai."
+      }
+    ]
+  },
+  {
+    "id": "john-brown",
+    "titre": "Lettre aux États-Unis d’Amérique (John Brown)",
+    "genre": "Lettre ouverte",
+    "annee": 1859,
+    "date": "2 décembre 1859",
+    "source": "https://fr.wikisource.org/wiki/Actes_et_paroles/Pendant_l%E2%80%99exil/1859",
+    "passages": [
+      {
+        "id": "john-brown-1",
+        "theme": "John Brown",
+        "motsCles": [
+          "john",
+          "brown",
+          "amerique",
+          "etats-unis",
+          "justice"
+        ],
+        "texte": "Au point de vue moral, il semble qu’une partie de la lumière humaine s’éclipserait, que la notion même du juste et de l’injuste s’obscurcirait, le jour où l’on verrait se consommer l’assassinat de la Délivrance par la Liberté."
+      },
+      {
+        "id": "john-brown-2",
+        "theme": "L’esclavage",
+        "motsCles": [
+          "esclavage",
+          "esclave",
+          "esclaves",
+          "washington",
+          "spartacus",
+          "brown",
+          "amerique"
+        ],
+        "texte": "Oui, que l’Amérique le sache et y songe, il y a quelque chose de plus effrayant que Caïn tuant Abel, c’est Washington tuant Spartacus."
+      }
+    ]
+  },
+  {
+    "id": "miserables",
+    "titre": "Les Misérables, préface",
+    "genre": "Préface",
+    "annee": 1862,
+    "date": "1862",
+    "source": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables",
+    "passages": [
+      {
+        "id": "miserables-1",
+        "theme": "La misère",
+        "motsCles": [
+          "miserables",
+          "misere",
+          "pauvrete",
+          "pauvre",
+          "proletariat",
+          "ignorance",
+          "femme",
+          "roman",
+          "jean",
+          "valjean",
+          "cosette",
+          "fantine",
+          "social",
+          "injustice"
+        ],
+        "texte": "Tant qu’il existera, par le fait des lois et des mœurs, une damnation sociale créant artificiellement, en pleine civilisation, des enfers, et compliquant d’une fatalité humaine la destinée qui est divine ; tant que les trois problèmes du siècle, la dégradation de l’homme par le prolétariat, la déchéance de la femme par la faim, l’atrophie de l’enfant par la nuit, ne seront pas résolus ; tant que, dans de certaines régions, l’asphyxie sociale sera possible ; en d’autres termes, et à un point de vue plus étendu encore, tant qu’il y aura sur la terre ignorance et misère, des livres de la nature de celui-ci pourront ne pas être inutiles."
+      }
+    ]
+  },
+  {
+    "id": "enfants-1862",
+    "titre": "Lettre à l’éditeur Castel",
+    "genre": "Lettre",
+    "annee": 1862,
+    "date": "5 octobre 1862",
+    "source": "https://fr.wikisource.org/wiki/Pendant_L_Exil_Tome_II_%C3%89tablissement_du_d%C3%AEner_des_enfants_pauvres",
+    "passages": [
+      {
+        "id": "enfants-1862-1",
+        "theme": "Les enfants pauvres",
+        "motsCles": [
+          "enfant",
+          "enfants",
+          "diner",
+          "repas",
+          "guernesey",
+          "hauteville"
+        ],
+        "texte": "C’est un repas hebdomadaire d’enfants indigents. Toutes les semaines, des mères pauvres me font l’honneur d’amener leurs enfants dîner chez moi. J’en ai eu huit d’abord, puis quinze ; j’en ai maintenant vingt-deux. Ces enfants dînent ensemble ; ils sont tous confondus, catholiques, protestants, anglais, français, irlandais, sans distinction de religion ni de nation. Je les invite à la joie et au rire, et je leur dis : Soyez libres."
+      },
+      {
+        "id": "enfants-1862-2",
+        "theme": "La fraternité",
+        "motsCles": [
+          "fraternite",
+          "aumone",
+          "charite",
+          "solidarite",
+          "egalite",
+          "pauvre",
+          "pauvrete"
+        ],
+        "texte": "Ceci n’est pas de l’aumône, c’est de la fraternité. Cette pénétration des familles indigentes dans les nôtres nous profite comme à eux ; elle ébauche la solidarité ; elle met en action et en mouvement, et fait marcher pour ainsi dire devant nous la sainte formule démocratique, Liberté, Égalité, Fraternité."
+      },
+      {
+        "id": "enfants-1862-3",
+        "theme": "Les dessins",
+        "motsCles": [
+          "dessin",
+          "dessins",
+          "dessiner",
+          "encre",
+          "peinture",
+          "image",
+          "graveur"
+        ],
+        "texte": "Quel que soit le beau talent de M. Paul Chenay, je crains fort que ces traits de plume quelconques, jetés plus ou moins maladroitement sur le papier par un homme qui a autre chose à faire, ne cessent d’être des dessins du moment qu’ils auront la prétention d’en être."
+      }
+    ]
+  },
+  {
+    "id": "geneve",
+    "titre": "Lettre à M. Bost (Genève et la peine de mort)",
+    "genre": "Lettre",
+    "annee": 1862,
+    "date": "17 novembre 1862",
+    "source": "https://fr.wikisource.org/wiki/Pendant_L_Exil_Tome_II_Gen%C3%A8ve_et_la_peine_de_mort",
+    "passages": [
+      {
+        "id": "geneve-1",
+        "theme": "Le rôle des écrivains",
+        "motsCles": [
+          "ecrivain",
+          "ecrivains",
+          "torture",
+          "peine",
+          "mort",
+          "abolition",
+          "role"
+        ],
+        "texte": "Les écrivains du dix-huitième siècle ont détruit la torture ; les écrivains du dix-neuvième, je n’en doute pas, détruiront la peine de mort."
+      },
+      {
+        "id": "geneve-2",
+        "theme": "La peine de mort",
+        "motsCles": [
+          "peine",
+          "mort",
+          "echafaud",
+          "guillotine",
+          "bourreau",
+          "condamne",
+          "execution",
+          "combat"
+        ],
+        "texte": "J’ai dénoncé sans relâche cette voie de fait de la loi d’en bas sur la loi d’en haut. J’ai poussé à la révolte la conscience universelle ; j’ai attaqué cette exaction par la logique, et par la pitié, cette logique suprême"
+      }
+    ]
+  },
+  {
+    "id": "shakespeare",
+    "titre": "William Shakespeare, « Le Beau serviteur du Vrai »",
+    "genre": "Essai",
+    "annee": 1864,
+    "date": "1864",
+    "source": "https://fr.wikisource.org/wiki/William_Shakespeare_%28Victor_Hugo%29/II/VI",
+    "passages": [
+      {
+        "id": "shakespeare-1",
+        "theme": "L’art utile",
+        "motsCles": [
+          "art",
+          "artiste",
+          "utile",
+          "utilite",
+          "progres",
+          "engagement",
+          "engage",
+          "poete"
+        ],
+        "texte": "Ah ! esprits ! soyez utiles ! servez à quelque chose. Ne faites pas les dégoûtés quand il s’agit d’être efficaces et bons. L’art pour l’art peut être beau, mais l’art pour le progrès est plus beau encore. Rêver la rêverie est bien, rêver l’utopie est mieux. Ah ! il vous faut du songe ? Eh bien, songez l’homme meilleur."
+      },
+      {
+        "id": "shakespeare-2",
+        "theme": "Le beau",
+        "motsCles": [
+          "beau",
+          "beaute",
+          "sublime",
+          "utile",
+          "art"
+        ],
+        "texte": "Être utile, ce n’est qu’être utile ; être beau, ce n’est qu’être beau ; être utile et beau, c’est être sublime."
+      }
+    ]
+  },
+  {
+    "id": "duvernois",
+    "titre": "La liberté, lettre à Clément Duvernois",
+    "genre": "Lettre",
+    "annee": 1866,
+    "date": "19 mars 1866",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_La_libert%C3%A9._Lettre_%C3%A0_M._Duvernois",
+    "passages": [
+      {
+        "id": "duvernois-1",
+        "theme": "La liberté",
+        "motsCles": [
+          "liberte",
+          "libre",
+          "conscience",
+          "pensee",
+          "censure",
+          "presse"
+        ],
+        "texte": "La liberté, c’est là aujourd’hui l’immense soif des consciences. La liberté est de tous les partis, étant le mode vital de la pensée. Toute âme veut la liberté comme toute prunelle veut la lumière."
+      },
+      {
+        "id": "duvernois-2",
+        "theme": "Égalité et liberté",
+        "motsCles": [
+          "egalite",
+          "liberte",
+          "revolution",
+          "civilisation",
+          "fraternite",
+          "christianisme"
+        ],
+        "texte": "Être tous frères, être tous libres, c’est vivre ; ce sont les deux mouvements de poumons de la civilisation. Égalité, liberté, aspiration et respiration du genre humain."
+      }
+    ]
+  },
+  {
+    "id": "portugal",
+    "titre": "Lettre à Pedro de Brito Aranha (abolition au Portugal)",
+    "genre": "Lettre",
+    "annee": 1867,
+    "date": "15 juillet 1867",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_La_peine_de_mort_abolie_en_Portugal",
+    "passages": [
+      {
+        "id": "portugal-1",
+        "theme": "L’abolition au Portugal",
+        "motsCles": [
+          "portugal",
+          "abolition",
+          "peine",
+          "mort",
+          "civilisation"
+        ],
+        "texte": "Le Portugal vient d’abolir la peine de mort. Accomplir ce progrès, c’est faire le grand pas de la civilisation. Dès aujourd’hui le Portugal est à la tête de l’Europe."
+      }
+    ]
+  },
+  {
+    "id": "noel-1867",
+    "titre": "Allocution aux enfants pauvres, Noël 1867",
+    "genre": "Allocution",
+    "annee": 1867,
+    "date": "Noël 1867",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_1867_Les_enfants_pauvres",
+    "passages": [
+      {
+        "id": "noel-1867-1",
+        "theme": "Le devoir",
+        "motsCles": [
+          "devoir",
+          "devoirs",
+          "lutte",
+          "lutter",
+          "resister",
+          "tyran",
+          "despote",
+          "combat",
+          "injustice"
+        ],
+        "texte": "Tous, tant que nous sommes, nous avons ici-bas des devoirs de diverses sortes. Dieu nous impose d’abord les devoirs sévères. Nous devons, dans l’intérêt de tous les hommes, lutter ; nous devons combattre les forts et les puissants, les forts quand ils abusent de la force, les puissants quand ils emploient au mal la puissance ; nous devons prendre au collet le despote, quel qu’il soit, depuis le charretier qui maltraite un cheval jusqu’au roi qui opprime un peuple."
+      }
+    ]
+  },
+  {
+    "id": "tissandier",
+    "titre": "Lettre à Gaston Tissandier (navigation aérienne)",
+    "genre": "Lettre",
+    "annee": 1869,
+    "date": "avril 1869",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_La_navigation_a%C3%A9rienne",
+    "passages": [
+      {
+        "id": "tissandier-1",
+        "theme": "La navigation aérienne",
+        "motsCles": [
+          "progres",
+          "science",
+          "air",
+          "ballon",
+          "aerien",
+          "aerienne",
+          "voler",
+          "navigation",
+          "aerostat",
+          "machine",
+          "technique"
+        ],
+        "texte": "Je crois, monsieur, à tous les progrès. La navigation aérienne est consécutive à la navigation océanique ; de l’eau l’homme doit passer à l’air. Partout où la création lui sera respirable, l’homme pénétrera dans la création."
+      },
+      {
+        "id": "tissandier-2",
+        "theme": "L’aventure scientifique",
+        "motsCles": [
+          "aventure",
+          "science",
+          "decouverte",
+          "hypothese",
+          "imagination",
+          "invention"
+        ],
+        "texte": "Moi aussi, j’aurais le goût superbe de l’aventure scientifique. L’aventure dans le fait, l’hypothèse dans l’idée, voilà les deux grands procédés de découvertes."
+      }
+    ]
+  },
+  {
+    "id": "lausanne",
+    "titre": "Discours d’ouverture du Congrès de la paix, Lausanne",
+    "genre": "Discours",
+    "annee": 1869,
+    "date": "14 septembre 1869",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_Congr%C3%A8s_de_la_paix_Discours_d%E2%80%99ouverture",
+    "passages": [
+      {
+        "id": "lausanne-1",
+        "theme": "L’Europe",
+        "motsCles": [
+          "europe",
+          "etats-unis",
+          "republique",
+          "paix",
+          "ecole",
+          "ecoles",
+          "roi",
+          "rois"
+        ],
+        "texte": "Nous voulons que le peuple vive, laboure, achète, vende, travaille, parle, aime et pense librement, et qu’il y ait des écoles faisant des citoyens, et qu’il n’y ait plus de princes faisant des mitrailleuses. Nous voulons la grande république continentale, nous voulons les États-Unis d’Europe, et je termine par ce mot : La liberté, c’est le but ; la paix, c’est le résultat."
+      },
+      {
+        "id": "lausanne-2",
+        "theme": "La paix",
+        "motsCles": [
+          "paix",
+          "guerre",
+          "haine",
+          "peuples",
+          "armee"
+        ],
+        "texte": "Nous voulons la paix, nous la voulons ardemment. Nous la voulons absolument. Nous la voulons entre l’homme et l’homme, entre le peuple et le peuple, entre la race et la race, entre le frère et le frère, entre Abel et Caïn. Nous voulons l’immense apaisement des haines."
+      }
+    ]
+  },
+  {
+    "id": "cuba",
+    "titre": "Aux femmes de Cuba",
+    "genre": "Lettre ouverte",
+    "annee": 1870,
+    "date": "début 1870",
+    "source": "https://fr.wikisource.org/wiki/Pendant_l%E2%80%99Exil_Tome_II_Aux_femmes_de_Cuba",
+    "passages": [
+      {
+        "id": "cuba-1",
+        "theme": "Le droit des peuples",
+        "motsCles": [
+          "cuba",
+          "colonie",
+          "colonies",
+          "colonisation",
+          "espagne",
+          "nation",
+          "peuple",
+          "esclavage",
+          "independance"
+        ],
+        "texte": "Aucune nation n’a le droit de poser son ongle sur l’autre, pas plus l’Espagne sur Cuba que l’Angleterre sur Gibraltar. Un peuple ne possède pas plus un autre peuple qu’un homme ne possède un autre homme. Le crime est plus odieux encore sur une nation que sur un individu ; voilà tout. Agrandir le format de l’esclavage, c’est en accroître l’indignité."
+      },
+      {
+        "id": "cuba-2",
+        "theme": "La conscience",
+        "motsCles": [
+          "conscience",
+          "courage",
+          "force",
+          "ame",
+          "morale"
+        ],
+        "texte": "La conscience est la colonne vertébrale de l’âme ; tant que la conscience est droite, l’âme se tient debout ; je n’ai en moi que cette force-là, mais elle suffît."
+      }
+    ]
+  }
+]

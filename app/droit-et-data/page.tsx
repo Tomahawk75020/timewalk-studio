@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Droit & Data" };
+
 const ETAPES = [
   {
     numero: "01",
@@ -20,7 +25,7 @@ const ETAPES = [
     numero: "04",
     titre: "Accord préalable & traçabilité",
     texte:
-      "Archivage des autorisations et journalisation des interactions en conformité avec l’AI Act (art. 53).",
+      "Archivage des autorisations, journal des interactions et information du public qu’il dialogue avec un système d’IA (AI Act, art. 50).",
   },
 ];
 
@@ -32,7 +37,7 @@ export default function DroitEtDataPage() {
           Droit, Souveraineté &amp; Traçabilité
         </p>
         <h1 className="font-serif text-[44px] leading-[1.08] md:text-[56px] md:leading-[60px] text-studio-paper">
-          Une création IA par conception responsable.
+          Savoir d’où vient chaque réponse.
         </h1>
         <p className="mt-6 text-[16px] leading-[26px] text-studio-paper/80">
           Nous construisons avec le{" "}
@@ -67,6 +72,12 @@ export default function DroitEtDataPage() {
             </div>
           ))}
         </div>
+        <Link
+          href="/demonstrateur"
+          className="mt-12 inline-block bg-studio-brass px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-studio-black transition hover:bg-studio-paper"
+        >
+          Essayer ces quatre étapes
+        </Link>
       </div>
     </section>
   );
