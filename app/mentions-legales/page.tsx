@@ -10,9 +10,13 @@ const A_COMPLETER = "À compléter avant l’ouverture au public";
 const LIGNES = [
   ["Éditeur", "Timewalk Studio, société par actions simplifiée"],
   ["Siège social", "6 rue Pierre Mouillard, 75020 Paris"],
-  ["Capital social", A_COMPLETER],
-  ["Immatriculation (RCS)", A_COMPLETER],
-  ["Directeur de la publication", A_COMPLETER],
+  ["Capital social de Timewalk Studio", A_COMPLETER],
+  ["Immatriculation de Timewalk Studio (RCS)", A_COMPLETER],
+  [
+    "Présidente",
+    "TSA Conseils (Tomahawk.legal), société par actions simplifiée unipersonnelle au capital social de 471 420,70 €, dont le siège social est situé 34 rue de la Justice, 75020 Paris, immatriculée au Registre du commerce et des sociétés de Paris sous le numéro 951 788 306, représentée par M. Thomas Saint-Aubin, en qualité de président",
+  ],
+  ["Directeur de la publication", "M. Thomas Saint-Aubin"],
   ["Contact", "contact@timewalk.studio"],
   ["Hébergeur", "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis"],
 ];
