@@ -11,7 +11,7 @@ Site et démonstrateur de Timewalk Studio (Next.js 15, React 19, Tailwind CSS 4)
 - `app/contact/page.tsx` : page Contact
 - `app/demonstrateur/page.tsx` : démonstrateur Legal Creative X
 - `app/lyceens/page.tsx` : Espace Lycéens
-- `app/mentions-legales/page.tsx` : mentions légales, capital et RCS à compléter
+- `app/mentions-legales/page.tsx` : mentions légales, numéro RCS à ajouter
 - `app/globals.css` : couleurs et typographies
 
 Le dossier `app/` et ses sous-dossiers sont indispensables. Si les fichiers sont

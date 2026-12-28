@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-const A_COMPLETER = "À compléter avant l’ouverture au public";
+const EN_COURS = "En cours d’immatriculation au RCS de Paris";
 
 const LIGNES = [
   ["Éditeur", "Timewalk Studio, société par actions simplifiée"],
   ["Siège social", "6 rue Pierre Mouillard, 75020 Paris"],
-  ["Capital social de Timewalk Studio", A_COMPLETER],
-  ["Immatriculation de Timewalk Studio (RCS)", A_COMPLETER],
+  ["Capital social de Timewalk Studio", "100 €"],
+  ["Immatriculation de Timewalk Studio (RCS)", EN_COURS],
   [
     "Présidente",
     "TSA Conseils (Tomahawk.legal), société par actions simplifiée unipersonnelle au capital social de 471 420,70 €, dont le siège social est situé 34 rue de la Justice, 75020 Paris, immatriculée au Registre du commerce et des sociétés de Paris sous le numéro 951 788 306, représentée par M. Thomas Saint-Aubin, en qualité de président",
@@ -31,7 +31,7 @@ export default function MentionsPage() {
         {LIGNES.map(([nom, valeur]) => (
           <div key={nom} className="grid gap-1 py-4 sm:grid-cols-[240px_1fr]">
             <dt className="text-studio-slate">{nom}</dt>
-            <dd className={valeur === A_COMPLETER ? "text-studio-brass" : ""}>{valeur}</dd>
+            <dd className={valeur === EN_COURS ? "text-studio-brass" : ""}>{valeur}</dd>
           </div>
         ))}
       </dl>
