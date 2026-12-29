@@ -19,6 +19,9 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 
 - `lib/site.ts` : films, dates de l'Academy (`SESSIONS`), tarif, menu
 - `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
+- `components/Points.tsx` : les portraits en points de l’accueil ; `public/portraits/points.webp` suit
+  l’ordre de `lib/collection.ts` (5 colonnes sur 5 rangs), à refaire si une figure change de place
+- `components/Eventail.tsx` : les métiers en panneaux inclinés
 - `lib/annonces.ts` : les annonces, une page par entrée ; images dans `public/annonces`
 - `lib/actu.ts` : les articles de la rubrique Actu Tech ; images de partage dans
   `public/actu-tech`

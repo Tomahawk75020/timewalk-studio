@@ -2,6 +2,7 @@ import Link from "next/link";
 import Boucle from "../components/Boucle";
 import CartesAnnonces from "../components/CartesAnnonces";
 import Ecrire from "../components/Ecrire";
+import Eventail, { type Volet } from "../components/Eventail";
 import Film from "../components/Film";
 import Remontee from "../components/Remontee";
 import Reseaux from "../components/Reseaux";
@@ -13,31 +14,12 @@ import { FIGURES } from "../lib/collection";
 import { LISTE_PROJETS } from "../lib/projets";
 import { FILMS, SESSIONS, TARIF } from "../lib/site";
 
-const METIERS = [
-  {
-    video: "metier-avatars",
-    scene: "Napoléon parle dans son bureau, un secrétaire écrit derrière lui",
-    titre: "Avatars 2D et 3D",
-    texte: "Des personnages réalistes qui parlent, écoutent et répondent. Figures historiques, experts ou personnages inventés.",
-  },
-  {
-    video: "metier-effets",
-    scene: "Une ombre sur un mur devient un homme qui s’éloigne dans la rue",
-    titre: "Films et effets créés avec l’IA",
-    texte: "Écriture, direction artistique, génération des images, voix, montage : nous tenons toute la chaîne.",
-  },
-  {
-    video: "metier-immersif",
-    scene: "Traversée d’un récif de coraux",
-    titre: "Expériences immersives",
-    texte: "Réalité virtuelle et hologrammes, en partenariat avec l’Institut Arts et Métiers de Laval (ENSAM).",
-  },
-  {
-    video: "",
-    scene: "",
-    titre: "Droits et partage de la valeur",
-    texte: "Nous vérifions les droits de chaque œuvre et fixons par écrit la part de chaque contributeur.",
-  },
+const METIERS: Volet[] = [
+  { titre: "Films et effets", texte: "Écriture, direction artistique, génération des images, voix, montage : nous tenons toute la chaîne.", href: "/films", lien: "Voir les films", image: "/films/metier-effets.jpg", video: "metier-effets" },
+  { titre: "Avatars 2D et 3D", texte: "Des personnages réalistes qui parlent, écoutent et répondent. Figures historiques, experts ou personnages inventés.", href: "/innovation/avatars-realistes", lien: "Comprendre la démarche", image: "/films/metier-avatars.jpg", video: "metier-avatars" },
+  { titre: "Expériences immersives", texte: "Réalité virtuelle et hologrammes, en partenariat avec l’Institut Arts et Métiers de Laval (ENSAM).", href: "/contact?sujet=production", lien: "Imaginer une expérience", image: "/films/metier-immersif.jpg", video: "metier-immersif" },
+  { titre: "Formation", texte: "La Timewalk Academy accueille lycéens, étudiants et professionnels pour réaliser un premier film.", href: "/academy", lien: "Voir l’Academy", image: "/films/academy-facade.jpg" },
+  { titre: "Droits et partage de la valeur", texte: "Nous vérifions les droits de chaque œuvre et fixons par écrit la part de chaque contributeur.", href: "/innovation/legal-creative-x", lien: "Voir Legal Creative X", image: "/portraits/balzac.jpg" },
 ];
 
 const ETAPES = [
@@ -49,10 +31,9 @@ const ETAPES = [
 
 export default function HomePage() {
   return (
-    <>
-      <section className="ouverture cadre">
-        <div className="mots">
-          <h1 className="t1">Remonter le temps, et parler avec celles et ceux qui l’ont vécu</h1>
+    <div className="accueil">
+      <Remontee escales={FIGURES.map(({ id, nom, an, dates, role }) => ({ id, nom, an, dates, role }))}>
+          <h1 className="t0">Remonter le temps, et parler avec celles et ceux qui l’ont vécu</h1>
           <p className="chapo">
             Timewalk est un studio de création IA installé au Studio Ferber, à
             Paris. Nous réalisons des films et nous préparons vingt-trois avatars
@@ -71,9 +52,7 @@ export default function HomePage() {
             Le démonstrateur répond par écrit et cite treize textes de Hugo mot
             pour mot. Les avatars ne sont pas encore en ligne.
           </p>
-        </div>
-        <Remontee escales={FIGURES.map(({ id, nom, an, dates, role }) => ({ id, nom, an, dates, role }))} />
-      </section>
+      </Remontee>
 
       <section id="expertise" className="clair bloc scroll-mt-16" aria-labelledby="t-expertise">
         <div className="cadre">
@@ -83,16 +62,9 @@ export default function HomePage() {
             producteurs, des juristes et des créatifs. Un même projet passe entre
             leurs mains, de l’idée au contrat de diffusion.
           </p>
-          <ul className="metiers mt-16">
-            {METIERS.map((m) => (
-              <li key={m.titre}>
-                {m.video ? <Boucle nom={m.video} texte={m.scene} /> : <Visuel slug="legal-creative-x" />}
-                <h3 className="t2 mt-6">{m.titre}</h3>
-                <p className="corps mt-3">{m.texte}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="petit mt-10">Vidéos réalisées avec l’IA par Timewalk.</p>
+        </div>
+        <Eventail volets={METIERS} />
+        <div className="cadre">
           <div className="invite">
             <p className="t2">Un projet en tête ?</p>
             <p className="corps">Décrivez-le en quelques lignes. Nous répondons avec une première approche et un devis.</p>
@@ -249,6 +221,6 @@ export default function HomePage() {
           <Ecrire nom="ouverture" />
         </div>
       </section>
-    </>
+    </div>
   );
 }

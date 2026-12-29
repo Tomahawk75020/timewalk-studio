@@ -155,7 +155,7 @@ export default function AcademyPage() {
         </div>
       </section>
 
-      <section id="inscription" className="clair bloc scroll-mt-16 border-t border-studio-black/20" aria-labelledby="t-inscription">
+      <section id="inscription" className="clair bloc scroll-mt-16" aria-labelledby="t-inscription">
         <div className="cadre duo">
           <div className="grid content-start gap-6">
             <h2 id="t-inscription" className="t1">Demander une place</h2>

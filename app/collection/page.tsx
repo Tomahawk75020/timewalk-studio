@@ -107,7 +107,7 @@ export default function CollectionPage() {
           </Link>
         </div>
       </section>
-      <section id="liste" className="clair bloc border-t border-studio-black/20" aria-labelledby="t-abo">
+      <section id="liste" className="clair bloc" aria-labelledby="t-abo">
         <div className="cadre duo">
           <div className="grid content-start gap-6">
             <h2 id="t-abo" className="t2">Rejoindre la liste d’ouverture</h2>

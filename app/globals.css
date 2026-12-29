@@ -97,21 +97,72 @@
     .entete nav a.appel:hover { background: transparent; color: var(--papier); border-color: var(--laiton); }
   }
 
+  /* La pente du monogramme : 0,27 de large pour 1 de haut. Elle incline les panneaux et les bords des sections claires. */
+  .clair.bloc { --biais: clamp(26px, 5vw, 80px); padding-block: calc(clamp(64px, 9vw, 120px) + var(--biais)); clip-path: polygon(0 var(--biais), 100% 0, 100% calc(100% - var(--biais)), 0 100%); }
+
   /* Accueil : la remontée dans le temps */
-  .ouverture { display: grid; gap: 40px 72px; padding-block: 36px 56px; }
-  .ouverture .mots { display: grid; gap: 26px; align-content: center; justify-items: start; }
-  @media (min-width: 1000px) { .ouverture { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); min-height: min(820px, 100vh - 73px); align-items: center; } }
-  .remontee { display: grid; gap: 14px; min-width: 0; }
-  .cadran { position: relative; display: block; overflow: hidden; background: var(--encre2); aspect-ratio: 1; }
-  @media (min-width: 1000px) { .cadran { aspect-ratio: auto; height: min(560px, 100vh - 300px); min-height: 380px; } }
-  .cadran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.06); }
-  .cadran .arrive { animation: arrivee 0.9s cubic-bezier(0.4, 0, 0.2, 1) both; }
-  .cadran .balai { position: absolute; inset-block: 0; left: 0; width: 2px; background: var(--laiton); opacity: 0; animation: balai 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
-  .cadran::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(#0e0f1200, #0e0f12d9); }
-  .compteur { position: absolute; z-index: 1; left: 22px; bottom: 12px; font-family: var(--titre); font-size: clamp(64px, 9vw, 116px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  @keyframes arrivee { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @keyframes balai { from { left: 0; opacity: 1; } 95% { opacity: 1; } to { left: 100%; opacity: 0; } }
-  .legende { min-height: 82px; }
+  .t0 { font-family: var(--titre); font-weight: 400; text-wrap: balance; font-size: clamp(44px, 6vw, 92px); line-height: 0.99; letter-spacing: -0.02em; }
+  .accueil .bloc .t1 { font-size: clamp(42px, 5.6vw, 80px); line-height: 1.02; }
+  .remontee { position: relative; overflow: hidden; }
+  .remontee .mots { display: grid; gap: 26px; justify-items: start; position: relative; }
+  .remontee .mots .chapo { max-width: 32em; }
+  .remontee .mots .petit { max-width: 34em; }
+  .scene { position: relative; height: 112vw; max-height: 640px; }
+  .scene > img { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; filter: grayscale(1) contrast(1.06); opacity: 0.35; -webkit-mask: radial-gradient(closest-side, #000 40%, transparent); mask: radial-gradient(closest-side, #000 40%, transparent); }
+  .points { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .millesime { position: absolute; right: 0; left: 0; bottom: 4%; text-align: center; font-family: var(--titre); font-size: 44vw; line-height: 0.8; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1px #c8a96ab3; }
+  .scene::after { content: ""; position: absolute; inset: 72% 0 0; background: linear-gradient(#0e0f1200, #0e0f12e6 70%); }
+  .remontee > .cadre { position: relative; padding-block: 12px 48px; display: grid; gap: 36px; }
+  .frise { display: grid; gap: 14px; }
+  .remontee .frise { order: -1; }
+  .legende { display: grid; gap: 4px; min-height: 92px; align-content: end; }
+  .legende a:hover { text-decoration: underline; text-decoration-color: var(--laiton); text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  @media (min-width: 1000px) {
+    .remontee, .remontee > .cadre { min-height: clamp(620px, 100vh - 73px, 980px); }
+    .t0 { font-size: clamp(44px, min(6vw, 10.4vh), 92px); }
+    .scene { position: absolute; inset: 0; height: auto; max-height: none; }
+    .scene > img { left: 46%; right: 0; }
+    .millesime { left: auto; right: 3vw; bottom: 19%; font-size: clamp(260px, 30vw, 520px); -webkit-text-stroke-width: 1.5px; }
+    .remontee > .cadre { grid-template-rows: 1fr auto; padding-block: 24px 30px; pointer-events: none; }
+    .remontee .mots { align-content: center; max-width: 47%; }
+    .remontee .frise { order: 0; }
+    .remontee .mots > *, .frise > * { pointer-events: auto; }
+    .legende { position: absolute; right: 0; bottom: 88px; width: 48%; min-height: 0; justify-items: end; text-align: right; }
+    .legende .t2 { font-size: 44px; line-height: 1; }
+  }
+  @media (min-width: 1000px) and (max-height: 820px) {
+    .remontee .mots { gap: 18px; }
+    .remontee .mots .chapo { font-size: 17px; }
+    .remontee > .cadre { gap: 18px; padding-block: 16px 20px; }
+  }
+
+  /* Accueil : les métiers en panneaux inclinés */
+  .eventail { --k: 0px; margin-top: 64px; }
+  .eventail ul { background: var(--encre); display: grid; gap: 6px; padding-block: 10px; border-block: 3px solid var(--laiton); box-shadow: inset 0 6px 0 var(--papier), inset 0 -6px 0 var(--papier); color: var(--papier); overflow: hidden; }
+  .eventail li { position: relative; overflow: hidden; min-height: 300px; display: flex; align-items: end; }
+  .eventail li > img, .eventail video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .eventail li > img { object-position: 25% 25%; }
+  .eventail li:last-child > img { filter: grayscale(1); }
+  .eventail li::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(#0e0f1200, #0e0f12e6 75%); }
+  .eventail li > div { position: relative; z-index: 1; padding: 28px 24px; }
+  .detail { display: grid; gap: 14px; justify-items: start; margin-top: 12px; max-width: 26em; }
+  .eventail > .petit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 18px; }
+  .eventail > .petit button { cursor: pointer; }
+  @media (min-width: 1000px) {
+    .eventail { --k: 150px; }
+    .eventail ul { display: flex; gap: 0; height: 580px; }
+    .eventail li { flex: 1 1 0; min-width: 0; min-height: 0; margin-left: calc(9px - var(--k)); clip-path: polygon(0 0, calc(100% - var(--k)) 0, 100% 100%, var(--k) 100%); transition: flex-grow 0.7s cubic-bezier(0.2, 0, 0.1, 1); }
+    .eventail li:first-child { margin-left: 0; clip-path: polygon(0 0, calc(100% - var(--k)) 0, 100% 100%, 0 100%); }
+    .eventail li:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--k) 100%); }
+    .eventail li.ouvert { flex-grow: 2.3; }
+    .eventail li > div { padding: 0 28px 34px calc(var(--k) + 12px); }
+    .eventail li:first-child > div { padding-left: max(56px, (100vw - 1240px) / 2); }
+    .eventail .ouvert .detail { width: 330px; }
+    .eventail li:not(.ouvert) .t2 { font-size: 26px; }
+    .eventail li:not(.ouvert) .detail { height: 0; margin: 0; opacity: 0; overflow: hidden; }
+    .eventail li:not(.ouvert) .detail { width: 0; }
+    .eventail .detail { transition: opacity 0.4s 0.35s; }
+  }
   .reglette { display: flex; align-items: center; gap: 16px; }
   .reglette button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--laiton); cursor: pointer; }
   .reglette button:hover { background: var(--papier); color: var(--encre); }
@@ -119,10 +170,11 @@
   .piste { position: relative; flex: 1; height: 44px; }
   .crans { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; }
   .crans i { width: 2px; height: 14px; background: #f5f3ee4d; transition: height 0.3s, background 0.3s; }
-  .crans i.vu { background: var(--laiton); height: 24px; }
+  .crans i.vu { background: var(--laiton); }
+  .crans i.ici { background: var(--papier); height: 34px; }
   .piste input { position: absolute; inset: 0 -8px; width: calc(100% + 16px); height: 100%; margin: 0; appearance: none; background: none; cursor: grab; }
-  .piste input::-webkit-slider-thumb { appearance: none; width: 18px; height: 34px; background: var(--papier); border: 0; }
-  .piste input::-moz-range-thumb { width: 18px; height: 34px; background: var(--papier); border: 0; border-radius: 0; }
+  .piste input::-webkit-slider-thumb { appearance: none; width: 18px; height: 44px; background: transparent; border: 0; }
+  .piste input::-moz-range-thumb { width: 18px; height: 44px; background: transparent; border: 0; border-radius: 0; }
 
   .tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: 44px; }
   .moitie { display: grid; }
