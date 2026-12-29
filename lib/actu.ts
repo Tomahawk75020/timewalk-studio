@@ -114,7 +114,7 @@ const SERIE: Article[] = [
       { p: "En attendant, la preuve se prépare en amont. Il est utile de dater ses dépôts et de conserver les journaux de visites des robots sur son site. L’opposition à la fouille de textes doit être lisible par une machine, par exemple dans le fichier robots.txt ou dans les métadonnées, en plus des conditions générales." },
       { p: "Du côté des studios, la question se pose à l’envers. Un client peut demander quels textes et quelles images ont nourri un personnage, et il vaut mieux avoir la liste sous la main." },
     ],
-    chez: "Notre démonstrateur cite treize textes de Victor Hugo mot pour mot. Chaque passage renvoie à sa source.",
+    chez: "Notre avatar de Victor Hugo cite vingt-six de ses textes mot pour mot. Chaque passage renvoie à sa source.",
     sources: [
       { titre: "Conclusions dans l’affaire C-250/25, Like Company", editeur: "Cour de justice de l’Union européenne", url: "https://curia.europa.eu/site/jcms/p1_1000088866/fr/conclusions-affaire-c-250/25-like-company" },
       { titre: "First Reflections on AG Szpunar’s Opinion in Like Company", editeur: "Kluwer Copyright Blog", url: "https://legalblogs.wolterskluwer.com/copyright-blog/first-reflections-on-ag-szpunars-opinion-in-like-company/" },
@@ -302,7 +302,7 @@ const SERIE: Article[] = [
       { h: "Les questions à poser avant de se lancer" },
       { p: "Un musée qui veut un guide de ce type doit savoir qui relit la base et à quelle fréquence. Il lui faut une réponse prévue pour les questions hors sujet, et une règle sur la conservation des enregistrements de voix. Nous n’avons pas encore trouvé de bilan publié de l’expérience munichoise." },
     ],
-    chez: "Notre démonstrateur suit le même principe d’un corpus fermé, avec treize textes de Victor Hugo. Il est en accès libre sur ce site.",
+    chez: "Notre démonstrateur suit le même principe d’un corpus fermé, avec vingt-six textes de Victor Hugo. Il est en accès libre sur ce site.",
     sources: [
       { titre: "Avatar Sam", editeur: "Die Neue Sammlung, Munich", url: "https://www.die-neue-sammlung.de/en/upcoming-avatar-sam/" },
     ],
@@ -371,7 +371,7 @@ const SERIE: Article[] = [
       { h: "Ce qu’un journal d’usage peut apporter" },
       { p: "Si le service enregistre le titre, la durée et le type de transformation, la répartition peut suivre l’usage réel. Sans ces données, il ne reste qu’un forfait. Le même besoin existe pour un avatar qui cite des textes : savoir quelle œuvre a servi, et combien de fois." },
     ],
-    chez: "Notre démonstrateur montre un journal des passages cités et un exemple de facture. Le barème est fictif et sert à illustrer la méthode.",
+    chez: "Le prototype Legal Creative X montre un journal des passages cités et un exemple de facture. Le barème est fictif et sert à illustrer la méthode.",
     sources: [
       { titre: "Universal Music Group becomes first major music company to license TYGER", editeur: "Music Business Worldwide", url: "https://www.musicbusinessworldwide.com/umg-becomes-first-major-music-company-to-license-tyger-which-uses-ai-to-adapt-songs-to-gameplay-in-real-time/" },
       { titre: "Universal Music Group & AI Gaming Company TYGER Announce Licensing Deal", editeur: "Billboard", url: "https://www.billboard.com/pro/universal-music-group-tyger-licensing-agreement/" },

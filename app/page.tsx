@@ -45,12 +45,12 @@ export default function HomePage() {
               Voir la collection
             </Link>
             <Link href="/demonstrateur" className="bouton vide">
-              Interroger Victor Hugo
+              Parler avec Victor Hugo
             </Link>
           </div>
           <p className="petit">
-            Le démonstrateur répond par écrit et cite treize textes de Hugo mot
-            pour mot. Les avatars ne sont pas encore en ligne.
+            Le premier avatar se présente en vidéo et répond par écrit, avec
+            vingt-six textes de Hugo cités mot pour mot.
           </p>
       </Remontee>
 

@@ -73,7 +73,7 @@ export default function DroitEtDataPage() {
           ))}
         </div>
         <Link
-          href="/demonstrateur"
+          href="/innovation/legal-creative-x/prototype"
           className="mt-12 inline-block border border-studio-paper bg-studio-paper px-7 py-4 text-[15px] font-semibold text-studio-black transition hover:border-studio-brass hover:bg-transparent hover:text-studio-paper"
         >
           Essayer ces quatre étapes

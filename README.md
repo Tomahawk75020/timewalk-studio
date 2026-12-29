@@ -19,6 +19,9 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 
 - `lib/site.ts` : films, dates de l'Academy (`SESSIONS`), tarif, menu
 - `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
+- `lib/hugo.ts` : la conversation avec Victor Hugo (mots de l’avatar, repères, règles) ; les citations sont dans
+  `lib/corpus-hugo.json` et `lib/textes-hugo.json`, copiées de Wikisource, réactions de la salle non reprises.
+  Pour ajouter une vidéo : déposer `public/films/<nom>.mp4`, puis la relier à un passage dans `PRISES`
 - `components/Points.tsx` : les portraits en points de l’accueil ; `public/portraits/points.webp` suit
   l’ordre de `lib/collection.ts` (5 colonnes sur 5 rangs), à refaire si une figure change de place
 - `components/Eventail.tsx` : les métiers en panneaux inclinés

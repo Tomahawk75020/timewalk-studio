@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Dialogue, { Poser } from "../../components/Dialogue";
 
 export const metadata: Metadata = {
   title: "Espace Lycéens",
-  description:
-    "Trois activités de classe pour interroger Victor Hugo et vérifier ses sources avec le démonstrateur Timewalk.",
+  description: "Parlez avec l’avatar de Victor Hugo, vérifiez ses sources et suivez trois activités de classe. Sans compte.",
 };
 
 const ACTIVITES = [
@@ -12,64 +12,66 @@ const ACTIVITES = [
     titre: "Retrouver le texte derrière la citation",
     duree: "20 minutes",
     texte:
-      "Posez une question à l’agent, puis ouvrez la source. Que dit le paragraphe d’avant ? À qui Hugo s’adresse-t-il ? La citation garde-t-elle le même sens une fois replacée dans son contexte ?",
+      "Demandez à Hugo ce qu’il pense de la peine de mort, puis ouvrez la page complète. Que dit le paragraphe d’avant ? À qui s’adresse-t-il ? La citation garde-t-elle le même sens dans son contexte ?",
+    essais: [{ question: "Que pensez-vous de la peine de mort ?", bouton: "Poser la question" }],
   },
   {
     titre: "Remonter le temps",
     duree: "30 minutes",
     texte:
-      "Posez la même question en plaçant Hugo en 1856, puis en 1869. Notez ce que l’agent peut citer à chaque date et cherchez ce qui s’est passé entre les deux.",
+      "Posez la même question sur la misère à Hugo en 1849, puis en 1862. En 1849, il parle à des députés. En 1862, il écrit un roman. Comparez les mots qu’il choisit, et cherchez ce qui lui est arrivé entre les deux dates.",
+    essais: [
+      { question: "Que dites-vous de la misère ?", annee: 1849, bouton: "Demander en 1849" },
+      { question: "Pourquoi avoir écrit Les Misérables ?", annee: 1862, bouton: "Demander en 1862" },
+    ],
   },
   {
-    titre: "Faire taire l’agent",
+    titre: "Trouver ses limites",
     duree: "20 minutes",
     texte:
-      "Cherchez une question à laquelle il refuse de répondre. Expliquez pourquoi, puis comparez avec la réponse d’un assistant IA généraliste. Laquelle pourriez-vous vérifier ?",
+      "Cherchez une question à laquelle il refuse de répondre et expliquez pourquoi. Posez-la ensuite à un assistant IA généraliste. Laquelle des deux réponses pouvez-vous vérifier ?",
+    essais: [{ question: "Que pensez-vous de TikTok ?", bouton: "Essayer avec TikTok" }],
   },
 ];
 
 export default function LyceensPage() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-      <div className="max-w-3xl">
-        <h1 className="font-serif text-[40px] leading-[1.1] md:text-[56px]">
-          Espace Lycéens
-        </h1>
-        <p className="mt-6 text-[17px] leading-[28px] text-studio-paper/80">
-          Un élève pose une question à Victor Hugo, reçoit un passage daté et
-          peut ouvrir le texte complet. Ces trois activités se font avec le
-          démonstrateur, sans créer de compte.
-        </p>
-      </div>
-      <ol className="mt-14 divide-y divide-studio-paper/15 border-y border-studio-paper/15">
-        {ACTIVITES.map((a) => (
-          <li key={a.titre} className="grid gap-4 py-10 md:grid-cols-[1fr_1.4fr] md:gap-12">
-            <div>
-              <h2 className="font-serif text-[28px] leading-[34px]">{a.titre}</h2>
-              <p className="mt-2 text-[15px] text-studio-brass">{a.duree}</p>
-            </div>
-            <p className="text-[17px] leading-[28px] text-studio-paper/80">{a.texte}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-12 flex flex-wrap gap-4">
-        <Link
-          href="/demonstrateur"
-          className="border border-studio-paper bg-studio-paper px-7 py-4 text-[15px] font-semibold text-studio-black transition hover:border-studio-brass hover:bg-transparent hover:text-studio-paper"
-        >
-          Ouvrir le démonstrateur
-        </Link>
-        <Link
-          href="/contact?sujet=scolaire"
-          className="border border-studio-paper/30 px-7 py-4 text-[15px] font-semibold transition hover:border-studio-brass hover:text-studio-brass"
-        >
-          Proposer votre classe
-        </Link>
-      </div>
-      <p className="mt-8 max-w-3xl text-[15px] leading-[24px] text-studio-paper/75">
-        Les questions restent dans le navigateur de l’élève. Demandez aux élèves
-        de ne pas écrire de nom dans les champs du formulaire.
-      </p>
-    </section>
+    <>
+      <Dialogue>
+        <p className="date">Espace Lycéens</p>
+        <h1 className="t1">Posez vos questions à Victor Hugo</h1>
+      </Dialogue>
+      <section className="clair bloc" aria-labelledby="t-activites">
+        <div className="cadre">
+          <h2 id="t-activites" className="t1">Trois activités de classe</h2>
+          <ol className="activites">
+            {ACTIVITES.map((a) => (
+              <li key={a.titre}>
+                <div>
+                  <h3 className="t2">{a.titre}</h3>
+                  <p className="date mt-3">{a.duree}</p>
+                </div>
+                <div>
+                  <p className="corps">{a.texte}</p>
+                  <div className="actions mt-6">
+                    {a.essais.map((e) => (
+                      <Poser key={e.bouton} question={e.question} annee={"annee" in e ? e.annee : 1885}>{e.bouton}</Poser>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="corps mt-12">
+            Le bouton « Copier l’échange » reprend les questions, les citations et
+            leurs sources, à coller dans un devoir. Aucun compte n’est demandé, et
+            les questions des élèves ne sont pas transmises à Timewalk.
+          </p>
+          <div className="actions mt-8">
+            <Link href="/contact?sujet=scolaire" className="bouton">Proposer votre classe</Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

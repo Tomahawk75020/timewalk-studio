@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { ANNONCES, PUBLIEES } from "@/lib/annonces";
 import { ARTICLES, REDIGE } from "@/lib/actu";
 
-const PAGES = ["", "/collection", "/films", "/academy", "/innovation", "/innovation/conservatoire-des-interpretes", "/innovation/legal-creative-x", "/innovation/avatars-realistes", "/annonces", "/offres", "/actu-tech", "/studio", "/contact", "/demonstrateur", "/lyceens", "/droit-et-data", "/mentions-legales"];
+const PAGES = ["", "/collection", "/films", "/academy", "/innovation", "/innovation/conservatoire-des-interpretes", "/innovation/legal-creative-x", "/innovation/legal-creative-x/prototype", "/innovation/avatars-realistes", "/annonces", "/offres", "/actu-tech", "/studio", "/contact", "/demonstrateur", "/lyceens", "/droit-et-data", "/mentions-legales"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

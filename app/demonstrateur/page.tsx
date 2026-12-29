@@ -1,35 +1,47 @@
 import type { Metadata } from "next";
-import Demonstrateur from "../../components/Demonstrateur";
+import Link from "next/link";
+import Dialogue from "../../components/Dialogue";
 
 export const metadata: Metadata = {
-  title: "Démonstrateur Legal Creative X",
-  description:
-    "Choisir des textes de Victor Hugo, déclarer un usage, enregistrer un accord, puis dialoguer avec un agent qui cite ses sources.",
+  title: "Parler avec Victor Hugo",
+  description: "Posez vos questions à l’avatar de Victor Hugo. Il répond avec vingt-six de ses textes, cités mot pour mot, et chaque source peut être ouverte.",
 };
 
 export default function DemonstrateurPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-      <div className="mb-12 max-w-3xl">
-        <p className="mb-4 text-[14px] text-studio-brass">
-          Legal Creative X, prototype
-        </p>
-        <h1 className="font-serif text-[40px] leading-[1.1] md:text-[56px]">
-          Des droits à la réponse, en cinq étapes
-        </h1>
-        <p className="mt-6 text-[17px] leading-[28px] text-studio-paper/80">
-          Vous choisissez des textes de Victor Hugo, vous déclarez ce que vous
-          voulez en faire, vous enregistrez un accord. L’agent répond ensuite à
-          partir de ces seuls textes, et chaque question alimente le relevé
-          d’usage.
-        </p>
-        <p className="mt-5 border-l-2 border-studio-slate pl-4 text-[15px] leading-[24px] text-studio-paper/80">
-          Prototype : les prix sont fictifs, l’accord n’engage personne et rien
-          n’est envoyé à un serveur. L’agent cite les textes mot pour mot, sans
-          modèle génératif.
-        </p>
-      </div>
-      <Demonstrateur />
-    </div>
+    <>
+      <Dialogue>
+        <h1 className="t1">Parler avec Victor Hugo</h1>
+      </Dialogue>
+      <section className="clair bloc" aria-labelledby="t-fabrique">
+        <div className="cadre duo">
+          <div>
+            <h2 id="t-fabrique" className="t2">Comment il répond</h2>
+            <p className="corps mt-6">
+              L’avatar cherche dans vingt-six textes de Victor Hugo, écrits entre
+              1832 et 1876. Il lit le passage qui traite votre sujet et donne sa
+              date. S’il n’a rien trouvé, il vous le dit.
+            </p>
+            <p className="corps mt-5">
+              Les phrases qui relient les citations et les repères sur sa vie
+              sont écrits par Timewalk. Aucun modèle d’IA ne rédige de réponse
+              pendant la conversation.
+            </p>
+          </div>
+          <div className="grid content-start justify-items-start gap-6">
+            <h2 className="t2">Pour aller plus loin</h2>
+            <p className="corps">
+              L’Espace Lycéens propose trois activités à faire avec Hugo. Le
+              prototype Legal Creative X montre comment suivre les droits d’une
+              œuvre citée par un avatar.
+            </p>
+            <div className="actions">
+              <Link href="/lyceens" className="bouton">Espace Lycéens</Link>
+              <Link href="/innovation/legal-creative-x/prototype" className="bouton vide">Voir le prototype des droits</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -42,9 +42,11 @@ export default function MentionsPage() {
         <div>
           <h2 className="font-serif text-[28px] text-studio-paper">Données personnelles</h2>
           <p className="mt-3">
-            Le site ne dépose pas de cookie de mesure d’audience. Le démonstrateur
+            Le site ne dépose pas de cookie de mesure d’audience. Les
+            questions posées à l’avatar de Victor Hugo restent sur votre appareil et
+            disparaissent quand vous quittez la page. Le prototype Legal Creative X
             enregistre l’accord et les questions dans le stockage local de votre
-            navigateur. Le bouton « Effacer et recommencer » les supprime.
+            navigateur. Le bouton « Effacer et recommencer » les supprime.
           </p>
           <p className="mt-3">
             Les informations saisies dans un formulaire nous sont transmises par

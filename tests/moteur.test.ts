@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { repondre } from "../lib/agent.ts";
+import { converser, DEPART, FILS, type Tour } from "../lib/hugo.ts";
 import {
   accordIntact,
   calculerPrix,
@@ -90,4 +91,60 @@ test("toute modification d'un accord est détectée", async () => {
   assert.equal(await accordIntact(relu), true);
   relu.declaration.dureeMois = 12;
   assert.equal(await accordIntact(relu), false);
+});
+
+const vie: Ressource[] = [
+  ...catalogue,
+  ...JSON.parse(readFileSync(new URL("../lib/textes-hugo.json", import.meta.url), "utf8")),
+];
+const dire = (q: string, precedents: Tour[] = [], annee = 1885) =>
+  converser(q, { catalogue: vie, annee, precedents });
+
+test("chaque texte a son fil, et chaque question proposée reçoit une vraie réponse", () => {
+  for (const r of vie) assert.ok(FILS[r.id], r.id);
+  const propositions = new Set([...DEPART, ...Object.values(FILS).flatMap((f) => f.suites)]);
+  for (const p of [...propositions]) for (const s of dire(p).suites) propositions.add(s);
+  for (const p of propositions) assert.notEqual(dire(p).sorte, "avatar", p);
+});
+
+test("les questions d'élèves trouvent leur réponse", () => {
+  const attendus: [string, string][] = [
+    ["C'est qui Gavroche ?", "gavroche"],
+    ["parle moi de cosette stp", "cosette"],
+    ["Pourquoi vous avez écrit les miserable", "miserables"],
+    ["Es-tu contre la guilotine ?", "geneve"],
+    ["L'école doit-elle être gratuite ?", "enseignement"],
+    ["Pourquoi les enfants travaillaient-ils ?", "melancholia"],
+    ["Et les droits des femmes ?", "sand"],
+    ["Que faire des criminels ?", "dernier-jour"],
+    ["Qui est Quasimodo ?", "notre-dame"],
+    ["Que s'est-il passé lors du coup d'État ?", "nuit-du-4"],
+    ["Un canon au musée ?", "paix-1849"],
+    ["Qui était Léopoldine ?", "demain"],
+    ["Récitez-moi un poème", "demain"],
+  ];
+  for (const [q, id] of attendus) assert.equal(dire(q).ressource?.id, id, q);
+  for (const [q, mot] of [
+    ["Quand es-tu né ?", "Besançon"],
+    ["Comment êtes-vous mort ?", "1885"],
+    ["Aviez-vous des enfants ?", "Adèle"],
+    ["Racontez-moi votre exil", "Guernesey"],
+    ["Es-tu une IA ?", "Timewalk"],
+    ["Bonjour Victor", "Bonjour"],
+    ["j'ai envie de mourir", "3114"],
+    ["je me fais harceler", "3018"],
+    ["Que penses-tu de TikTok ?", "inventerai"],
+    ["Quelle est votre recette de soupe ?", "ne trouve rien"],
+  ])
+    assert.ok(dire(q).texte.includes(mot), `${q} : ${dire(q).texte}`);
+});
+
+test("la conversation garde le fil et respecte l'année", () => {
+  const un = dire("Pourquoi avoir écrit Les Misérables ?");
+  assert.equal(dire("Pourquoi ?", [un]).texte, FILS.miserables.contexte);
+  assert.equal(dire("oui", [un]).ressource?.id, "cosette");
+  const deux = dire("Que dites-vous de la misère ?", [dire("Que dites-vous de la misère ?")]);
+  assert.notEqual(deux.passage?.id, dire("Que dites-vous de la misère ?").passage?.id);
+  assert.equal(dire("Parlez-moi de Gavroche", [], 1849).allerEn, 1862);
+  assert.equal(dire("Que dites-vous de la misère ?", [], 1849).ressource?.id, "misere-1849");
 });

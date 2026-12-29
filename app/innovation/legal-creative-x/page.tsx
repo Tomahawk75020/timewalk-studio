@@ -34,7 +34,7 @@ export default function LegalCreativeXPage() {
             <h1 className="t1 mt-5">{P.titre}</h1>
             <p className="chapo mt-6">{P.chapo}</p>
             <div className="actions mt-10">
-              <Link href="/demonstrateur" className="bouton">Essayer le prototype</Link>
+              <Link href="/innovation/legal-creative-x/prototype" className="bouton">Essayer le prototype</Link>
               <Link href={`/contact?sujet=projet&projet=${P.contact}`} className="bouton vide">Nous écrire</Link>
             </div>
           </div>
@@ -111,9 +111,9 @@ export default function LegalCreativeXPage() {
               Le prototype suit le parcours complet avec treize textes de Victor
               Hugo : choisir les œuvres, déclarer un usage, enregistrer un accord,
               puis compter les citations. Les prix y sont fictifs. La suite
-              portera sur un avatar parlant, avec Hugo à nouveau.
+              portera sur l’avatar parlant de Victor Hugo.
             </p>
-            <Link href="/demonstrateur" className="lien">Ouvrir le prototype</Link>
+            <Link href="/innovation/legal-creative-x/prototype" className="lien">Ouvrir le prototype</Link>
           </div>
         </div>
       </section>

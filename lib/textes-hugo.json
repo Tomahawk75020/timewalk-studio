@@ -1,0 +1,398 @@
+[
+  {
+    "id": "dernier-jour",
+    "titre": "Le Dernier Jour d’un condamné, préface de 1832",
+    "genre": "Préface",
+    "annee": 1832,
+    "date": "mars 1832",
+    "source": "https://fr.wikisource.org/wiki/Le_Dernier_Jour_d%E2%80%99un_Condamn%C3%A9/Pr%C3%A9face",
+    "passages": [
+      {
+        "id": "dernier-jour-1",
+        "theme": "La peine de mort",
+        "motsCles": [
+          "dernier",
+          "jour",
+          "condamne",
+          "peine",
+          "mort",
+          "guillotine",
+          "bourreau"
+        ],
+        "texte": "L’édifice social du passé reposait sur trois colonnes, le prêtre, le roi, le bourreau. Il y a déjà longtemps qu’une voix a dit : Les dieux s’en vont ! Dernièrement une autre voix s’est élevée et a crié : Les rois s’en vont ! Il est temps maintenant qu’une troisième voix s’élève et dise : Le bourreau s’en va !"
+      },
+      {
+        "id": "dernier-jour-2",
+        "theme": "Le crime et la prison",
+        "motsCles": [
+          "crime",
+          "criminel",
+          "criminels",
+          "prison",
+          "prisons",
+          "prisonnier",
+          "bagne",
+          "juge",
+          "juges",
+          "punir",
+          "punition",
+          "delinquance"
+        ],
+        "texte": "On regardera le crime comme une maladie, et cette maladie aura ses médecins qui remplaceront vos juges, ses hôpitaux qui remplaceront vos bagnes."
+      }
+    ]
+  },
+  {
+    "id": "notre-dame",
+    "titre": "Notre-Dame de Paris, note de 1832",
+    "genre": "Note",
+    "annee": 1832,
+    "date": "octobre 1832",
+    "source": "https://fr.wikisource.org/wiki/Notre-Dame_de_Paris/Note_ajout%C3%A9e_%C3%A0_l%E2%80%99%C3%A9dition_d%C3%A9finitive_(1832)",
+    "passages": [
+      {
+        "id": "notre-dame-1",
+        "theme": "Sauver les monuments",
+        "motsCles": [
+          "notre-dame",
+          "cathedrale",
+          "monument",
+          "monuments",
+          "architecture",
+          "patrimoine",
+          "quasimodo",
+          "esmeralda",
+          "frollo",
+          "gothique",
+          "edifice"
+        ],
+        "texte": "[…] conservons les monuments anciens. Inspirons, s’il est possible, à la nation l’amour de l’architecture nationale. C’est là, l’auteur le déclare, un des buts principaux de ce livre ; c’est là un des buts principaux de sa vie."
+      }
+    ]
+  },
+  {
+    "id": "misere-1849",
+    "titre": "La misère, discours à l’Assemblée",
+    "genre": "Discours",
+    "annee": 1849,
+    "date": "9 juillet 1849",
+    "source": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99Assembl%C3%A9e_l%C3%A9gislative_1849-1851_LA_MIS%C3%88RE",
+    "passages": [
+      {
+        "id": "misere-1849-1",
+        "theme": "Détruire la misère",
+        "motsCles": [
+          "misere",
+          "pauvrete",
+          "pauvre",
+          "pauvres",
+          "assemblee",
+          "depute",
+          "souffrance",
+          "inegalite"
+        ],
+        "texte": "Je ne suis pas, messieurs, de ceux qui croient qu’on peut supprimer la souffrance en ce monde, la souffrance est une loi divine, mais je suis de ceux qui pensent et qui affirment qu’on peut détruire la misère."
+      },
+      {
+        "id": "misere-1849-2",
+        "theme": "Une maladie sociale",
+        "motsCles": [
+          "misere",
+          "maladie",
+          "lepre",
+          "social",
+          "societe"
+        ],
+        "texte": "La misère est une maladie du corps social comme la lèpre était une maladie du corps humain ; la misère peut disparaître comme la lèpre a disparu."
+      }
+    ]
+  },
+  {
+    "id": "paix-1849",
+    "titre": "Discours d’ouverture du Congrès de la paix, Paris",
+    "genre": "Discours",
+    "annee": 1849,
+    "date": "21 août 1849",
+    "source": "https://fr.wikisource.org/wiki/Congr%C3%A8s_de_la_Paix_1849_DISCOURS_D%27OUVERTURE",
+    "passages": [
+      {
+        "id": "paix-1849-1",
+        "theme": "L’Europe",
+        "motsCles": [
+          "europe",
+          "etats-unis",
+          "paix",
+          "nations",
+          "fraternite",
+          "allemagne",
+          "avenir"
+        ],
+        "texte": "Un jour viendra où vous France, vous Russie, vous Italie, vous Angleterre, vous Allemagne, vous toutes, nations du continent, sans perdre vos qualités distinctes et votre glorieuse individualité, vous vous fondrez étroitement dans une unité supérieure, et vous constituerez la fraternité européenne, absolument comme la Normandie, la Bretagne, la Bourgogne, la Lorraine, l’Alsace, toutes nos provinces, se sont fondues dans la France."
+      },
+      {
+        "id": "paix-1849-2",
+        "theme": "La fin des guerres",
+        "motsCles": [
+          "guerre",
+          "guerres",
+          "paix",
+          "canon",
+          "arme",
+          "armes",
+          "musee",
+          "soldat"
+        ],
+        "texte": "Un jour viendra où l’on montrera un canon dans les musées comme on y montre aujourd’hui un instrument de torture, en s’étonnant que cela ait pu être !"
+      }
+    ]
+  },
+  {
+    "id": "enseignement",
+    "titre": "La liberté de l’enseignement, discours à l’Assemblée",
+    "genre": "Discours",
+    "annee": 1850,
+    "date": "15 janvier 1850",
+    "source": "https://fr.wikisource.org/wiki/Discours_%C3%A0_l%E2%80%99Assembl%C3%A9e_l%C3%A9gislative_1849-1851_LA_LIBERT%C3%89_DE_L%27ENSEIGNEMENT",
+    "passages": [
+      {
+        "id": "enseignement-1",
+        "theme": "L’école",
+        "motsCles": [
+          "ecole",
+          "ecoles",
+          "enseignement",
+          "instruction",
+          "education",
+          "eleve",
+          "eleves",
+          "lycee",
+          "college",
+          "professeur",
+          "professeurs",
+          "apprendre",
+          "etudier"
+        ],
+        "texte": "Pour moi, l’idéal de cette question de l’enseignement, le voici. L’instruction gratuite et obligatoire. Obligatoire au premier degré seulement, gratuite à tous les degrés."
+      }
+    ]
+  },
+  {
+    "id": "nuit-du-4",
+    "titre": "Souvenir de la nuit du 4, Les Châtiments",
+    "genre": "Poème",
+    "annee": 1853,
+    "date": "publié en 1853",
+    "source": "https://fr.wikisource.org/wiki/Les_Ch%C3%A2timents/Souvenir_de_la_nuit_du_4",
+    "passages": [
+      {
+        "id": "nuit-du-4-1",
+        "theme": "Le coup d’État",
+        "motsCles": [
+          "coup",
+          "decembre",
+          "chatiments",
+          "bonaparte",
+          "louis-napoleon",
+          "repression",
+          "barricade"
+        ],
+        "texte": "L’enfant avait reçu deux balles dans la tête.\nLe logis était propre, humble, paisible, honnête ;\nOn voyait un rameau bénit sur un portrait.\nUne vieille grand’mère était là qui pleurait."
+      }
+    ]
+  },
+  {
+    "id": "ultima-verba",
+    "titre": "Ultima verba, Les Châtiments",
+    "genre": "Poème",
+    "annee": 1853,
+    "date": "écrit le 2 décembre 1852, publié en 1853",
+    "source": "https://fr.wikisource.org/wiki/Ultima_verba_(Hugo)",
+    "passages": [
+      {
+        "id": "ultima-verba-1",
+        "theme": "Résister",
+        "motsCles": [
+          "resister",
+          "resistance",
+          "courage",
+          "exil",
+          "chatiments",
+          "ceder",
+          "opposition",
+          "napoleon",
+          "proscrit"
+        ],
+        "texte": "Si l’on n’est plus que mille, eh bien, j’en suis ! Si même\nIls ne sont plus que cent, je brave encor Sylla ;\nS’il en demeure dix, je serai le dixième ;\nEt s’il n’en reste qu’un, je serai celui-là !"
+      }
+    ]
+  },
+  {
+    "id": "melancholia",
+    "titre": "Melancholia, Les Contemplations",
+    "genre": "Poème",
+    "annee": 1856,
+    "date": "publié en 1856",
+    "source": "https://fr.wikisource.org/wiki/Les_Contemplations/Melancholia",
+    "passages": [
+      {
+        "id": "melancholia-1",
+        "theme": "Le travail des enfants",
+        "motsCles": [
+          "travail",
+          "travailler",
+          "enfant",
+          "enfants",
+          "usine",
+          "usines",
+          "ouvrier",
+          "ouvriers",
+          "machine",
+          "melancholia"
+        ],
+        "texte": "Où vont tous ces enfants dont pas un seul ne rit ?\nCes doux êtres pensifs que la fièvre maigrit ?\nCes filles de huit ans qu’on voit cheminer seules ?\nIls s’en vont travailler quinze heures sous des meules ;\nIls vont, de l’aube au soir, faire éternellement\nDans la même prison le même mouvement.\nAccroupis sous les dents d’une machine sombre,\nMonstre hideux qui mâche on ne sait quoi dans l’ombre,\nInnocents dans un bagne, anges dans un enfer,\nIls travaillent. Tout est d’airain, tout est de fer.\nJamais on ne s’arrête et jamais on ne joue.\nAussi quelle pâleur ! La cendre est sur leur joue.\nIl fait à peine jour, ils sont déjà bien las.\nIls ne comprennent rien à leur destin, hélas !\nIls semblent dire à Dieu : — Petits comme nous sommes,\nNotre père, voyez ce que nous font les hommes ! —"
+      }
+    ]
+  },
+  {
+    "id": "demain",
+    "titre": "Demain, dès l’aube, Les Contemplations",
+    "genre": "Poème",
+    "annee": 1856,
+    "date": "daté du 3 septembre 1847, publié en 1856",
+    "source": "https://fr.wikisource.org/wiki/Les_Contemplations/%C2%AB_Demain%2C_d%C3%A8s_l%E2%80%99aube%2C_%C3%A0_l%E2%80%99heure_o%C3%B9_blanchit_la_campagne_%C2%BB",
+    "passages": [
+      {
+        "id": "demain-1",
+        "theme": "Léopoldine",
+        "motsCles": [
+          "demain",
+          "aube",
+          "leopoldine",
+          "fille",
+          "tombe",
+          "deuil",
+          "poeme",
+          "poesie",
+          "contemplations",
+          "tristesse",
+          "amour"
+        ],
+        "texte": "Demain, dès l’aube, à l’heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m’attends.\nJ’irai par la forêt, j’irai par la montagne.\nJe ne puis demeurer loin de toi plus longtemps.\nJe marcherai les yeux fixés sur mes pensées,\nSans rien voir au dehors, sans entendre aucun bruit,\nSeul, inconnu, le dos courbé, les mains croisées,\nTriste, et le jour pour moi sera comme la nuit.\nJe ne regarderai ni l’or du soir qui tombe,\nNi les voiles au loin descendant vers Harfleur,\nEt quand j’arriverai, je mettrai sur ta tombe\nUn bouquet de houx vert et de bruyère en fleur."
+      }
+    ]
+  },
+  {
+    "id": "veni",
+    "titre": "Veni, vidi, vixi, Les Contemplations",
+    "genre": "Poème",
+    "annee": 1856,
+    "date": "publié en 1856",
+    "source": "https://fr.wikisource.org/wiki/Les_Contemplations/Veni%2C_vidi%2C_vixi",
+    "passages": [
+      {
+        "id": "veni-1",
+        "theme": "Le bilan d’une vie",
+        "motsCles": [
+          "bilan",
+          "regret",
+          "regrets",
+          "vieillesse",
+          "vieux",
+          "heureux",
+          "bonheur"
+        ],
+        "texte": "Je n’ai pas refusé ma tâche sur la terre.\nMon sillon ? Le voilà. Ma gerbe ? La voici.\nJ’ai vécu souriant, toujours plus adouci,\nDebout, mais incliné du côté du mystère."
+      }
+    ]
+  },
+  {
+    "id": "cosette",
+    "titre": "Les Misérables, Cosette dans la forêt",
+    "genre": "Roman",
+    "annee": 1862,
+    "date": "1862",
+    "source": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_3/05",
+    "passages": [
+      {
+        "id": "cosette-1",
+        "theme": "Cosette",
+        "motsCles": [
+          "cosette",
+          "thenardier",
+          "foret",
+          "seau",
+          "peur",
+          "nuit",
+          "montfermeil",
+          "miserables",
+          "personnage"
+        ],
+        "texte": "Le frémissement nocturne de la forêt l’enveloppait tout entière. Elle ne pensait plus, elle ne voyait plus. L’immense nuit faisait face à ce petit être. D’un côté, toute l’ombre ; de l’autre, un atome."
+      }
+    ]
+  },
+  {
+    "id": "gavroche",
+    "titre": "Les Misérables, Gavroche sur la barricade",
+    "genre": "Roman",
+    "annee": 1862,
+    "date": "1862",
+    "source": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_5/Livre_1/15",
+    "passages": [
+      {
+        "id": "gavroche-1",
+        "theme": "Gavroche",
+        "motsCles": [
+          "gavroche",
+          "barricade",
+          "barricades",
+          "courfeyrac",
+          "enjolras",
+          "insurrection",
+          "gamin",
+          "miserables",
+          "personnage"
+        ],
+        "texte": "— Qu’est-ce que tu fais là ? dit Courfeyrac.\nGavroche leva le nez.\n— Citoyen, j’emplis mon panier.\n— Tu ne vois donc pas la mitraille ?\nGavroche répondit :\n— Eh bien, il pleut. Après ?"
+      }
+    ]
+  },
+  {
+    "id": "sand",
+    "titre": "Obsèques de George Sand",
+    "genre": "Discours",
+    "annee": 1876,
+    "date": "10 juin 1876",
+    "source": "https://fr.wikisource.org/wiki/Depuis_l%E2%80%99Exil_Tome_VI_Obs%C3%A8ques_de_George_Sand",
+    "passages": [
+      {
+        "id": "sand-1",
+        "theme": "Les droits des femmes",
+        "motsCles": [
+          "femme",
+          "femmes",
+          "egalite",
+          "sexes",
+          "feminisme",
+          "feministe",
+          "george",
+          "sand"
+        ],
+        "texte": "Dans ce siècle qui a pour loi d’achever la révolution française et de commencer la révolution humaine, l’égalité des sexes faisant partie de l’égalité des hommes, une grande femme était nécessaire."
+      },
+      {
+        "id": "sand-2",
+        "theme": "George Sand",
+        "motsCles": [
+          "george",
+          "sand",
+          "amie",
+          "amitie",
+          "ecrivaine",
+          "autrice"
+        ],
+        "texte": "Je pleure une morte, et je salue une immortelle. Je l’ai aimée, je l’ai admirée, je l’ai vénérée ; aujourd’hui, dans l’auguste sérénité de la mort, je la contemple. Je la félicite parce que ce qu’elle a fait est grand, et je la remercie parce que ce qu’elle a fait est bon."
+      }
+    ]
+  }
+]
