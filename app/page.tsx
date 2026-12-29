@@ -39,7 +39,7 @@ const METIERS = [
 ];
 
 const ETAPES = [
-  ["Déjà livrés", "Trois films", "AI is Law, Adopte un assistant et le film de lancement de la Phenix League."],
+  ["Déjà livrés", "Quatre films", "AI is Law, Adopte un assistant, Le Dossier Bleu et le film de lancement de la Phenix League."],
   ["Octobre 2026", "Première session de l’Academy", "Deux jours au Studio Ferber, puis une soirée de projection en décembre."],
   ["Janvier 2027", "Début de production des avatars 2D", "Le travail commence au Studio Ferber avec Victor Hugo."],
   ...SESSIONS.map((s, i) => [s.court, "AI Creator Lab", i ? "Même programme, au Studio Ferber." : "Trois jours au Studio Ferber pour réaliser un premier film."]),
@@ -73,15 +73,6 @@ export default function HomePage() {
         <Remontee escales={FIGURES.map(({ id, nom, an, dates, role }) => ({ id, nom, an, dates, role }))} />
       </section>
 
-      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-film">
-        <div className="cadre grid justify-items-center gap-6 text-center">
-          <h2 id="t-film" className="t1">AI is Law</h2>
-          <p className="chapo">Comment l’Europe peut se servir du droit pour organiser l’IA qu’elle développe</p>
-          <div className="mt-6 w-full"><Film film={FILMS[0]} /></div>
-          <Link href="/films" className="lien mt-4">Voir tous nos films</Link>
-        </div>
-      </section>
-
       <section id="expertise" className="clair bloc scroll-mt-16" aria-labelledby="t-expertise">
         <div className="cadre">
           <h2 id="t-expertise" className="t1">Notre expertise</h2>
@@ -108,7 +99,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bloc" aria-labelledby="t-actu">
+      <section className="bloc" aria-labelledby="t-films">
+        <div className="cadre">
+          <div className="tete">
+            <h2 id="t-films" className="t1">Nos productions</h2>
+            <Link href="/films" className="lien">Voir la page Films</Link>
+          </div>
+          <ul className="metiers">
+            {FILMS.map((f) => (
+              <li key={f.id}>
+                <Film film={f} />
+                <h3 className="t2 mt-6">{f.titre}</h3>
+                <p className="date mt-2">{f.pour}</p>
+                <p className="corps mt-3">{f.texte}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-actu">
         <div className="cadre">
           <div className="tete">
             <h2 id="t-actu" className="t1">Actu Tech</h2>

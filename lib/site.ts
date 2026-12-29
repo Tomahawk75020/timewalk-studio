@@ -41,6 +41,18 @@ export const FILMS = [
     date: "Septembre 2026",
   },
   {
+    id: "dossier-bleu",
+    titre: "Le Dossier Bleu",
+    video: "N1kdx8BIfcY",
+    debut: 0,
+    image: "/films/dossier-bleu.jpg",
+    alt: "Des experts débattent autour d’une table et d’un dossier bleu, devant un amphithéâtre",
+    pour: "Pour l’AFDIT",
+    texte:
+      "Le film d’annonce des Assises du droit du numérique 2026, organisées le 9 octobre à l’Université Paris Cité.",
+    date: "2026",
+  },
+  {
     id: "phenix-league",
     titre: "Phenix League",
     video: "ucRnxFfTxDk",

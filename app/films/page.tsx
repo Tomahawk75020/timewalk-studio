@@ -5,7 +5,7 @@ import { FILMS } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Films",
-  description: "Les films réalisés par Timewalk avec l’IA pour l’ACE, le consortium AI is Law et la Phenix League.",
+  description: "Les films réalisés par Timewalk avec l’IA pour le consortium AI is Law, l’ACE, l’AFDIT et la Phenix League.",
 };
 
 export default function FilmsPage() {
@@ -15,7 +15,7 @@ export default function FilmsPage() {
         <div className="cadre">
           <h1 className="t1">Films</h1>
           <p className="chapo mt-6">
-            Trois productions réalisées avec l’IA, du scénario au montage. Elles
+            Quatre productions réalisées avec l’IA, du scénario au montage. Elles
             contiennent des images générées.
           </p>
           <div className="mt-16 grid gap-24">
