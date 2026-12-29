@@ -8,7 +8,7 @@ const PAGES = ["", "/collection", "/films", "/academy", "/innovation", "/innovat
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...PAGES.map((p) => ({ url: SITE + p })),
-    ...ANNONCES.map((a) => ({ url: `${SITE}/annonces/${a.slug}`, lastModified: PUBLIEES })),
-    ...ARTICLES.map((a) => ({ url: `${SITE}/actu-tech/${a.slug}`, lastModified: REDIGE })),
+    ...ANNONCES.map((a) => ({ url: `${SITE}/annonces/${a.slug}`, lastModified: PUBLIEES, images: [`${SITE}/annonces/${a.slug}.jpg`] })),
+    ...ARTICLES.map((a) => ({ url: `${SITE}/actu-tech/${a.slug}`, lastModified: REDIGE, images: [`${SITE}/actu-tech/${a.slug}.jpg`] })),
   ];
 }

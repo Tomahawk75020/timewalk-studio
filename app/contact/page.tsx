@@ -5,8 +5,10 @@ import { ANNONCES } from "../../lib/annonces";
 import { FIGURES } from "../../lib/collection";
 import { AUTRE_FIGURE, PROJETS, SUJETS, type Valeurs } from "../../lib/formulaires";
 import { ADRESSE } from "../../lib/site";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Nous écrire" };
+export const metadata: Metadata = fiche("/contact", "Nous écrire",
+  "Un film, un avatar, un tournage, une inscription à l’Academy ou une source à proposer : écrivez à l’équipe de Timewalk, à Paris 20e.");
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

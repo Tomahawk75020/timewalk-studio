@@ -3,11 +3,10 @@ import Link from "next/link";
 import Ecrire from "../../components/Ecrire";
 import { FIGURES } from "../../lib/collection";
 import { FERBER, TARIF } from "../../lib/site";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "La collection",
-  description: "Vingt-trois figures du domaine public, de Pierre-Victor Continsouza à Jules César. La production des avatars 2D commence en janvier 2027 avec Victor Hugo.",
-};
+export const metadata: Metadata = fiche("/collection", "Avatars de figures historiques, la collection",
+  "Vingt-trois figures du domaine public, de Pierre-Victor Continsouza à Jules César. La production des avatars 2D commence en janvier 2027 avec Victor Hugo.");
 
 const COEDITION = [
   ["Choisir les textes", "Le co-éditeur propose les œuvres, les lettres et les archives à retenir, et signale les attributions douteuses."],

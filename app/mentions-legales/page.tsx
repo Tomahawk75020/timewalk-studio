@@ -5,6 +5,8 @@ import CREDITS from "../../lib/credits.json";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
+  description: "Éditeur, hébergeur, données personnelles et images du site timewalk.studio.",
+  alternates: { canonical: "/mentions-legales" },
   robots: { index: false },
 };
 

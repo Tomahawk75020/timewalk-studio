@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dialogue from "../../components/Dialogue";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Parler avec Victor Hugo",
-  description: "Posez vos questions à l’avatar de Victor Hugo. Il répond avec vingt-six de ses textes, cités mot pour mot, et chaque source peut être ouverte.",
-};
+export const metadata: Metadata = fiche("/demonstrateur", "Parler avec Victor Hugo : l’avatar qui cite ses textes",
+  "Posez vos questions à l’avatar de Victor Hugo. Il répond avec vingt-six de ses textes, cités mot pour mot, et chaque source peut être ouverte.", { image: "/films/partage-hugo.jpg", alt: "L’avatar de Victor Hugo, créé avec l’IA", long: true });
 
 /* La conversation libre apparaît quand la clé et le modèle sont réglés sur l’hébergement. */
 const LIBRE = Boolean(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL);

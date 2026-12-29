@@ -6,6 +6,7 @@ import Partage from "../../../components/Partage";
 import Tokens from "../../../components/Tokens";
 import { ANNONCES, PUBLIEES, STAGE } from "../../../lib/annonces";
 import { SITE } from "../../../lib/site";
+import { donnees, fiche, fil } from "../../../lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,13 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ANNONCES.find((x) => x.slug === slug);
   if (!a) return {};
-  const images = [{ url: `/annonces/${slug}-partage.jpg`, width: 1200, height: 630, alt: a.alt }];
-  return {
-    title: a.titre,
-    description: a.chapo,
-    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, url: `/annonces/${slug}`, images },
-    twitter: { card: "summary_large_image", images },
-  };
+  return fiche(`/annonces/${slug}`, a.titre, a.chapo, { image: `/annonces/${slug}-partage.jpg`, long: true, article: PUBLIEES, alt: a.alt });
 }
 
 export default async function AnnoncePage({ params }: Props) {
@@ -50,7 +45,8 @@ export default async function AnnoncePage({ params }: Props) {
   };
   return (
     <>
-      {offre && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offre) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(fil(["Annonces", "/annonces"], [a.titre, `/annonces/${slug}`]))} />
+      {offre && <script type="application/ld+json" dangerouslySetInnerHTML={donnees(offre)} />}
       <section className="bloc">
         <div className="cadre duo items-center">
           <div className="grid gap-6">

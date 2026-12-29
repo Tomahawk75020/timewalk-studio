@@ -5,6 +5,7 @@ import Reseaux from "../../../components/Reseaux";
 import Visuel from "../../../components/Visuel";
 import { SITE } from "../../../lib/site";
 import { ARTICLES, REDIGE, actualite, jour } from "../../../lib/actu";
+import { donnees, fiche, fil } from "../../../lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,13 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
-  const images = [{ url: `/actu-tech/${slug}.jpg`, width: 1200, height: 630 }];
-  return {
-    title: a.titre,
-    description: a.chapo,
-    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, publishedTime: REDIGE, url: `/actu-tech/${slug}`, images },
-    twitter: { card: "summary_large_image", images },
-  };
+  return fiche(`/actu-tech/${slug}`, a.titre, a.chapo, { image: `/actu-tech/${slug}.jpg`, long: true, article: REDIGE });
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -31,8 +26,23 @@ export default async function ArticlePage({ params }: Props) {
   const a = ARTICLES[i];
   const suite = ARTICLES[(i + 1) % ARTICLES.length];
   const adresse = encodeURIComponent(`${SITE}/actu-tech/${slug}`);
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.titre,
+    description: a.chapo,
+    image: `${SITE}/actu-tech/${slug}.jpg`,
+    datePublished: REDIGE,
+    inLanguage: "fr",
+    articleSection: a.secteur,
+    author: { "@type": "Organization", name: "Timewalk Studio", url: SITE },
+    publisher: { "@id": `${SITE}/#organisation` },
+    mainEntityOfPage: `${SITE}/actu-tech/${slug}`,
+    citation: a.sources.map((s) => s.url),
+  };
   return (
     <article className="article bloc">
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees([article, fil(["Actu Tech", "/actu-tech"], [a.titre, `/actu-tech/${slug}`])])} />
       <p className="date"><Link href="/actu-tech" className="lien">Actu Tech</Link>, {a.secteur}</p>
       <h1 className="t1 mt-5">{a.titre}</h1>
       <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={REDIGE}>{jour(REDIGE)}</time>.</p>

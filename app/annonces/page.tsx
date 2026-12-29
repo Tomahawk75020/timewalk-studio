@@ -3,13 +3,10 @@ import CartesAnnonces from "../../components/CartesAnnonces";
 import Reseaux from "../../components/Reseaux";
 import Tokens from "../../components/Tokens";
 import { ANNONCES } from "../../lib/annonces";
+import { fiche } from "../../lib/seo";
 
 const DESCRIPTION = "Un stage au Studio Ferber et huit appels à collaboration : historiens, enseignants, juristes, artistes, formateurs, laboratoires et développeurs.";
-export const metadata: Metadata = {
-  title: "Annonces",
-  description: DESCRIPTION,
-  openGraph: { title: "Annonces de Timewalk Studio", description: DESCRIPTION, url: "/annonces", images: [{ url: `/annonces/${ANNONCES[0].slug}-partage.jpg`, width: 1200, height: 630 }] },
-};
+export const metadata: Metadata = fiche("/annonces", "Annonces : stage, co-éditeurs, classes pilotes", DESCRIPTION, { image: `/annonces/${ANNONCES[0].slug}-partage.jpg` });
 
 export default function AnnoncesPage() {
   return (

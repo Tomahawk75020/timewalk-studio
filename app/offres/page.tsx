@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Offres et tarifs",
-  description: "Packs vidéo IA dès 1 000 € HT, avatars sur mesure dès 5 000 € HT, tournage au Studio Ferber et coproduction.",
-};
+export const metadata: Metadata = fiche("/offres", "Tarifs vidéo IA, avatars et tournage",
+  "Packs vidéo IA dès 1 000 € HT, avatars sur mesure dès 5 000 € HT, tournage au Studio Ferber et coproduction.");
 
 const PACKS = [
   ["Starter", "1 000 € HT", "Des visuels et des formats vidéo courts pour vos réseaux sociaux, avec un suivi léger."],

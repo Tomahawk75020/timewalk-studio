@@ -3,11 +3,10 @@ import Link from "next/link";
 import Visuel from "../../components/Visuel";
 import { LISTE_PROJETS } from "../../lib/projets";
 import { FERBER } from "../../lib/site";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Innovation",
-  description: "Le Conservatoire des interprètes, Legal Creative X et la recherche sur les avatars réalistes : les projets de Timewalk.",
-};
+export const metadata: Metadata = fiche("/innovation", "Innovation : avatars, droits et interprètes",
+  "Le Conservatoire des interprètes, Legal Creative X et la recherche sur les avatars réalistes : les projets de Timewalk.");
 
 export default function InnovationPage() {
   return (

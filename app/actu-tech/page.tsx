@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Fil from "../../components/Fil";
 import Reseaux from "../../components/Reseaux";
 import { FICHES } from "../../lib/actu";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Actu Tech",
-  description: "Droit d’auteur, avatars, hologrammes et aides à la création : l’actualité de l’IA pour les créateurs, avec ses sources.",
-};
+export const metadata: Metadata = fiche("/actu-tech", "Actu Tech : IA, droit d’auteur et avatars",
+  "Droit d’auteur, avatars, hologrammes et aides à la création : l’actualité de l’IA pour les créateurs, avec ses sources.");
 
 export default function ActuTechPage() {
   return (

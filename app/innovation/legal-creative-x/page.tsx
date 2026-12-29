@@ -3,9 +3,10 @@ import Link from "next/link";
 import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
+import { fiche } from "../../../lib/seo";
 
 const P = LISTE_PROJETS[1];
-export const metadata: Metadata = { title: P.titre, description: P.chapo };
+export const metadata: Metadata = fiche("/innovation/legal-creative-x", P.titre, P.chapo);
 
 const CHAINE = ["Une œuvre", "Ses droits", "Une licence", "Un usage par l’IA", "Une mesure", "Un paiement"];
 

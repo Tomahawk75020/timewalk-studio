@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dialogue, { Poser } from "../../components/Dialogue";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Espace Lycéens",
-  description: "Parlez avec l’avatar de Victor Hugo, vérifiez ses sources et suivez trois activités de classe. Sans compte.",
-};
+export const metadata: Metadata = fiche("/lyceens", "Espace Lycéens : étudier Victor Hugo avec un avatar",
+  "Parlez avec l’avatar de Victor Hugo, vérifiez ses sources et suivez trois activités de classe. Sans compte.", { image: "/films/partage-hugo.jpg", alt: "L’avatar de Victor Hugo, créé avec l’IA" , long: true });
 
 const ACTIVITES = [
   {

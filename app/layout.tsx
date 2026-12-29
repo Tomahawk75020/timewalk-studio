@@ -26,14 +26,17 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Timewalk, studio de création IA", template: "%s | Timewalk" },
+  title: { default: "Timewalk, studio de création IA à Paris 20e", template: "%s | Timewalk" },
   description: DESCRIPTION,
-  openGraph: { type: "website", locale: "fr_FR", siteName: "Timewalk", description: DESCRIPTION },
+  openGraph: { type: "website", locale: "fr_FR", siteName: "Timewalk" },
 };
 
 const ORGANISATION = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE}/#organisation`,
+  alternateName: "Timewalk",
+  description: DESCRIPTION,
   name: "Timewalk Studio",
   url: SITE,
   logo: `${SITE}/marque/logo.png`,
@@ -41,11 +44,13 @@ const ORGANISATION = {
   sameAs: [LINKEDIN, FACEBOOK, INSTAGRAM].filter(Boolean),
 };
 
+const SITE_WEB = { "@context": "https://schema.org", "@type": "WebSite", name: "Timewalk", alternateName: "Timewalk Studio", url: SITE, inLanguage: "fr", publisher: { "@id": `${SITE}/#organisation` } };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${instrument.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ORGANISATION, SITE_WEB]) }} />
         <header className="entete">
           <div className="cadre">
             <Link href="/" aria-label="Timewalk, accueil">
@@ -71,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <li><Link className="lien" href="/innovation">Innovation</Link></li>
               <li><Link className="lien" href="/annonces">Annonces</Link></li>
               <li><Link className="lien" href="/contact">Nous écrire</Link></li>
+              <li><a className="lien" href="/feed.xml">Flux RSS</a></li>
               <li><Link className="lien" href="/mentions-legales">Mentions légales</Link></li>
             </ul>
           </div>

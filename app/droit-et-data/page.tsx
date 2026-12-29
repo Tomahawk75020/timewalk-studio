@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Droits et sources" };
+export const metadata: Metadata = fiche("/droit-et-data", "Droits et sources",
+  "Comment Timewalk choisit ses textes, cite ses sources et demande les accords avant de créer un avatar.");
 
 const ETAPES = [
   {

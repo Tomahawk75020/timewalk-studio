@@ -1,13 +1,26 @@
 import type { Metadata } from "next";
 import Ecrire from "../../components/Ecrire";
 import Visuel from "../../components/Visuel";
-import { SESSIONS } from "../../lib/site";
+import { SESSIONS, SITE } from "../../lib/site";
+import { donnees, fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Timewalk Academy, AI Creator Lab",
-  description: `Trois jours au Studio Ferber pour réaliser son premier film avec l’IA. Sessions 2027 : ${SESSIONS.map((s) => s.court).join(", ")}.`,
-  openGraph: { images: ["/films/academy-facade.jpg"] },
-};
+export const metadata: Metadata = fiche("/academy", "Stage création de films avec l’IA à Paris, Timewalk Academy",
+  `Trois jours au Studio Ferber pour réaliser son premier film avec l’IA. Sessions 2027 : ${SESSIONS.map((s) => s.court).join(", ")}.`, { image: "/films/partage-academy.jpg", long: true });
+
+const DATES = SESSIONS.map((s) => ({
+  "@context": "https://schema.org",
+  "@type": "EducationEvent",
+  name: "AI Creator Lab, trois jours pour réaliser son premier film avec l’IA",
+  description: "Écrire, générer et monter un court-métrage de deux à trois minutes. Dix places par session, sur sélection.",
+  startDate: s.debut,
+  endDate: s.fin,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  eventStatus: "https://schema.org/EventScheduled",
+  location: { "@type": "Place", name: "Studio Ferber", address: { "@type": "PostalAddress", streetAddress: "6 rue Pierre Mouillard", postalCode: "75020", addressLocality: "Paris", addressCountry: "FR" } },
+  image: `${SITE}/films/partage-academy.jpg`,
+  organizer: { "@type": "Organization", name: "Timewalk Studio", url: SITE },
+  url: `${SITE}/academy`,
+}));
 
 const ETAPES = [
   ["cnc-auteur-humain-aides", "Scénario", "L’idée, le pitch, le personnage et la structure du récit."],
@@ -49,6 +62,7 @@ const PRATIQUE = [
 export default function AcademyPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(DATES)} />
       <section className="affiche">
         <figure>
           <img src="/films/academy-facade.jpg" alt="L’entrée du Studio Ferber, rue Pierre Mouillard. Une personne au casque audio et au sac à dos attend devant la porte." width={1230} height={1106} />

@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Film from "../../components/Film";
 import { FILMS } from "../../lib/site";
+import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Films",
-  description: "Les films réalisés par Timewalk avec l’IA pour le consortium AI is Law, l’ACE, l’AFDIT et la Phenix League.",
-};
+export const metadata: Metadata = fiche("/films", "Films réalisés avec l’IA",
+  "Les films réalisés par Timewalk avec l’IA pour le consortium AI is Law, l’ACE, l’AFDIT et la Phenix League. Quatre productions à regarder en ligne.");
 
 export default function FilmsPage() {
   return (

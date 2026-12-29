@@ -72,6 +72,8 @@ export const FILMS = [
 export const SESSIONS = [
   {
     id: "printemps",
+    debut: "2027-04-12",
+    fin: "2027-04-14",
     jours: "12, 13, 14",
     mois: "avril 2027",
     dates: "Du lundi 12 au mercredi 14 avril 2027",
@@ -80,6 +82,8 @@ export const SESSIONS = [
   },
   {
     id: "ete",
+    debut: "2027-06-29",
+    fin: "2027-07-01",
     jours: "29, 30, 1er",
     mois: "juin et juillet 2027",
     dates: "Du mardi 29 juin au jeudi 1er juillet 2027",
@@ -88,6 +92,8 @@ export const SESSIONS = [
   },
   {
     id: "automne",
+    debut: "2027-11-02",
+    fin: "2027-11-04",
     jours: "2, 3, 4",
     mois: "novembre 2027",
     dates: "Du mardi 2 au jeudi 4 novembre 2027",

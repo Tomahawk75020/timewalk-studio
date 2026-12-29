@@ -4,9 +4,10 @@ import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
 import { FERBER } from "../../../lib/site";
+import { fiche } from "../../../lib/seo";
 
 const P = LISTE_PROJETS[2];
-export const metadata: Metadata = { title: P.titre, description: P.chapo };
+export const metadata: Metadata = fiche("/innovation/conservatoire-des-interpretes", P.titre, P.chapo);
 
 const GESTES = [
   ["Déposer", "Un interprète choisit ce qu’il confie : des rôles, une voix, des gestes, des carnets de travail."],

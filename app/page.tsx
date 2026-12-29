@@ -12,7 +12,11 @@ import { FICHES } from "../lib/actu";
 import { ANNONCES } from "../lib/annonces";
 import { FIGURES } from "../lib/collection";
 import { LISTE_PROJETS } from "../lib/projets";
+import { fiche } from "../lib/seo";
 import { FILMS, SESSIONS, TARIF } from "../lib/site";
+
+export const metadata = fiche("/", "Timewalk, studio de création IA à Paris 20e",
+  "Films, avatars et formation à la création IA, au Studio Ferber, Paris 20e. Parlez avec l’avatar de Victor Hugo, qui cite ses textes et ses sources.", { long: true });
 
 const METIERS: Volet[] = [
   { titre: "Films et effets", texte: "Écriture, direction artistique, génération des images, voix, montage : nous tenons toute la chaîne.", href: "/films", lien: "Voir les films", image: "/films/metier-effets.jpg", video: "metier-effets" },

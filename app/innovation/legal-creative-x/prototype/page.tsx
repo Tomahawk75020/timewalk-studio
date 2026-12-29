@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Demonstrateur from "../../../../components/Demonstrateur";
+import { fiche } from "../../../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Prototype Legal Creative X",
-  description:
-    "Choisir des textes de Victor Hugo, déclarer un usage, enregistrer un accord, puis dialoguer avec un agent qui cite ses sources.",
-};
+export const metadata: Metadata = fiche("/innovation/legal-creative-x/prototype", "Prototype Legal Creative X",
+  "Choisir des textes de Victor Hugo, déclarer un usage, enregistrer un accord, puis dialoguer avec un agent qui cite ses sources.");
 
 export default function DemonstrateurPage() {
   return (

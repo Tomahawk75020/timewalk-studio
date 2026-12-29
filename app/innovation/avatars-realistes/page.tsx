@@ -4,9 +4,10 @@ import Boucle from "../../../components/Boucle";
 import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
+import { fiche } from "../../../lib/seo";
 
 const P = LISTE_PROJETS[0];
-export const metadata: Metadata = { title: P.titre, description: P.chapo };
+export const metadata: Metadata = fiche("/innovation/avatars-realistes", P.titre, P.chapo);
 
 export default function AvatarsRealistesPage() {
   return (

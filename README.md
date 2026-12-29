@@ -40,6 +40,13 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
   la réponse à un autre. Un lien peut remplir le début du formulaire :
   `/contact?sujet=source&figure=curie`
 
+## Référencement
+
+- `lib/seo.ts` : titre, résumé, adresse de référence et image de partage. Toute nouvelle page l'utilise
+- `app/sitemap.ts` : ajouter chaque nouvelle page à la liste `PAGES`
+- `app/feed.xml` : flux RSS des articles et des annonces
+- `app/api/indexnow` : signale les pages à Bing chaque lundi
+
 ## Les formulaires
 
 Ils partent par Resend. Variables à créer dans Vercel (Settings, Environment
