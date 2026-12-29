@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FIGURES } from "../../lib/collection";
 import CREDITS from "../../lib/credits.json";
 
@@ -44,6 +45,15 @@ export default function MentionsPage() {
             Le site ne dépose pas de cookie de mesure d’audience. Le démonstrateur
             enregistre l’accord et les questions dans le stockage local de votre
             navigateur. Le bouton « Effacer et recommencer » les supprime.
+          </p>
+          <p className="mt-3">
+            Les informations saisies dans un formulaire nous sont transmises par
+            e-mail, par l’intermédiaire du prestataire Resend (États-Unis). Elles
+            servent uniquement à traiter votre demande ou, pour la liste
+            d’ouverture, à vous prévenir. Vous pouvez demander à les consulter, à
+            les corriger ou à les supprimer depuis la{" "}
+            <Link href="/contact" className="lien">page de contact</Link>, et
+            adresser une réclamation à la CNIL.
           </p>
         </div>
         <div>
