@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import Menu from "../components/Menu";
 import { ADRESSE, LINKEDIN, SITE } from "../lib/site";
 import "./globals.css";
@@ -36,8 +37,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-screen flex-col">
         <header className="entete">
           <div className="cadre">
-            <Link href="/" className="marque">
-              Timewalk
+            <Link href="/" aria-label="Timewalk, accueil">
+              <Logo />
             </Link>
             <Menu />
           </div>
@@ -46,8 +47,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <footer className="border-t border-studio-paper/20 py-14">
           <div className="cadre duo">
             <div>
-              <p className="marque">Timewalk</p>
-              <p className="mt-3">
+              <Logo className="grand" />
+              <p className="mt-6">
                 Studio Ferber
                 <br />
                 {ADRESSE}
