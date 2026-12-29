@@ -282,6 +282,8 @@ const REGLES: Regle[] = [
   },
 ];
 
+export const REPERES = REGLES.filter((r) => r.repere).map((r) => r.texte);
+
 const POEME = /\b(recit\w*|dis moi|lis moi|lisez moi|un) (moi )?(un |de la |tes |vos )?(poeme|poemes|poesie|vers)\b/;
 const EXPLIQUER =
   /^(et )?(pourquoi|comment ca|c est a dire|explique\w*|expliquez moi|je (ne )?comprends (pas|rien).*|j ai pas compris|plus simplement|quel (est le )?contexte|que voulez vous dire|que veux tu dire|ca veut dire quoi)( (moi|ca|cela|ce passage|ce texte|ce poeme))*$/;
@@ -312,7 +314,8 @@ const PONTS: [RegExp, string][] = [
 ];
 
 export type Tour = {
-  sorte: "citation" | "avatar" | "repere";
+  /* « libre » : réplique rédigée par un modèle d'IA (voir hugo-libre.ts). */
+  sorte: "citation" | "avatar" | "repere" | "libre";
   question: string;
   texte: string;
   passage?: Passage;
@@ -320,6 +323,8 @@ export type Tour = {
   suites: string[];
   /* Année à partir de laquelle le texte demandé existe. */
   allerEn?: number;
+  /* Réponse à ne jamais confier à un modèle : aide, identité, politesses. */
+  fixe?: true;
 };
 
 const distance1 = (a: string, b: string): boolean => {
@@ -367,7 +372,7 @@ export function converser(
     return { ...converser(dernier.suites[0], options), question };
 
   const regle = REGLES.find((r) => r.motif.test(texte));
-  if (regle) return { sorte: regle.repere ? "repere" : "avatar", question, texte: regle.texte, suites: regle.suites };
+  if (regle) return { sorte: regle.repere ? "repere" : "avatar", question, texte: regle.texte, suites: regle.suites, ...(!regle.repere && { fixe: true as const }) };
 
   /* Certains sujets ont leur page attitrée. */
   const attitres = (PAGES.find(([m]) => m.test(texte))?.[1] ?? []).flatMap((id) =>
@@ -420,7 +425,9 @@ export function converser(
 export function compteRendu(tours: Tour[]): string {
   return [
     "Conversation avec l’avatar de Victor Hugo, timewalk.studio",
-    "Les citations sont de Victor Hugo. Les autres phrases sont écrites par Timewalk.",
+    tours.some((t) => t.sorte === "libre")
+      ? "Les citations sont de Victor Hugo. Les réponses de l’avatar sont rédigées par une IA et peuvent contenir des erreurs."
+      : "Les citations sont de Victor Hugo. Les autres phrases sont écrites par Timewalk.",
     ...tours.map((t) =>
       [
         `Question : ${t.question}`,

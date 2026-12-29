@@ -7,10 +7,13 @@ export const metadata: Metadata = {
   description: "Posez vos questions à l’avatar de Victor Hugo. Il répond avec vingt-six de ses textes, cités mot pour mot, et chaque source peut être ouverte.",
 };
 
+/* La conversation libre apparaît quand la clé et le modèle sont réglés sur l’hébergement. */
+const LIBRE = Boolean(process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL);
+
 export default function DemonstrateurPage() {
   return (
     <>
-      <Dialogue>
+      <Dialogue libre={LIBRE}>
         <h1 className="t1">Parler avec Victor Hugo</h1>
       </Dialogue>
       <section className="clair bloc" aria-labelledby="t-fabrique">
@@ -24,9 +27,17 @@ export default function DemonstrateurPage() {
             </p>
             <p className="corps mt-5">
               Les phrases qui relient les citations et les repères sur sa vie
-              sont écrits par Timewalk. Aucun modèle d’IA ne rédige de réponse
-              pendant la conversation.
+              sont écrits par Timewalk.{" "}
+              {!LIBRE && "Aucun modèle d’IA ne rédige de réponse pendant la conversation."}
             </p>
+            {LIBRE && (
+              <p className="corps mt-5">
+                Si vous activez la conversation libre, une IA d’Anthropic
+                rédige les réponses avec ces mêmes textes et repères. Elle
+                désigne le passage à citer et le site affiche l’original. Elle
+                peut se tromper dans ses propres phrases.
+              </p>
+            )}
           </div>
           <div className="grid content-start justify-items-start gap-6">
             <h2 className="t2">Pour aller plus loin</h2>

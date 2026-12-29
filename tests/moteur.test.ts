@@ -1,3 +1,4 @@
+import { controler, masquer } from "../lib/hugo-libre.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -147,4 +148,20 @@ test("la conversation garde le fil et respecte l'année", () => {
   assert.notEqual(deux.passage?.id, dire("Que dites-vous de la misère ?").passage?.id);
   assert.equal(dire("Parlez-moi de Gavroche", [], 1849).allerEn, 1862);
   assert.equal(dire("Que dites-vous de la misère ?", [], 1849).ressource?.id, "misere-1849");
+});
+
+test("la conversation libre est relue avant affichage", () => {
+  const lire = (b: unknown, annee = 1885) => controler(b, "q", annee, vie);
+  const bon = { texte: "J’ai écrit pour les pauvres.", passage: "misere-1849-1", suites: ["Qui est Cosette ?"] };
+  assert.equal(lire(bon)?.ressource?.id, "misere-1849");
+  assert.equal(lire(bon, 1832)?.passage, undefined);
+  assert.equal(lire({ ...bon, passage: "invente" })?.passage, undefined);
+  assert.equal(lire({ ...bon, texte: "J’ai dit : « la liberté est un soleil qui ne dort jamais »." }), null);
+  assert.ok(lire({ ...bon, texte: "J’ai publié « Le Dernier Jour d’un condamné »." }));
+  assert.equal(lire({ passage: "aucun" }), null);
+  assert.equal(lire(null), null);
+  assert.equal(masquer("ecris a jean@exemple.fr ou 06 12 34 56 78"), "ecris a [adresse retirée] ou [numéro retiré]");
+  assert.equal(masquer("En 1849 puis 1862"), "En 1849 puis 1862");
+  assert.equal(dire("j'ai envie de mourir").fixe, true);
+  assert.equal(dire("Quand es-tu né ?").fixe, undefined);
 });

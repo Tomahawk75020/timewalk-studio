@@ -44,7 +44,10 @@ export default function MentionsPage() {
           <p className="mt-3">
             Le site ne dépose pas de cookie de mesure d’audience. Les
             questions posées à l’avatar de Victor Hugo restent sur votre appareil et
-            disparaissent quand vous quittez la page. Le prototype Legal Creative X
+            disparaissent quand vous quittez la page.{" "}
+            {process.env.ANTHROPIC_API_KEY && process.env.ANTHROPIC_MODEL &&
+              "Si vous activez la conversation libre, réservée aux 15 ans et plus, vos questions et les réponses précédentes sont envoyées à Anthropic (États-Unis), qui les conserve environ trente jours. Timewalk ne les enregistre pas. "}
+            Le prototype Legal Creative X
             enregistre l’accord et les questions dans le stockage local de votre
             navigateur. Le bouton « Effacer et recommencer » les supprime.
           </p>

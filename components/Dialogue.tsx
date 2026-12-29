@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ACCUEIL, compteRendu, converser, DEPART, PRISES, type Tour } from "../lib/hugo";
+import { masquer, TOURS_TRANSMIS } from "../lib/hugo-libre";
 import exil from "../lib/corpus-hugo.json";
 import vie from "../lib/textes-hugo.json";
 import type { Ressource } from "../lib/types";
@@ -19,7 +20,10 @@ export function Poser({ question, annee, children }: { question: string; annee?:
   );
 }
 
-export default function Dialogue({ children }: { children: ReactNode }) {
+/* libre : la page propose aussi la conversation rédigée par un modèle d'IA, sur accord du visiteur. */
+export default function Dialogue({ children, libre = false }: { children: ReactNode; libre?: boolean }) {
+  const [accord, setAccord] = useState(false);
+  const [simple, setSimple] = useState(false);
   const [tours, setTours] = useState<Tour[]>([]);
   const [attente, setAttente] = useState("");
   const [saisie, setSaisie] = useState("");
@@ -84,6 +88,27 @@ export default function Dialogue({ children }: { children: ReactNode }) {
     setPrise("");
   }
 
+  /* Rend null en cas de panne, de quota ou de réponse écartée : la conversation continue avec les textes. */
+  async function demander(question: string, a: number, precedents: Tour[]): Promise<Tour | null> {
+    try {
+      const r = await fetch("/api/hugo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: masquer(question),
+          annee: a,
+          simple,
+          precedents: precedents.filter((t) => !t.fixe).slice(-TOURS_TRANSMIS).map((t) => ({ question: masquer(t.question), reponse: t.texte })),
+        }),
+        signal: AbortSignal.timeout(30_000),
+      });
+      const { tour } = await r.json();
+      return r.ok && tour ? { ...tour, question } : null;
+    } catch {
+      return null;
+    }
+  }
+
   function poser(texte: string, en?: number) {
     const question = texte.trim();
     if (!question || attente) return;
@@ -92,9 +117,10 @@ export default function Dialogue({ children }: { children: ReactNode }) {
     setCopie("");
     setAttente(question);
     /* Un temps de réflexion, pour que la réponse se lise comme une réponse. */
-    minuterie.current = window.setTimeout(() => {
+    minuterie.current = window.setTimeout(async () => {
       const { tours: precedents, annee: a } = etat.current;
-      const tour = converser(question, { catalogue: CATALOGUE, annee: en ?? a, precedents });
+      const local = converser(question, { catalogue: CATALOGUE, annee: en ?? a, precedents });
+      const tour = (libre && accord && !local.fixe && (await demander(question, en ?? a, precedents))) || local;
       setTours([...precedents, tour]);
       setAttente("");
       const nom = tour.passage && PRISES[tour.passage.id];
@@ -160,6 +186,7 @@ export default function Dialogue({ children }: { children: ReactNode }) {
                   </blockquote>
                 )}
                 {t.sorte === "repere" && <p className="note">Repère écrit par Timewalk</p>}
+                {t.sorte === "libre" && <p className="note">Réponse rédigée par une IA à partir des textes du site</p>}
               </div>
             ))}
             {attente && (
@@ -182,6 +209,16 @@ export default function Dialogue({ children }: { children: ReactNode }) {
             ))}
           </div>
 
+          {libre && (
+            <label className="accord">
+              <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
+              <span>
+                Activer la conversation libre. J’ai 15 ans ou plus et j’accepte que mes questions soient envoyées à Anthropic,
+                dont l’IA rédige alors les réponses. Je n’y mets ni nom ni coordonnées.
+              </span>
+            </label>
+          )}
+
           <form onSubmit={(e) => { e.preventDefault(); poser(saisie); }}>
             <label htmlFor="q-hugo" className="sr-only">Votre question à Victor Hugo</label>
             <input id="q-hugo" value={saisie} onChange={(e) => setSaisie(e.target.value)} maxLength={300} autoComplete="off" placeholder="Votre question à Victor Hugo" />
@@ -197,11 +234,19 @@ export default function Dialogue({ children }: { children: ReactNode }) {
                 ))}
               </select>
             </label>
+            {accord && (
+              <label>
+                <input type="checkbox" checked={simple} onChange={(e) => setSimple(e.target.checked)} /> Avec des mots simples
+              </label>
+            )}
             {tours.length > 0 && <button type="button" className="lien" onClick={copier}>Copier l’échange</button>}
             <span role="status">{copie}</span>
           </div>
           <p className="note">
-            Avatar, image et voix créés avec l’IA. Les citations sont de Victor Hugo, mot pour mot. Vos questions restent sur votre appareil.
+            Avatar, image et voix créés avec l’IA. Les citations sont de Victor Hugo, mot pour mot.{" "}
+            {accord
+              ? "L’IA peut se tromper dans les autres phrases : vérifiez avec la source."
+              : "Vos questions restent sur votre appareil."}
           </p>
         </div>
       </div>

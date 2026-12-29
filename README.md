@@ -45,6 +45,7 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 Ils partent par Resend. Variables à créer dans Vercel (Settings, Environment
 Variables), puis redéployer :
 
+- `ANTHROPIC_API_KEY` et `ANTHROPIC_MODEL` : la conversation libre avec Victor Hugo (`app/api/hugo`). Sans ces deux variables, la page répond avec ses textes, sans modèle. Redéployer après un changement.
 - `RESEND_API_KEY` : la clé du compte Resend
 - `CONTACT_DESTINATAIRE` : l'adresse qui reçoit les messages
 - `CONTACT_EXPEDITEUR` (facultatif) : l'expéditeur, une fois le domaine validé
