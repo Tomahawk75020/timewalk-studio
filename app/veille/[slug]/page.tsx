@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reseaux from "../../../components/Reseaux";
 import { SITE } from "../../../lib/site";
-import { ARTICLES, jour } from "../../../lib/veille";
+import { ARTICLES, REDIGE, actualite, jour } from "../../../lib/veille";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: a.titre,
     description: a.chapo,
-    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, publishedTime: a.date, url: `/veille/${slug}`, images },
+    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, publishedTime: REDIGE, url: `/veille/${slug}`, images },
     twitter: { card: "summary_large_image", images },
   };
 }
@@ -34,7 +34,7 @@ export default async function ArticlePage({ params }: Props) {
     <article className="article bloc">
       <p className="date"><Link href="/veille" className="lien">Veille</Link>, {a.secteur}</p>
       <h1 className="t1 mt-5">{a.titre}</h1>
-      <p className="petit mt-5"><time dateTime={a.date}>{jour(a.date)}</time></p>
+      <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={REDIGE}>{jour(REDIGE)}</time>.</p>
       <p className="chapo mt-8">{a.chapo}</p>
       <div className="texte mt-10">
         {a.corps.map((b, n) => ("h" in b ? <h2 key={n} className="t2">{b.h}</h2> : <p key={n}>{b.p}</p>))}
