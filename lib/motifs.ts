@@ -100,6 +100,13 @@ DESSINS.montage = () =>
   [0, 1, 2].map((k) => { let x = 60; return [90, 150, 70, 190, 110].map((w, i) => { const g = boite(x, 120 + k * 92, w, 70, (i + k) % 4 === 1 ? N : G, (i + k) % 4 === 1 ? L : P, 2.5) + (k === 2 ? suite(Math.floor(w / 10) - 2, (j) => trait(x + 14 + j * 10, 339 - amplitude(j + i) * 0.22, x + 14 + j * 10, 339 + amplitude(j + i) * 0.22, "#f5f3ee99", 3)) : ""); x += w + 14; return g; }).join(""); }).join("") +
   trait(438, 70, 438, 420, L, 4) + `<path d="M424 60h28l-14 22Z" fill="${L}"/>`;
 
+/* Les cinq outils de Legal Creative X */
+DESSINS.rightshub = () => suite(5, (i) => { const h = [120, 210, 310, 210, 120][i]; return boite(210 + i * 82, 410 - h, 52, h, i === 2 ? L : P); });
+DESSINS.rightsgraph = () => { const n = [[230, 130], [570, 130], [230, 370], [570, 370], [400, 80], [400, 420]]; return n.map(([x, y]) => trait(400, 250, x, y, P, 4)).join("") + n.map(([x, y]) => boite(x - 26, y - 26, 52, 52, G, P, 4)).join("") + boite(364, 214, 72, 72, L); };
+DESSINS.rightspass = () => boite(270, 80, 240, 330, G, P, 4) + [150, 205, 260].map((y) => trait(310, y, 470, y, P, 4)).join("") + boite(440, 330, 110, 110, L) + `<path d="M466 384l22 24 40 -48" fill="none" stroke="${N}" stroke-width="9"/>`;
+DESSINS.rightsflow = () => [[200, 400], [260, 280], [320, 160]].map(([x, w], i) => boite(x, 120 + i * 100, w, 44, i === 2 ? L : P)).join("");
+DESSINS.rightsmeter = () => suite(5, (i) => boite(210 + i * 82, 410 - (70 + i * 62), 52, 70 + i * 62, i === 4 ? L : P));
+
 /* Projets */
 DESSINS["conservatoire-des-interpretes"] = () =>
   [0, 1, 2, 3].map((i) => `<g transform="translate(${-190 + i * 130} 0)" opacity="${1 - i * 0.2}"><path d="${PROFIL}" fill="${i ? "none" : G}" stroke="${i ? L : P}" stroke-width="3"${i ? ` stroke-dasharray="${14 - i * 3} ${4 + i * 4}"` : ""}/></g>`).reverse().join("") +
@@ -109,6 +116,20 @@ DESSINS["legal-creative-x"] = () => {
   return [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 3], [1, 8], [2, 8], [2, 7], [4, 9], [5, 9], [5, 6]].map(([a, b], i) => trait(n[a][0], n[a][1], n[b][0], n[b][1], i < 7 ? L : "#f5f3ee66", i < 7 ? 3 : 2)).join("") +
     n.map(([x, y, k], i) => rond(x, y, k, i ? G : N, i ? P : L, i ? 2.5 : 4)).join("") + `<path d="M378 250l16 18 30-38" stroke="${L}" stroke-width="6" fill="none"/>`;
 };
+
+/* Même tête, dessinée d'un côté et maillée de l'autre */
+const maille = (cx: number, c: string, demi: boolean) =>
+  suite(9, (i) => { const t = -0.8 + i * 0.2, y = r(240 + t * 170), w = r(118 * Math.sqrt(1 - t * t)); return `<path d="M${demi ? cx : cx - w} ${y}Q${cx + (demi ? w / 2 : 0)} ${y + 22} ${cx + w} ${y}" fill="none" stroke="${c}" stroke-width="2"/>`; }) +
+  [40, 80].map((w) => `<path d="M${cx} 70C${cx + w * 1.33} 90 ${cx + w * 1.33} 390 ${cx} 410" fill="none" stroke="${c}" stroke-width="2"/>` + (demi ? "" : `<path d="M${cx} 70C${cx - w * 1.33} 90 ${cx - w * 1.33} 390 ${cx} 410" fill="none" stroke="${c}" stroke-width="2"/>`)).join("");
+const tete = (cx: number) =>
+  `<ellipse cx="${cx}" cy="240" rx="118" ry="170" fill="${G}" stroke="${P}" stroke-width="3"/>`;
+DESSINS["avatars-realistes"] = () =>
+  tete(400) + maille(400, L, true) + trait(400, 40, 400, 440, L, 3) +
+  `<path d="M326 218q24 -20 48 0q-24 16 -48 0Z" fill="none" stroke="${P}" stroke-width="3"/>` + rond(350, 217, 6, P) +
+  `<path d="M400 226l-20 66h20M350 338q26 14 50 4" fill="none" stroke="${P}" stroke-width="3"/>` + trait(60, 470, 740, 470, "#f5f3ee66");
+DESSINS["avatar-3d"] = () =>
+  tete(400) + maille(400, L, false) + trait(400, 70, 400, 410, L, 2) +
+  `<ellipse cx="400" cy="430" rx="230" ry="34" fill="none" stroke="${A}" stroke-width="2.5"/><path d="M612 404l22 14 -4 -26" fill="none" stroke="${A}" stroke-width="2.5"/>`;
 
 const RUBRIQUES: Record<string, string> = {
   "Expériences immersives": "raffaella-carra-concert-hologramme",

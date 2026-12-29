@@ -26,7 +26,7 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 - `app/page.tsx` : la liste `METIERS` règle la partie Notre expertise ; vidéos
   `metier-*.mp4` dans `public/films`, avec une image du même nom
 - `app/studio/page.tsx` : ajouter les photos des lieux dans `PHOTOS`
-- `lib/projets.ts` : les projets ; une page par projet dans `app/projets`
+- `lib/projets.ts` : les projets ; une page par projet dans `app/innovation` (rubrique Innovation)
 - `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
 - `public/marque` : logo officiel, charte de décembre 2026
 - `lib/formulaires.ts` : les champs des formulaires. `si` affiche un champ selon

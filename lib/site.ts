@@ -9,7 +9,7 @@ export const MENU = [
   ["/collection", "Collection"],
   ["/films", "Films"],
   ["/academy", "Academy"],
-  ["/projets", "Projets"],
+  ["/innovation", "Innovation"],
   ["/actu-tech", "Actu Tech"],
   ["/offres", "Offres"],
   ["/studio", "Studio Ferber"],

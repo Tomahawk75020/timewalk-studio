@@ -38,6 +38,7 @@ export const SUJETS = {
 export const PROJETS = {
   conservatoire: "Le Conservatoire des interprètes",
   "legal-creative-x": "Legal Creative X",
+  "avatars-realistes": "Des avatars plus réalistes",
 } as const;
 const S = SUJETS;
 const sujet = (...v: string[]): Champ["si"] => ["sujet", v];

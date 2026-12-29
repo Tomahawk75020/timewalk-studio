@@ -28,7 +28,7 @@ const METIERS = [
     video: "metier-immersif",
     scene: "Traversée d’un récif de coraux",
     titre: "Expériences immersives",
-    texte: "Réalité virtuelle et hologrammes, en partenariat avec le Laval Virtual Center (ENSAM).",
+    texte: "Réalité virtuelle et hologrammes, en partenariat avec l’Institut Arts et Métiers de Laval (ENSAM).",
   },
   {
     video: "",
@@ -118,7 +118,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-actu">
+      <section className="clair bloc" aria-labelledby="t-innovation">
+        <div className="cadre">
+          <div className="tete">
+            <h2 id="t-innovation" className="t1">Innovation</h2>
+            <Link href="/innovation" className="lien">Voir la rubrique</Link>
+          </div>
+          <p className="chapo">
+            Créer des avatars crédibles, suivre les droits de chaque œuvre et
+            transmettre le travail des interprètes : trois projets qui se
+            nourrissent les uns les autres.
+          </p>
+          <ul className="vignettes mt-14">
+            {LISTE_PROJETS.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/innovation/${p.slug}`}>
+                  <Visuel slug={p.slug} />
+                  <span className="grid content-start gap-3">
+                    <span className="date">{p.etat}</span>
+                    <span className="t2">{p.titre}</span>
+                    <span>{p.chapo}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bloc" aria-labelledby="t-actu">
         <div className="cadre">
           <div className="tete">
             <h2 id="t-actu" className="t1">Actu Tech</h2>
@@ -164,48 +192,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bloc" aria-labelledby="t-projets">
-        <div className="cadre">
-          <div className="tete">
-            <h2 id="t-projets" className="t1">Projets</h2>
-            <Link href="/projets" className="lien">Voir les projets</Link>
-          </div>
-          <ul className="vignettes paire">
-            {LISTE_PROJETS.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/projets/${p.slug}`}>
-                  <Visuel slug={p.slug} />
-                  <span className="grid content-start gap-3">
-                    <span className="date">{p.etat}</span>
-                    <span className="t2">{p.titre}</span>
-                    <span>{p.chapo}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="ouverture" className="clair bloc scroll-mt-16" aria-labelledby="t-abo">
-        <div className="cadre duo">
-          <div className="grid content-start gap-6">
-            <h2 id="t-abo" className="t2">Un abonnement à {TARIF} par mois, à l’ouverture</h2>
-            <p className="corps">
-              Le dialogue avec les avatars se fera depuis un compte personnel.
-              L’abonnement comprendra un volume de conversation mensuel fixé à
-              l’avance, compté en tokens, parce que chaque réponse demande du
-              calcul.
-            </p>
-            <p className="corps">
-              Les abonnements ne sont pas encore ouverts. Les inscrits sur la
-              liste seront prévenus les premiers.
-            </p>
-          </div>
-          <Ecrire nom="ouverture" />
-        </div>
-      </section>
-
       <section className="bloc" aria-labelledby="t-etapes">
         <div className="cadre">
           <h2 id="t-etapes" className="t2">Où en est Timewalk</h2>
@@ -230,6 +216,25 @@ export default function HomePage() {
             </Link>
             <Reseaux className="mt-4" />
           </div>
+        </div>
+      </section>
+
+      <section id="ouverture" className="clair bloc scroll-mt-16" aria-labelledby="t-abo">
+        <div className="cadre duo">
+          <div className="grid content-start gap-6">
+            <h2 id="t-abo" className="t2">Un abonnement à {TARIF} par mois, à l’ouverture</h2>
+            <p className="corps">
+              Le dialogue avec les avatars se fera depuis un compte personnel.
+              L’abonnement comprendra un volume de conversation mensuel fixé à
+              l’avance, compté en tokens, parce que chaque réponse demande du
+              calcul.
+            </p>
+            <p className="corps">
+              Les abonnements ne sont pas encore ouverts. Les inscrits sur la
+              liste seront prévenus les premiers.
+            </p>
+          </div>
+          <Ecrire nom="ouverture" />
         </div>
       </section>
     </>

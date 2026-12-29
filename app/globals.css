@@ -209,6 +209,11 @@
   @media (min-width: 640px) { .repere figcaption { grid-template-columns: auto 1fr; } }
   .ensuite { display: grid; gap: 24px; align-items: center; }
   @media (min-width: 640px) { .ensuite { grid-template-columns: 240px 1fr; } }
+  .briques > li { display: grid; gap: 20px 40px; padding-block: 32px; border-top: 1px solid currentColor; }
+  .briques > li:last-child { border-bottom: 1px solid currentColor; }
+  .briques .exemple { display: grid; align-content: start; gap: 8px; padding-left: 20px; border-left: 2px solid var(--laiton-fonce); }
+  @media (max-width: 899px) { .briques .visuel { max-width: 200px; } }
+  @media (min-width: 900px) { .briques > li { grid-template-columns: 200px 1fr 1fr; } }
   .chaine { display: grid; gap: 16px; }
   .chaine li { border-top: 2px solid #f5f3ee40; padding-top: 16px; animation: maillon 5.4s infinite; }
   @media (min-width: 900px) { .chaine { grid-template-columns: repeat(6, 1fr); } }

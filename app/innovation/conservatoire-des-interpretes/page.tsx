@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
 import { FERBER } from "../../../lib/site";
 
-const P = LISTE_PROJETS[0];
+const P = LISTE_PROJETS[2];
 export const metadata: Metadata = { title: P.titre, description: P.chapo };
 
 const GESTES = [
@@ -19,7 +20,7 @@ export default function ConservatoirePage() {
     <>
       <section className="bloc">
         <div className="cadre">
-          <p className="date"><Link href="/projets" className="lien">Projets</Link>, {P.etat.toLowerCase()}</p>
+          <p className="date"><Link href="/innovation" className="lien">Innovation</Link>, {P.etat.toLowerCase()}</p>
           <h1 className="t1 mt-5">{P.titre}</h1>
           <p className="chapo mt-6">
             Que devient le jeu d’une actrice ou d’un danseur quand une IA peut
@@ -72,11 +73,13 @@ export default function ConservatoirePage() {
             Nous cherchons des comédiens, des danseurs, des musiciens, des écoles
             et des juristes pour définir les règles du dépôt. Les outils de suivi
             des droits sont étudiés dans{" "}
-            <Link className="lien" href="/projets/legal-creative-x">Legal Creative X</Link>.
+            <Link className="lien" href="/innovation/legal-creative-x">Legal Creative X</Link>.
           </p>
           <Link href={`/contact?sujet=projet&projet=${P.contact}`} className="bouton">Nous écrire sur ce projet</Link>
         </div>
       </section>
+
+      <Ensemble slug={P.slug} />
     </>
   );
 }

@@ -5,25 +5,25 @@ import { LISTE_PROJETS } from "../../lib/projets";
 import { FERBER } from "../../lib/site";
 
 export const metadata: Metadata = {
-  title: "Projets",
-  description: "Le Conservatoire des interprètes et Legal Creative X : les projets de Timewalk sur la transmission et les droits.",
+  title: "Innovation",
+  description: "Le Conservatoire des interprètes, Legal Creative X et la recherche sur les avatars réalistes : les projets de Timewalk.",
 };
 
-export default function ProjetsPage() {
+export default function InnovationPage() {
   return (
     <>
       <section className="bloc">
         <div className="cadre">
-          <h1 className="t1">Projets</h1>
+          <h1 className="t1">Innovation</h1>
           <p className="chapo mt-6">
-            Deux projets au long cours, sur la même question : comment une œuvre
-            ou un jeu d’acteur peut passer par l’IA sans échapper à la personne
-            qui l’a créé.
+            Nos trois projets se complètent. La recherche sur les avatars et le
+            suivi des droits préparent un lieu, le Conservatoire, où les
+            interprètes pourront transmettre leur travail.
           </p>
-          <ul className="vignettes paire mt-16">
+          <ul className="vignettes mt-16">
             {LISTE_PROJETS.map((p) => (
               <li key={p.slug}>
-                <Link href={`/projets/${p.slug}`}>
+                <Link href={`/innovation/${p.slug}`}>
                   <Visuel slug={p.slug} />
                   <span className="grid content-start gap-3">
                     <span className="date">{p.etat}</span>
