@@ -21,6 +21,8 @@
   --texte: var(--font-newsreader), Georgia, serif;
 }
 
+@media (min-width: 900px) { :root { --marge: 56px; } }
+
 @layer base {
   html { scroll-behavior: smooth; }
   body {
@@ -41,7 +43,7 @@
 
 @layer components {
   .cadre { width: min(1240px, 100% - 48px); margin-inline: auto; }
-  @media (min-width: 900px) { :root { --marge: 56px; } .cadre { width: min(1240px, 100% - 112px); } }
+  @media (min-width: 900px) { .cadre { width: min(1240px, 100% - 112px); } }
   .bloc { padding-block: clamp(64px, 9vw, 120px); }
   .clair { background: var(--papier); color: var(--encre); }
 
