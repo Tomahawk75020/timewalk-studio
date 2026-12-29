@@ -58,9 +58,15 @@ export default function MentionsPage() {
                 <a href={c.page} className="underline decoration-studio-brass/60 underline-offset-4 hover:text-studio-brass">
                   {FIGURES.find((f) => f.id === c.id)?.nom}
                 </a>
-                , {c.auteur ? `${c.auteur}, ` : ""}{c.licence}
+                , {c.auteur ? `${c.auteur}, ` : ""}
+                {c.licence.includes("BY-SA 4.0") ? (
+                  <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">{c.licence}</a>
+                ) : (
+                  c.licence
+                )}
               </li>
             ))}
+            <li>Pierre-Victor Continsouza, réclame pour le Pathé-Baby, 1924, domaine public</li>
           </ul>
         </div>
         <div>

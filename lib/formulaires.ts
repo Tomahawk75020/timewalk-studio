@@ -1,18 +1,45 @@
 import { FIGURES } from "./collection";
+import { SESSIONS } from "./site";
 
 /* Champs partagés entre les pages et la route d'envoi. */
 export type Champ = {
   nom: string;
   libelle: string;
-  type: "text" | "email" | "select" | "textarea";
-  choix?: string[];
+  /** « choix » affiche des boutons, « select » une liste déroulante. */
+  type: "text" | "email" | "choix" | "select" | "textarea";
+  choix?: readonly string[];
   requis?: boolean;
   max: number;
   auto?: string;
+  aide?: string;
+  /** Le champ n'apparaît que si un autre champ a l'une de ces valeurs. */
+  si?: [champ: string, valeurs: string[]];
 };
+export type Valeurs = Record<string, string>;
 
 const NOM: Champ = { nom: "nom", libelle: "Votre nom", type: "text", requis: true, max: 120, auto: "name" };
 const COURRIEL: Champ = { nom: "courriel", libelle: "Votre adresse e-mail", type: "email", requis: true, max: 200, auto: "email" };
+export const AUTRE_FIGURE = "Un autre personnage";
+const NOMS = FIGURES.map((f) => f.nom);
+
+/* Les clés servent dans les liens : /contact?sujet=source&figure=curie */
+export const SUJETS = {
+  source: "Transmettre une source",
+  coediteur: "Devenir co-éditeur",
+  film: "Commander un film",
+  avatar: "Un avatar sur mesure",
+  projet: "Rejoindre un projet",
+  investir: "Coproduire ou investir",
+  scolaire: "Un projet scolaire",
+  presse: "Presse",
+  autre: "Autre demande",
+} as const;
+export const PROJETS = {
+  odyssee: "L’Odyssée du cinéma",
+  "legal-creative-x": "Legal Creative X",
+} as const;
+const S = SUJETS;
+const sujet = (...v: string[]): Champ["si"] => ["sujet", v];
 
 export const FORMULAIRES = {
   ouverture: {
@@ -22,14 +49,7 @@ export const FORMULAIRES = {
     usage: "Votre adresse sert uniquement à vous prévenir de l’ouverture. Vous ne payez rien et vous ne vous engagez à rien.",
     champs: [
       COURRIEL,
-      {
-        nom: "figure",
-        libelle: "Avec qui voulez-vous parler en premier ?",
-        type: "select",
-        requis: true,
-        max: 60,
-        choix: FIGURES.map((f) => f.nom),
-      },
+      { nom: "figure", libelle: "Avec qui voulez-vous parler en premier ?", type: "select", requis: true, max: 60, choix: NOMS },
     ] as Champ[],
   },
   academy: {
@@ -38,8 +58,7 @@ export const FORMULAIRES = {
     merci: "Votre demande est envoyée. Nous vous répondrons par e-mail avec le tarif et les modalités.",
     usage: "Ces informations servent uniquement à traiter votre demande.",
     champs: [
-      NOM,
-      COURRIEL,
+      { nom: "session", libelle: "La session qui vous intéresse", type: "choix", requis: true, max: 60, choix: SESSIONS.map((s) => s.court) },
       {
         nom: "profil",
         libelle: "Le ou la stagiaire est",
@@ -48,6 +67,11 @@ export const FORMULAIRES = {
         max: 80,
         choix: ["Lycéen ou lycéenne", "Étudiant ou étudiante", "Professionnel ou professionnelle", "Je représente un établissement"],
       },
+      { nom: "age", libelle: "Âge au moment du stage", type: "text", requis: true, max: 20, si: ["profil", ["Lycéen ou lycéenne"]], aide: "Pour un mineur, la demande est faite par un parent." },
+      { nom: "etablissement", libelle: "Établissement et ville", type: "text", requis: true, max: 160, si: ["profil", ["Je représente un établissement"]] },
+      { nom: "effectif", libelle: "Nombre de participants envisagé", type: "text", max: 40, si: ["profil", ["Je représente un établissement"]] },
+      NOM,
+      COURRIEL,
       { nom: "message", libelle: "Votre projet ou vos questions (facultatif)", type: "textarea", max: 5000 },
     ] as Champ[],
   },
@@ -57,26 +81,51 @@ export const FORMULAIRES = {
     merci: "Votre message est envoyé. Nous vous répondrons par e-mail.",
     usage: "Ces informations servent uniquement à traiter votre message.",
     champs: [
-      NOM,
-      COURRIEL,
-      {
-        nom: "sujet",
-        libelle: "Sujet",
-        type: "select",
-        requis: true,
-        max: 80,
-        choix: [
-          "Un film ou un pack",
-          "Un avatar sur mesure",
-          "Une coproduction",
-          "Investir dans Timewalk",
-          "Un projet scolaire",
-          "Presse",
-          "Autre",
-        ],
-      },
-      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000 },
+      { nom: "sujet", libelle: "Vous souhaitez", type: "choix", requis: true, max: 80, choix: Object.values(S) },
+
+      { nom: "figure", libelle: "Pour quel personnage ?", type: "select", requis: true, max: 60, choix: [...NOMS, AUTRE_FIGURE], si: sujet(S.source, S.coediteur) },
+      { nom: "autre", libelle: "Lequel ?", type: "text", requis: true, max: 120, si: ["figure", [AUTRE_FIGURE]] },
+      { nom: "nature", libelle: "Ce que vous avez trouvé", type: "select", requis: true, max: 80, si: sujet(S.source), choix: ["Un livre ou un article", "Une lettre ou un manuscrit", "Une photographie ou un portrait", "Un enregistrement ou un film", "Un souvenir de famille", "Autre chose"] },
+      { nom: "reference", libelle: "La référence", type: "text", requis: true, max: 400, si: sujet(S.source), aide: "Titre, auteur, date, lieu de conservation ou cote, selon ce que vous avez." },
+      { nom: "lien", libelle: "Un lien vers le document (facultatif)", type: "text", max: 400, si: sujet(S.source) },
+      { nom: "droits", libelle: "À qui appartiennent les droits ?", type: "select", requis: true, max: 80, si: sujet(S.source), choix: ["Domaine public", "À moi ou à ma famille", "À quelqu’un d’autre", "Je ne sais pas"] },
+
+      { nom: "profil", libelle: "Vous êtes", type: "select", requis: true, max: 80, si: sujet(S.coediteur), choix: ["Historien ou historienne", "Chercheur ou chercheuse", "Enseignant ou enseignante", "Bibliothécaire ou archiviste", "Descendant ou ayant droit", "Passionné ou passionnée"] },
+      { nom: "parcours", libelle: "Vos travaux sur ce personnage", type: "textarea", requis: true, max: 3000, si: sujet(S.coediteur), aide: "Publications, recherches, conférences, site personnel ou des années de lecture." },
+
+      { nom: "format", libelle: "Le format", type: "select", requis: true, max: 80, si: sujet(S.film), choix: ["Formats courts pour les réseaux", "Film institutionnel", "Fiction ou documentaire", "Je ne sais pas encore"] },
+      { nom: "personne", libelle: "Qui serait représenté ?", type: "select", requis: true, max: 80, si: sujet(S.avatar), choix: ["Moi-même", "Une autre personne vivante", "Un personnage historique", "Un personnage inventé"], aide: "Pour une personne vivante, nous demandons son accord écrit avant de commencer." },
+      { nom: "projet", libelle: "Quel projet ?", type: "choix", requis: true, max: 80, si: sujet(S.projet), choix: Object.values(PROJETS) },
+      { nom: "apport", libelle: "Votre démarche", type: "select", requis: true, max: 80, si: sujet(S.investir), choix: ["Investir dans la société", "Coproduire un avatar", "Coproduire un film", "Mécénat"] },
+      { nom: "etablissement", libelle: "Établissement et ville", type: "text", requis: true, max: 160, si: sujet(S.scolaire) },
+      { nom: "media", libelle: "Votre média", type: "text", requis: true, max: 160, si: sujet(S.presse) },
+      { nom: "organisation", libelle: "Votre organisation (facultatif)", type: "text", max: 160, auto: "organization", si: sujet(S.film, S.avatar, S.projet, S.investir) },
+      { nom: "delai", libelle: "Votre échéance (facultatif)", type: "text", max: 120, si: sujet(S.film, S.avatar, S.presse) },
+
+      { nom: "message", libelle: "Un commentaire (facultatif)", type: "textarea", max: 5000, si: sujet(S.source, S.coediteur) },
+      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000, si: sujet(S.film, S.avatar, S.projet, S.investir, S.scolaire, S.presse, S.autre) },
+      { ...NOM, si: sujet(...Object.values(S)) },
+      { ...COURRIEL, si: sujet(...Object.values(S)) },
     ] as Champ[],
   },
 };
 export type NomFormulaire = keyof typeof FORMULAIRES;
+
+/* Un champ conditionnel suit aussi la visibilité de celui dont il dépend. */
+export const visibles = (nom: NomFormulaire, v: Record<string, unknown>) => {
+  const vus = new Set<string>();
+  return FORMULAIRES[nom].champs.filter((c) => {
+    const vu = !c.si || (vus.has(c.si[0]) && c.si[1].includes(String(v[c.si[0]] ?? "")));
+    if (vu) vus.add(c.nom);
+    return vu;
+  });
+};
+
+/** Objet et texte du message, pour l'envoi par e-mail comme pour la copie. */
+export function rediger(nom: NomFormulaire, v: Valeurs) {
+  const objet = [v.sujet ?? v.session, v.figure ?? v.projet ?? v.profil, v.nom ?? v.courriel].filter(Boolean).join(", ");
+  return {
+    objet: `[${FORMULAIRES[nom].titre}] ${objet}`,
+    texte: visibles(nom, v).filter((c) => v[c.nom]).map((c) => `${c.libelle.replace(/ \(facultatif\)| \?$/, "")} :\n${v[c.nom]}`).join("\n\n"),
+  };
+}

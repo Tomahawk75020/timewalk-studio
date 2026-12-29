@@ -1,4 +1,4 @@
-import { FORMULAIRES, type NomFormulaire } from "../../../lib/formulaires";
+import { FORMULAIRES, rediger, visibles, type NomFormulaire } from "../../../lib/formulaires";
 
 const refus = (status: number) => Response.json({ ok: false }, { status });
 
@@ -20,16 +20,17 @@ export async function POST(requete: Request) {
   if (corps.site) return Response.json({ ok: true });
 
   if (typeof corps.formulaire !== "string" || !Object.hasOwn(FORMULAIRES, corps.formulaire)) return refus(400);
-  const { titre, champs } = FORMULAIRES[corps.formulaire as NomFormulaire];
+  const formulaire = corps.formulaire as NomFormulaire;
   const valeurs: Record<string, string> = {};
-  for (const c of champs) {
+  for (const c of visibles(formulaire, corps)) {
     const v = typeof corps[c.nom] === "string" ? (corps[c.nom] as string).trim() : "";
     if ((c.requis && !v) || v.length > c.max) return refus(400);
-    if (c.choix && !c.choix.includes(v)) return refus(400);
+    if (v && c.choix && !c.choix.includes(v)) return refus(400);
     valeurs[c.nom] = c.type === "textarea" ? v : v.replace(/\s+/g, " ");
   }
-  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(valeurs.courriel)) return refus(400);
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(valeurs.courriel ?? "")) return refus(400);
 
+  const { objet, texte } = rediger(formulaire, valeurs);
   try {
     const envoi = await fetch(`${process.env.RESEND_API_URL ?? "https://api.resend.com"}/emails`, {
       method: "POST",
@@ -38,8 +39,8 @@ export async function POST(requete: Request) {
         from: CONTACT_EXPEDITEUR ?? "Site Timewalk <onboarding@resend.dev>",
         to: [CONTACT_DESTINATAIRE],
         reply_to: valeurs.courriel,
-        subject: `[${titre}] ${valeurs.sujet ?? valeurs.profil ?? valeurs.figure}, ${valeurs.nom ?? valeurs.courriel}`,
-        text: champs.map((c) => `${c.libelle} :\n${valeurs[c.nom]}`).join("\n\n"),
+        subject: objet,
+        text: texte,
       }),
       signal: AbortSignal.timeout(10000),
     });

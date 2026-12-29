@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reseaux from "../../../components/Reseaux";
+import Visuel from "../../../components/Visuel";
 import { SITE } from "../../../lib/site";
-import { ARTICLES, REDIGE, actualite, jour } from "../../../lib/veille";
+import { ARTICLES, REDIGE, actualite, jour } from "../../../lib/actu";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
-  const images = [{ url: `/veille/${slug}.jpg`, width: 1200, height: 630 }];
+  const images = [{ url: `/actu-tech/${slug}.jpg`, width: 1200, height: 630 }];
   return {
     title: a.titre,
     description: a.chapo,
-    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, publishedTime: REDIGE, url: `/veille/${slug}`, images },
+    openGraph: { type: "article", locale: "fr_FR", siteName: "Timewalk", title: a.titre, description: a.chapo, publishedTime: REDIGE, url: `/actu-tech/${slug}`, images },
     twitter: { card: "summary_large_image", images },
   };
 }
@@ -29,13 +30,20 @@ export default async function ArticlePage({ params }: Props) {
   if (i < 0) notFound();
   const a = ARTICLES[i];
   const suite = ARTICLES[(i + 1) % ARTICLES.length];
-  const adresse = encodeURIComponent(`${SITE}/veille/${slug}`);
+  const adresse = encodeURIComponent(`${SITE}/actu-tech/${slug}`);
   return (
     <article className="article bloc">
-      <p className="date"><Link href="/veille" className="lien">Veille</Link>, {a.secteur}</p>
+      <p className="date"><Link href="/actu-tech" className="lien">Actu Tech</Link>, {a.secteur}</p>
       <h1 className="t1 mt-5">{a.titre}</h1>
       <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={REDIGE}>{jour(REDIGE)}</time>.</p>
-      <p className="chapo mt-8">{a.chapo}</p>
+      <figure className="repere mt-10">
+        <Visuel slug={slug} secteur={a.secteur} />
+        <figcaption>
+          <span className="chiffre">{a.repere[0]}</span>
+          <span>{a.repere[1]}</span>
+        </figcaption>
+      </figure>
+      <p className="chapo mt-10">{a.chapo}</p>
       <div className="texte mt-10">
         {a.corps.map((b, n) => ("h" in b ? <h2 key={n} className="t2">{b.h}</h2> : <p key={n}>{b.p}</p>))}
       </div>
@@ -62,10 +70,13 @@ export default async function ArticlePage({ params }: Props) {
         </p>
       </section>
       <div className="mt-14 grid gap-8 border-t border-studio-paper/20 pt-8">
-        <p>
-          À lire ensuite :{" "}
-          <Link className="lien" href={`/veille/${suite.slug}`}>{suite.titre}</Link>
-        </p>
+        <Link className="ensuite" href={`/actu-tech/${suite.slug}`}>
+          <Visuel slug={suite.slug} secteur={suite.secteur} />
+          <span>
+            <span className="date block">À lire ensuite</span>
+            <span className="t3 mt-2 block">{suite.titre}</span>
+          </span>
+        </Link>
         <Reseaux />
       </div>
     </article>

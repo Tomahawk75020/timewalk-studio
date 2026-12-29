@@ -60,7 +60,7 @@ export default function LyceensPage() {
           Ouvrir le démonstrateur
         </Link>
         <Link
-          href="/contact"
+          href="/contact?sujet=scolaire"
           className="border border-studio-paper/30 px-7 py-4 text-[15px] font-semibold transition hover:border-studio-brass hover:text-studio-brass"
         >
           Proposer votre classe

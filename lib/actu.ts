@@ -1,4 +1,4 @@
-/* La veille. Ajouter un article : copier un bloc, changer le slug, citer ses sources.
+/* Actu Tech. Ajouter un article : copier un bloc, changer le slug, citer ses sources.
    Chaque fait daté doit renvoyer à une source de la liste. */
 
 export type Bloc = { h: string } | { p: string };
@@ -411,7 +411,5 @@ export const jour = (d: string) =>
 
 export const actualite = (a: Article) => a.quand ?? `Actualité du ${jour(a.date)}`;
 
-export const mois = (d: string) => {
-  const m = new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
-  return m[0].toUpperCase() + m.slice(1);
-};
+/** Ce que les listes affichent, sans le corps des articles. */
+export const FICHES = ARTICLES.map(({ slug, secteur, titre, chapo, date, quand }) => ({ slug, secteur, titre, chapo, quand: quand?.replace(/^Actualité d(e |’)/, "") ?? jour(date) }));

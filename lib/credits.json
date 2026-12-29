@@ -30,6 +30,12 @@
   "licence": "domaine public"
  },
  {
+  "id": "curie",
+  "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
+  "auteur": "photographie d’Henri Manuel",
+  "licence": "domaine public"
+ },
+ {
   "id": "dostoievski",
   "page": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
   "auteur": "",
@@ -39,6 +45,18 @@
   "id": "dumas",
   "page": "https://commons.wikimedia.org/wiki/File:Nadar_-_Alexandre_Dumas_p%C3%A8re_(1802-1870)_-_1983.198_-_Cleveland_Museum_of_Art.jpg",
   "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "dupin",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Madame_Dupin.jpg",
+  "auteur": "tableau de Jean-Marc Nattier (domaine public) photographié par Krzysztof Golik",
+  "licence": "photographie recadrée, CC BY-SA 4.0"
+ },
+ {
+  "id": "ferber",
+  "page": "https://commons.wikimedia.org/wiki/File:Capitaine_Ferber_-_btv1b53225071f.jpg",
+  "auteur": "agence Rol, BnF",
   "licence": "domaine public"
  },
  {
@@ -60,6 +78,12 @@
   "licence": "domaine public"
  },
  {
+  "id": "louverture",
+  "page": "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg",
+  "auteur": "Girardin",
+  "licence": "domaine public"
+ },
+ {
   "id": "monet",
   "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
   "auteur": "",
@@ -75,6 +99,12 @@
   "id": "nietzsche",
   "page": "https://commons.wikimedia.org/wiki/File:Nietzsche1882.jpg",
   "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "sand",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Sand_by_Nadar,_1864.jpg",
+  "auteur": "photographie de Nadar",
   "licence": "domaine public"
  },
  {

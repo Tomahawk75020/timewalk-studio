@@ -9,7 +9,8 @@ export const MENU = [
   ["/collection", "Collection"],
   ["/films", "Films"],
   ["/academy", "Academy"],
-  ["/veille", "Veille"],
+  ["/projets", "Projets"],
+  ["/actu-tech", "Actu Tech"],
   ["/offres", "Offres"],
   ["/studio", "Studio Ferber"],
 ] as const;
@@ -53,7 +54,24 @@ export const FILMS = [
   },
 ] as const;
 
-export const SESSION = {
-  dates: "Du mardi 29 juin au jeudi 1er juillet 2027",
-  court: "29 juin au 1er juillet 2027",
-};
+/* Sessions de l'Academy. Le formulaire et l'accueil suivent cette liste. */
+export const SESSIONS = [
+  {
+    id: "printemps",
+    jours: "12, 13, 14",
+    mois: "avril 2027",
+    dates: "Du lundi 12 au mercredi 14 avril 2027",
+    court: "12 au 14 avril 2027",
+    note: "Pendant les vacances de printemps de la zone C, celle de Paris.",
+  },
+  {
+    id: "automne",
+    jours: "11, 12, 13",
+    mois: "novembre 2027",
+    dates: "Du 11 au 13 novembre 2027",
+    court: "11 au 13 novembre 2027",
+    note: "Mêmes contenus, avec les outils disponibles à cette date.",
+  },
+] as const;
+
+export const FERBER = "https://www.capitaine-ferber.com";

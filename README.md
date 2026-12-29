@@ -17,12 +17,18 @@ Site et démonstrateur de Timewalk Studio (Next.js 15, React 19, Tailwind CSS 4)
 Le dossier `app/` et ses sous-dossiers sont indispensables. Si les fichiers sont
 déposés à la racine du dépôt, le site ne peut pas être construit.
 
-- `lib/site.ts` : films, dates de l'Academy, tarif, menu
+- `lib/site.ts` : films, dates de l'Academy (`SESSIONS`), tarif, menu
 - `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
-- `lib/veille.ts` : les articles de la rubrique Veille ; visuels dans `public/veille`
+- `lib/actu.ts` : les articles de la rubrique Actu Tech ; images de partage dans
+  `public/actu-tech`
+- `lib/motifs.ts` : le dessin de chaque article et de chaque projet, classé par
+  adresse. Un article sans dessin reçoit celui de sa rubrique
+- `lib/projets.ts` : les projets ; une page par projet dans `app/projets`
 - `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
 - `public/marque` : logo officiel, charte de décembre 2026
-- `lib/formulaires.ts` : les champs des formulaires
+- `lib/formulaires.ts` : les champs des formulaires. `si` affiche un champ selon
+  la réponse à un autre. Un lien peut remplir le début du formulaire :
+  `/contact?sujet=source&figure=curie`
 
 ## Les formulaires
 
@@ -33,7 +39,8 @@ Variables), puis redéployer :
 - `CONTACT_DESTINATAIRE` : l'adresse qui reçoit les messages
 - `CONTACT_EXPEDITEUR` (facultatif) : l'expéditeur, une fois le domaine validé
 
-Sans ces variables, le site affiche LinkedIn et l'adresse postale à la place.
+Sans ces variables, le formulaire prépare un message que le visiteur copie, et
+rien n'est transmis.
 
 ## Le démonstrateur
 

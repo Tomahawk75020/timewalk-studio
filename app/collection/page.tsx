@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Ecrire from "../../components/Ecrire";
 import { FIGURES } from "../../lib/collection";
-import { TARIF } from "../../lib/site";
+import { FERBER, TARIF } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "La collection",
-  description: "Dix-sept figures du domaine public. La production des avatars 2D commence en janvier 2027 avec Victor Hugo.",
+  description: "Vingt-trois figures du domaine public, de Pierre-Victor Continsouza à Jules César. La production des avatars 2D commence en janvier 2027 avec Victor Hugo.",
 };
+
+const COEDITION = [
+  ["Choisir les textes", "Le co-éditeur propose les œuvres, les lettres et les archives à retenir, et signale les attributions douteuses."],
+  ["Relire les réponses", "Avant la mise en ligne, il teste le personnage et corrige les erreurs, les anachronismes et les silences."],
+  ["Signer son travail", "Son nom figure sur la fiche de l’avatar. Son rôle, ses droits et sa rémunération éventuelle sont fixés par écrit avant de commencer."],
+];
 
 const FABRICATION = [
   ["Les textes", "Nous réunirons les œuvres, les lettres et les discours du personnage à partir de fonds numérisés comme Gallica, la bibliothèque en ligne de la BnF, et Wikisource. Le statut de chaque document et de chaque traduction sera vérifié."],
@@ -23,14 +29,18 @@ export default function CollectionPage() {
         <div className="cadre grid gap-6">
           <h1 className="t1">La collection</h1>
           <p className="chapo">
-            Dix-sept figures dont les œuvres appartiennent au domaine public. La
-            production des avatars 2D commence en janvier 2027 avec Victor Hugo.
-            Les autres suivront, et les inscrits sur la liste nous aident à
-            choisir l’ordre.
+            Vingt-trois figures dont les œuvres appartiennent au domaine public,
+            de la plus récente à la plus ancienne. La production des avatars 2D
+            commence en janvier 2027 avec Victor Hugo.
           </p>
           <p className="petit">
             Les images sont des œuvres et des photographies anciennes. Aucun
             avatar n’est encore en ligne.
+          </p>
+          <p className="corps">
+            Pour chaque personnage, nous cherchons des sources et des{" "}
+            <a href="#coediteurs" className="lien">co-éditeurs</a>, historiens ou
+            passionnés.
           </p>
         </div>
         <ul className="cadre galerie mt-16">
@@ -43,16 +53,43 @@ export default function CollectionPage() {
               <p className="petit mt-2">
                 {f.image}. {f.note}
               </p>
+              <p className="gestes">
+                <Link href={`/contact?sujet=source&figure=${f.id}`} aria-label={`Transmettre une source sur ${f.nom}`}>Transmettre une source</Link>
+                <Link href={`/contact?sujet=coediteur&figure=${f.id}`} aria-label={`Devenir co-éditeur de l’avatar de ${f.nom}`}>Devenir co-éditeur</Link>
+                {f.film && <a href={`${FERBER}/films/${f.film}`} aria-label={`Le projet de film sur ${f.nom}`}>Le projet de film</a>}
+              </p>
             </li>
           ))}
           <li className="appel">
-            <h2 className="t2">Avec qui voulez-vous parler en premier ?</h2>
-            <p className="mt-4 mb-6">Votre réponse compte pour choisir la figure qui suivra Victor Hugo.</p>
-            <a href="#liste" className="bouton">
-              Donner un nom
-            </a>
+            <h2 className="t2">Il manque quelqu’un ?</h2>
+            <p className="mt-4 mb-6">Proposez une autre figure, avec les textes ou les archives qui permettraient de la faire parler.</p>
+            <Link href="/contact?sujet=source&figure=autre" className="bouton">
+              Proposer une figure
+            </Link>
           </li>
         </ul>
+      </section>
+      <section id="coediteurs" className="bloc scroll-mt-16 border-t border-studio-paper/20" aria-labelledby="t-co">
+        <div className="cadre">
+          <h2 id="t-co" className="t1">Devenir co-éditeur d’un avatar</h2>
+          <p className="chapo mt-6">
+            Une IA se trompe souvent sur l’histoire. Nous invitons des historiens,
+            des enseignants, des archivistes et des passionnés à travailler avec
+            nous sur la figure qu’ils connaissent le mieux.
+          </p>
+          <dl className="filets mt-12">
+            {COEDITION.map(([t, d]) => (
+              <div key={t} className="rang">
+                <dt className="t3">{t}</dt>
+                <dd className="corps">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="actions mt-12">
+            <Link href="/contact?sujet=coediteur" className="bouton">Présenter ma candidature</Link>
+            <Link href="/contact?sujet=source" className="bouton vide">Transmettre une source</Link>
+          </div>
+        </div>
       </section>
       <section className="clair bloc" aria-labelledby="t-fab">
         <div className="cadre">
