@@ -9,6 +9,7 @@ import type { Ressource } from "../lib/types";
 
 const CATALOGUE: Ressource[] = [...exil, ...vie];
 const ANNEES = [1832, 1849, 1856, 1862, 1869, 1885];
+const MUET = "muet";
 const EVENEMENT = "hugo:question";
 
 /* Bouton d'une activité : il pose sa question dans la conversation de la page. */
@@ -36,6 +37,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
   const boucle = useRef<HTMLVideoElement>(null);
   const parole = useRef<HTMLVideoElement>(null);
   const minuterie = useRef(0);
+  const silence = useRef(0);
   const arret = useRef(false);
   const etat = useRef({ tours, annee });
   etat.current = { tours, annee };
@@ -55,6 +57,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
     return () => {
       vue.disconnect();
       clearTimeout(minuterie.current);
+      clearTimeout(silence.current);
     };
   }, []);
 
@@ -78,12 +81,28 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
   function jouer(nom: string) {
     const v = parole.current;
     if (!v) return;
+    clearTimeout(silence.current);
+    v.muted = v.loop = false;
     v.src = `/films/${nom}.mp4`;
     setPrise(nom);
     v.play().catch(() => setPrise(""));
   }
 
+  /* Réponse écrite : le visage parle sans le son, le temps de la lire à peu près, puis revient à l'écoute. */
+  function remuer(texte: string) {
+    const v = parole.current;
+    if (!v || arret.current) return;
+    clearTimeout(silence.current);
+    v.muted = v.loop = true;
+    /* La parole commence à 0,7 s dans la prise d'accueil. */
+    v.src = `/films/${PRISES.accueil}.mp4#t=0.7`;
+    setPrise(MUET);
+    v.play().catch(() => setPrise(""));
+    silence.current = window.setTimeout(taire, Math.min(2500 + texte.length * 35, 9000));
+  }
+
   function taire() {
+    clearTimeout(silence.current);
     parole.current?.pause();
     setPrise("");
   }
@@ -125,6 +144,8 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
       setAttente("");
       const nom = tour.passage && PRISES[tour.passage.id];
       if (nom) jouer(nom);
+      /* Pas de mise en scène sur les numéros d'aide. */
+      else if (!tour.fixe || tour.suites.length) remuer(tour.texte);
     }, 700);
   }
 
@@ -142,7 +163,10 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
     if (!v) return;
     arret.current = !v.paused;
     if (v.paused) v.play().catch(() => {});
-    else v.pause();
+    else {
+      v.pause();
+      taire();
+    }
   }
 
   const dernier = tours[tours.length - 1];
@@ -156,7 +180,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
         <video ref={parole} className={prise ? "parle" : ""} playsInline preload="none" aria-label="L’avatar de Victor Hugo parle" onEnded={() => setPrise("")} />
         {millesime && <p className="millesime" aria-hidden="true" key={tours.length}>{millesime}</p>}
         <div className="regie">
-          {prise ? (
+          {prise && prise !== MUET ? (
             <button type="button" className="bouton" onClick={taire}>Interrompre</button>
           ) : (
             <button type="button" className="bouton" onClick={() => jouer(PRISES.accueil)}>Écouter Victor Hugo</button>

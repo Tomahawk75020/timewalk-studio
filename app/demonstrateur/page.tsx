@@ -30,6 +30,11 @@ export default function DemonstrateurPage() {
               sont écrits par Timewalk.{" "}
               {!LIBRE && "Aucun modèle d’IA ne rédige de réponse pendant la conversation."}
             </p>
+            <p className="corps mt-5">
+              Son visage et sa voix sont créés avec l’IA. Il parle à voix haute
+              dans son message d’accueil. Pour les réponses écrites, ses lèvres
+              bougent sans le son et ne suivent pas les mots affichés.
+            </p>
             {LIBRE && (
               <p className="corps mt-5">
                 Si vous activez la conversation libre, une IA d’Anthropic
