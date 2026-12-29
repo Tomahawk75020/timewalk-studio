@@ -6,8 +6,8 @@ Site et démonstrateur de Timewalk Studio (Next.js 15, React 19, Tailwind CSS 4)
 
 - `app/layout.tsx` : en-tête, menu et pied de page communs
 - `app/page.tsx` : accueil
-- `app/studio/page.tsx` : page Le Studio
-- `app/droit-et-data/page.tsx` : page Droit & Data
+- `app/collection`, `app/films`, `app/academy`, `app/offres`, `app/studio` : les pages du menu
+- `app/droit-et-data/page.tsx` : page Droits et sources
 - `app/contact/page.tsx` : page Contact
 - `app/demonstrateur/page.tsx` : démonstrateur Legal Creative X
 - `app/lyceens/page.tsx` : Espace Lycéens
@@ -16,6 +16,24 @@ Site et démonstrateur de Timewalk Studio (Next.js 15, React 19, Tailwind CSS 4)
 
 Le dossier `app/` et ses sous-dossiers sont indispensables. Si les fichiers sont
 déposés à la racine du dépôt, le site ne peut pas être construit.
+
+- `lib/site.ts` : films, dates de l'Academy, tarif, menu
+- `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
+- `lib/veille.ts` : les articles de la rubrique Veille ; visuels dans `public/veille`
+- `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
+- `public/marque` : logo officiel, charte de décembre 2026
+- `lib/formulaires.ts` : les champs des formulaires
+
+## Les formulaires
+
+Ils partent par Resend. Variables à créer dans Vercel (Settings, Environment
+Variables), puis redéployer :
+
+- `RESEND_API_KEY` : la clé du compte Resend
+- `CONTACT_DESTINATAIRE` : l'adresse qui reçoit les messages
+- `CONTACT_EXPEDITEUR` (facultatif) : l'expéditeur, une fois le domaine validé
+
+Sans ces variables, le site affiche LinkedIn et l'adresse postale à la place.
 
 ## Le démonstrateur
 

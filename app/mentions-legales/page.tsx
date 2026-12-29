@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { FIGURES } from "../../lib/collection";
+import CREDITS from "../../lib/credits.json";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -43,6 +45,23 @@ export default function MentionsPage() {
             enregistre l’accord et les questions dans le stockage local de votre
             navigateur. Le bouton « Effacer et recommencer » les supprime.
           </p>
+        </div>
+        <div>
+          <h2 className="font-serif text-[28px] text-studio-paper">Images</h2>
+          <p className="mt-3">
+            Les portraits de la collection reproduisent des œuvres et des
+            photographies anciennes. Fichiers : Wikimedia Commons.
+          </p>
+          <ul className="mt-3">
+            {CREDITS.map((c) => (
+              <li key={c.id}>
+                <a href={c.page} className="underline decoration-studio-brass/60 underline-offset-4 hover:text-studio-brass">
+                  {FIGURES.find((f) => f.id === c.id)?.nom}
+                </a>
+                , {c.auteur ? `${c.auteur}, ` : ""}{c.licence}
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h2 className="font-serif text-[28px] text-studio-paper">Textes cités</h2>
