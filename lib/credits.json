@@ -1,0 +1,104 @@
+[
+ {
+  "id": "austen",
+  "page": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "balzac",
+  "page": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_de_Balzac_(1842).jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "baudelaire",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89tienne_Carjat,_Portrait_of_Charles_Baudelaire,_circa_1862.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "cesar",
+  "page": "https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg",
+  "auteur": "photographie d’Ángel M. Felicísimo",
+  "licence": "domaine public"
+ },
+ {
+  "id": "cleopatre",
+  "page": "https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg",
+  "auteur": "photographie de Louis le Grand",
+  "licence": "domaine public"
+ },
+ {
+  "id": "dostoievski",
+  "page": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "dumas",
+  "page": "https://commons.wikimedia.org/wiki/File:Nadar_-_Alexandre_Dumas_p%C3%A8re_(1802-1870)_-_1983.198_-_Cleveland_Museum_of_Art.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "flaubert",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Flaubert.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "hugo",
+  "page": "https://commons.wikimedia.org/wiki/File:Victor_Hugo_Nadar.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "jeanne",
+  "page": "https://commons.wikimedia.org/wiki/File:Joan_of_Arc_miniature_graded.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "monet",
+  "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "napoleon",
+  "page": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "nietzsche",
+  "page": "https://commons.wikimedia.org/wiki/File:Nietzsche1882.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "tolstoi",
+  "page": "https://commons.wikimedia.org/wiki/File:Leo_Tolstoy_1897,_black_and_white,_37767u.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "vangogh",
+  "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "vinci",
+  "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ },
+ {
+  "id": "zola",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89mile_Zola,_par_Nadar,_btv1b53144583n_f1,_cropped.jpg",
+  "auteur": "",
+  "licence": "domaine public"
+ }
+]

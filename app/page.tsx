@@ -1,106 +1,182 @@
 import Link from "next/link";
-import corpus from "../lib/corpus-hugo.json";
+import Ecrire from "../components/Ecrire";
+import Film from "../components/Film";
+import { FIGURES } from "../lib/collection";
+import { FILMS, SESSION, TARIF } from "../lib/site";
 
-const EXEMPLE = corpus.find((t) => t.id === "duvernois")!;
-
-const PARCOURS = [
-  ["Rechercher", "Sélectionner des textes identifiés, datés et reliés à leur source."],
-  ["Déclarer", "Préciser l’organisme, le canal, la durée et la nature de l’usage."],
-  ["Convenir", "Lire la fiche de droits, connaître le prix, enregistrer l’accord."],
-  ["Dialoguer", "Interroger l’auteur à partir des seuls textes autorisés."],
+const ETAPES = [
+  ["Déjà livrés", "Trois films", "Adopte un assistant, AI is Law et le film de lancement de la Phenix League."],
+  ["Octobre 2026", "Première session de l’Academy", "Deux jours au Studio Ferber, puis une soirée de projection en décembre."],
+  ["Janvier 2027", "Début de production des avatars 2D", "Le travail commence au Studio Ferber avec Victor Hugo."],
+  [SESSION.court, "AI Creator Lab", "La prochaine session de l’Academy, au Studio Ferber."],
 ];
-
-const bouton =
-  "px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] transition";
 
 export default function HomePage() {
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <h1 className="font-serif text-[44px] leading-[1.06] md:text-[62px]">
-            Faites dialoguer vos publics avec les grandes œuvres du patrimoine.
-          </h1>
-          <p className="mt-6 text-[17px] leading-[28px] text-studio-paper/80">
-            Timewalk Studio développe une plateforme d’avatars et d’agents
-            conversationnels fondés sur des textes du domaine public. Musées,
-            enseignants et éditeurs savent quels textes ils utilisent, à quelles
-            conditions et à quel prix.
+      <section className="ouverture">
+        <div className="mots">
+          <h1 className="t1">Bientôt, vous pourrez parler avec Victor Hugo.</h1>
+          <p className="chapo">
+            Timewalk est un studio de création IA installé au Studio Ferber, à
+            Paris. Nous réalisons des films, et nous lançons en janvier 2027 la
+            production d’une collection d’avatars nourris par les textes du
+            domaine public.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/demonstrateur"
-              className={`${bouton} bg-studio-brass text-studio-black hover:bg-studio-paper`}
-            >
-              Interroger Victor Hugo
-            </Link>
-            <Link
-              href="/lyceens"
-              className={`${bouton} border border-studio-paper/30 hover:border-studio-brass hover:text-studio-brass`}
-            >
-              Espace Lycéens
+          <div className="actions">
+            <a href="#ouverture" className="bouton">
+              Être prévenu de l’ouverture
+            </a>
+            <Link href="/films" className="bouton vide">
+              Voir nos films
             </Link>
           </div>
         </div>
-        <figure className="border-y-2 border-studio-brass bg-studio-anthracite p-7 md:p-9">
-          <p className="text-[16px] text-studio-paper/80">Qu’est-ce que la liberté ?</p>
-          <blockquote className="mt-5 font-serif text-[25px] leading-[34px] md:text-[29px] md:leading-[39px]">
-            «&nbsp;{EXEMPLE.passages[0].texte}&nbsp;»
-          </blockquote>
-          <figcaption className="mt-6 text-[14px] leading-[22px] text-studio-paper/75">
-            Victor Hugo,{" "}
-            <a
-              href={EXEMPLE.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-studio-brass/60 underline-offset-4 hover:text-studio-brass"
-            >
-              {EXEMPLE.titre}
-            </a>
-            , {EXEMPLE.date}. Réponse extraite du démonstrateur.
+        <figure>
+          <img src="/portraits/hugo-grand.jpg" alt="Victor Hugo âgé, barbe blanche, la tête appuyée sur la main" width={960} height={1200} />
+          <figcaption>
+            <span className="t3 block">Victor Hugo</span>
+            <span className="date">En production à partir de janvier 2027</span>
           </figcaption>
         </figure>
       </section>
 
-      <section className="border-y border-studio-brass/40 bg-studio-anthracite">
-        <div className="mx-auto max-w-6xl px-6 py-14">
-          <p className="font-serif text-[28px] italic leading-[36px]">
-            « On ne fait pas parler un mort. On fait dialoguer avec une œuvre. »
+      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-collection">
+        <div className="cadre mb-12 grid gap-5">
+          <h2 id="t-collection" className="t2">Dix-sept figures, de Jules César à Vincent van Gogh</h2>
+          <p className="chapo">
+            Chaque personnage s’appuiera sur ce qu’il a écrit, ou sur ce que les
+            archives disent de lui. Victor Hugo ouvre la collection.
           </p>
-          <p className="mt-4 max-w-3xl text-[16px] leading-[26px] text-studio-paper/80">
-            Chaque avatar s’appuie sur un corpus identifié, traçable et sourcé.
-            Il ne prétend pas être l’auteur, et il se tait quand aucun texte ne
-            permet de répondre.
-          </p>
+        </div>
+        <ul className="marche" tabIndex={0} aria-label="La collection, dans l’ordre chronologique">
+          {FIGURES.map((f) => (
+            <li key={f.id}>
+              <Link href={`/collection#${f.id}`}>
+                <img className="portrait" src={`/portraits/${f.id}.jpg`} alt="" width={480} height={600} loading="lazy" />
+                <span className="axe">
+                  <span className="date block">{f.dates}</span>
+                  <span className="t3 mt-1 block">{f.nom}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="ouverture" className="clair bloc scroll-mt-16" aria-labelledby="t-abo">
+        <div className="cadre duo">
+          <div className="grid content-start gap-6">
+            <h2 id="t-abo" className="t2">Un abonnement à {TARIF} par mois, à l’ouverture</h2>
+            <p className="corps">
+              Le dialogue avec les avatars se fera depuis un compte personnel.
+              L’abonnement comprendra un volume de conversation mensuel fixé à
+              l’avance, compté en tokens, parce que chaque réponse demande du
+              calcul.
+            </p>
+            <p className="corps">
+              Les abonnements ne sont pas encore ouverts. Les inscrits sur la
+              liste seront prévenus les premiers.
+            </p>
+            <p className="corps">
+              En attendant, un{" "}
+              <Link href="/demonstrateur" className="lien">
+                démonstrateur en version texte
+              </Link>{" "}
+              permet d’interroger Victor Hugo. Il cite treize textes mot pour
+              mot, avec leur source.
+            </p>
+          </div>
+          <Ecrire nom="ouverture" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="max-w-3xl font-serif text-[36px] leading-[1.15] md:text-[44px]">
-          Un accord avant chaque dialogue
-        </h2>
-        <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {PARCOURS.map(([titre, texte], i) => (
-            <li key={titre} className="border-t border-studio-slate pt-5">
-              <h3 className="font-serif text-[25px]">
-                <span className="mr-3 text-studio-slate">{i + 1}</span>
-                {titre}
-              </h3>
-              <p className="mt-3 text-[16px] leading-[25px] text-studio-paper/80">{texte}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-12 max-w-3xl text-[16px] leading-[26px] text-studio-paper/80">
-          La facture sépare la rémunération des contenus, les coûts techniques et
-          le prix du service. Ce parcours s’appelle Legal Creative X. Nous le
-          développons avec le Legal Data Space.{" "}
-          <Link
-            href="/droit-et-data"
-            className="underline decoration-studio-brass/60 underline-offset-4 hover:text-studio-brass"
-          >
-            Voir la méthode
+      <section className="bloc" aria-labelledby="t-films">
+        <div className="cadre">
+          <h2 id="t-films" className="t2">Nos premières productions</h2>
+          <div className="mt-12 grid gap-x-10 gap-y-14 lg:grid-cols-[2fr_1fr]">
+            <article className="lg:row-span-2">
+              <Film film={FILMS[0]} />
+              <h3 className="t2 mt-6">{FILMS[0].titre}</h3>
+              <p className="date mt-2">{FILMS[0].pour}</p>
+              <p className="corps mt-3">{FILMS[0].texte}</p>
+            </article>
+            {FILMS.slice(1).map((f) => (
+              <article key={f.id}>
+                <Film film={f} />
+                <h3 className="t3 mt-4">{f.titre}</h3>
+                <p className="date mt-1">{f.pour}</p>
+              </article>
+            ))}
+          </div>
+          <Link href="/offres" className="bouton mt-14">
+            Commander un film
           </Link>
-        </p>
+        </div>
+      </section>
+
+      <section className="clair bloc" aria-labelledby="t-academy">
+        <div className="cadre duo">
+          <div>
+            <h2 id="t-academy" className="t1">AI Creator Lab</h2>
+            <p className="ital mt-3">réaliser son premier film avec l’IA</p>
+          </div>
+          <div className="grid content-start justify-items-start gap-6">
+            <p className="t3">{SESSION.dates}</p>
+            <p className="corps">
+              La Timewalk Academy accueille lycéens, étudiants et professionnels
+              au Studio Ferber. Chaque stagiaire écrit, génère, monte et exporte
+              son propre court-métrage de deux à trois minutes.
+            </p>
+            <Link href="/academy" className="bouton">
+              Voir le programme
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-lieu" className="bloc">
+        <div className="cadre duo items-center">
+          <div className="ecran">
+            <video src="/films/studio-ferber.mp4" poster="/films/facade.jpg" controls muted playsInline preload="none" aria-label="Le Studio Ferber imaginé avec l’IA" />
+          </div>
+          <div className="grid justify-items-start gap-5">
+            <h2 id="t-lieu" className="t2">Le studio est au Studio Ferber</h2>
+            <p className="corps">
+              Un lieu de création musicale et audiovisuelle du 20e arrondissement
+              de Paris, avec ses cabines son et sa salle de projection. L’équipe
+              y tourne, y monte et y forme.
+            </p>
+            <p className="petit">Film réalisé avec l’IA. Les enseignes sont imaginées.</p>
+            <Link href="/studio" className="lien">Découvrir le lieu</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-etapes">
+        <div className="cadre">
+          <h2 id="t-etapes" className="t2">Où en est Timewalk</h2>
+          <ol className="filets mt-12">
+            {ETAPES.map(([quand, titre, texte]) => (
+              <li key={titre} className="rang">
+                <span className="date">{quand}</span>
+                <span>
+                  <span className="t3 block">{titre}</span>
+                  {texte}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14 grid justify-items-start gap-6">
+            <p className="chapo">
+              Nous cherchons des investisseurs et des coproducteurs pour élargir
+              la collection.
+            </p>
+            <Link href="/contact" className="bouton">
+              Demander le dossier
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   );

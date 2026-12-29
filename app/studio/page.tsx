@@ -1,85 +1,59 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ADRESSE } from "../../lib/site";
 
-export const metadata: Metadata = { title: "Le Studio" };
+export const metadata: Metadata = {
+  title: "Le Studio Ferber",
+  description: "Timewalk est installé au Studio Ferber, lieu de création musicale et audiovisuelle du 20e arrondissement de Paris.",
+};
 
-const METIERS = [
-  {
-    numero: "01",
-    titre: "Production d’avatars 2D/3D sur mesure",
-    description:
-      "Constituez une collection d’avatars interactifs propriétaires à partir de vos archives ou de vos corpus internes (communication, formation, muséographie, médiation culturelle). Nous combinons la fidélité visuelle du reenactment 2D et la fluidité du streaming web.",
-  },
-  {
-    numero: "02",
-    titre: "Séquences animées, voix et musique",
-    description:
-      "Nous donnons une image et une voix aux personnages du catalogue avec les outils de Google : Veo pour l’animation, Nano Banana pour l’image, Lyria pour la musique. Chaque contenu généré porte une mention visible.",
-  },
-  {
-    numero: "03",
-    titre: "Lab d’expériences immersives (VR, Hologrammes, Bornes)",
-    description:
-      "En partenariat avec le laboratoire VR des Arts et Métiers (ENSAM), nous déployons des installations interactives sur site : musées, collectivités, salons, festivals et établissements scolaires.",
-  },
-  {
-    numero: "04",
-    titre: "Pôle Valorisation & Distribution",
-    description:
-      "Nous vous accompagnons dans la diffusion (web, festivals, circuits éducatifs) et dans la structuration de vos modèles d’exploitation (abonnements, licences B2B, paiement à l’usage).",
-  },
+const USAGES = [
+  ["Films", "Écriture, génération d’images, tournage et montage."],
+  ["Son", "Voix, podcasts et musiques, enregistrés dans les cabines du Studio Ferber."],
+  ["Avatars", "La production de la collection commence ici en janvier 2027."],
+  ["Academy", "Les stages se déroulent sur place, avec les outils de l’équipe."],
 ];
 
 export default function StudioPage() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <div className="mb-16 max-w-3xl border-b border-studio-brass/40 pb-12">
-        <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-brass">
-          Prestations &amp; Offres
-        </p>
-        <h1 className="font-serif text-[44px] leading-[1.08] md:text-[56px] md:leading-[60px] text-studio-paper">
-          Un studio complet, de l’idée à la diffusion.
-        </h1>
-        <p className="mt-6 text-[16px] leading-[26px] text-studio-paper/80">
-          Timewalk Studio réunit producteurs, créatifs, spécialistes 2D/3D,
-          ingénieurs IA et juristes pour concevoir des créations originales,
-          légales et sur mesure, pour les marques, les institutions culturelles,
-          les médias et les établissements d’enseignement.
-        </p>
-      </div>
-
-      <div className="mb-10">
-        <p className="mb-8 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-slate">
-          Nos 4 métiers
-        </p>
-        <div className="grid gap-6 md:grid-cols-2">
-          {METIERS.map((metier) => (
-            <article
-              key={metier.numero}
-              className="rounded-sm border border-studio-paper/10 bg-studio-anthracite p-8"
-            >
-              <span className="font-serif text-[28px] text-studio-brass">
-                {metier.numero}
-              </span>
-              <h2 className="mt-3 font-serif text-[30px] leading-[36px] text-studio-paper">
-                {metier.titre}
-              </h2>
-              <p className="mt-4 text-[16px] leading-[26px] text-studio-paper/75">
-                {metier.description}
-              </p>
-            </article>
-          ))}
+    <>
+      <section className="bloc">
+        <div className="cadre">
+          <h1 className="t1">Un studio IA dans un studio de musique</h1>
+          <p className="chapo mt-6">
+            Le Studio Ferber est un lieu de création musicale et audiovisuelle du
+            20e arrondissement de Paris. Timewalk s’y est installé pour produire
+            ses films et ses personnages.
+          </p>
+          <div className="ecran mt-14">
+            <video src="/films/studio-ferber.mp4" poster="/films/facade.jpg" controls muted playsInline preload="none" aria-label="Le Studio Ferber imaginé avec l’IA" />
+          </div>
+          <p className="petit mt-4">Film réalisé avec l’IA. Les enseignes sont imaginées.</p>
         </div>
-      </div>
-
-      <div className="mt-12 text-center">
-        <Link
-          href="/contact"
-          className="inline-block bg-studio-brass px-8 py-4 text-[12px] font-semibold uppercase tracking-[0.28em] text-studio-black transition hover:bg-studio-paper"
-        >
-          Discutons de votre projet
-        </Link>
-      </div>
-    </section>
+      </section>
+      <section className="clair bloc">
+        <div className="cadre">
+          <h2 className="t2">Ce que nous y faisons</h2>
+          <dl className="filets mt-12">
+            {USAGES.map(([t, d]) => (
+              <div key={t} className="rang">
+                <dt className="t3">{t}</dt>
+                <dd className="corps">{d}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-16 grid justify-items-start gap-6">
+            <p className="corps">
+              {ADRESSE}. Les visites se font sur rendez-vous.
+            </p>
+            <Link href="/contact" className="bouton">Prendre rendez-vous</Link>
+            <p className="corps">
+              La société produit aussi du cinéma sous le nom des{" "}
+              <a className="lien" href="https://www.capitaine-ferber.com/">Productions du Capitaine Ferber</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -59,12 +59,12 @@ export default function LyceensPage() {
         >
           Ouvrir le démonstrateur
         </Link>
-        <a
-          href="mailto:contact@timewalk.studio?subject=Espace%20Lyc%C3%A9ens"
+        <Link
+          href="/contact"
           className="border border-studio-paper/30 px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] transition hover:border-studio-brass hover:text-studio-brass"
         >
           Proposer votre classe
-        </a>
+        </Link>
       </div>
       <p className="mt-8 max-w-3xl text-[15px] leading-[24px] text-studio-paper/75">
         Les questions restent dans le navigateur de l’élève. Demandez aux élèves

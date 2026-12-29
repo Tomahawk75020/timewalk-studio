@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Droit & Data" };
+export const metadata: Metadata = { title: "Droits et sources" };
 
 const ETAPES = [
   {
@@ -17,13 +17,13 @@ const ETAPES = [
   },
   {
     numero: "03",
-    titre: "Fiche de droits, conditions & prix",
+    titre: "Fiche de droits, conditions et prix",
     texte:
       "Formalisation lisible par machine (ai.txt, C2PA, ISCC) et contrat de données.",
   },
   {
     numero: "04",
-    titre: "Accord préalable & traçabilité",
+    titre: "Accord préalable et traçabilité",
     texte:
       "Archivage des autorisations, journal des interactions et information du public qu’il dialogue avec un système d’IA (AI Act, art. 50).",
   },
@@ -34,7 +34,7 @@ export default function DroitEtDataPage() {
     <section className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-16 max-w-3xl border-b border-studio-slate/40 pb-12">
         <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-slate">
-          Droit, Souveraineté &amp; Traçabilité
+          Droits et sources
         </p>
         <h1 className="font-serif text-[44px] leading-[1.08] md:text-[56px] md:leading-[60px] text-studio-paper">
           Savoir d’où vient chaque réponse.
@@ -52,7 +52,7 @@ export default function DroitEtDataPage() {
 
       <div className="mb-20">
         <p className="mb-8 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-brass">
-          Notre méthode de sécurisation en 4 étapes : socle Legal Creative X
+          Les quatre étapes de Legal Creative X
         </p>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {ETAPES.map((etape) => (
