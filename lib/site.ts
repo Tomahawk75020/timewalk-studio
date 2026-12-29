@@ -17,18 +17,6 @@ export const MENU = [
 
 export const FILMS = [
   {
-    id: "adopte-un-assistant",
-    titre: "Adopte un assistant",
-    video: "C_iD10SeKWs",
-    debut: 0,
-    image: "/films/adopte-un-assistant.jpg",
-    alt: "Carton du film : 50 assistants IA cherchent leur avocat. Et si c’était vous ?",
-    pour: "Pour l’ACE, avec le Legal Data Space",
-    texte:
-      "Une rencontre au bord de la mer pour présenter les cinquante assistants IA du Legal Data Space. Le film a été entièrement généré, et son générique le dit.",
-    date: "Septembre 2026",
-  },
-  {
     id: "ai-is-law",
     titre: "AI is Law, la troisième voie",
     video: "-I2zrARNpbc",
@@ -39,6 +27,18 @@ export const FILMS = [
     texte:
       "Comment l’Europe peut se servir du droit pour organiser l’IA qu’elle développe. Le film existe en français et en anglais. La version courte est présentée ici en anglais.",
     date: "2026",
+  },
+  {
+    id: "adopte-un-assistant",
+    titre: "Adopte un assistant",
+    video: "C_iD10SeKWs",
+    debut: 0,
+    image: "/films/adopte-un-assistant.jpg",
+    alt: "Carton du film : 50 assistants IA cherchent leur avocat. Et si c’était vous ?",
+    pour: "Pour l’ACE, avec le Legal Data Space",
+    texte:
+      "Une rencontre au bord de la mer pour présenter les cinquante assistants IA du Legal Data Space. Le film a été entièrement généré, et son générique le dit.",
+    date: "Septembre 2026",
   },
   {
     id: "phenix-league",
@@ -65,12 +65,20 @@ export const SESSIONS = [
     note: "Pendant les vacances de printemps de la zone C, celle de Paris.",
   },
   {
+    id: "ete",
+    jours: "29, 30, 1er",
+    mois: "juin et juillet 2027",
+    dates: "Du mardi 29 juin au jeudi 1er juillet 2027",
+    court: "29 juin au 1er juillet 2027",
+    note: "Même programme, sur trois jours.",
+  },
+  {
     id: "automne",
-    jours: "11, 12, 13",
+    jours: "2, 3, 4",
     mois: "novembre 2027",
-    dates: "Du 11 au 13 novembre 2027",
-    court: "11 au 13 novembre 2027",
-    note: "Mêmes contenus, avec les outils disponibles à cette date.",
+    dates: "Du mardi 2 au jeudi 4 novembre 2027",
+    court: "2 au 4 novembre 2027",
+    note: "Même programme, avec les outils disponibles à cette date.",
   },
 ] as const;
 

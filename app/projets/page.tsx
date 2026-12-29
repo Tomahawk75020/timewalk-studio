@@ -6,7 +6,7 @@ import { FERBER } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Projets",
-  description: "L’Odyssée du cinéma à Cannes et Legal Creative X : les projets collectifs auxquels Timewalk participe.",
+  description: "Le Conservatoire des interprètes et Legal Creative X : les projets de Timewalk sur la transmission et les droits.",
 };
 
 export default function ProjetsPage() {
@@ -16,9 +16,9 @@ export default function ProjetsPage() {
         <div className="cadre">
           <h1 className="t1">Projets</h1>
           <p className="chapo mt-6">
-            Timewalk travaille aussi avec d’autres, sur des projets plus longs :
-            un lieu pour le cinéma à Cannes, et un programme de recherche sur les
-            droits des œuvres à l’heure de l’IA.
+            Deux projets au long cours, sur la même question : comment une œuvre
+            ou un jeu d’acteur peut passer par l’IA sans échapper à la personne
+            qui l’a créé.
           </p>
           <ul className="vignettes paire mt-16">
             {LISTE_PROJETS.map((p) => (

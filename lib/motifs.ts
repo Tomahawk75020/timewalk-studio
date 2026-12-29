@@ -101,9 +101,9 @@ DESSINS.montage = () =>
   trait(438, 70, 438, 420, L, 4) + `<path d="M424 60h28l-14 22Z" fill="${L}"/>`;
 
 /* Projets */
-DESSINS["odyssee-du-cinema"] = () =>
-  `<path d="M70 250L740 60V440Z" fill="${L}" opacity=".1"/>` + rond(70, 250, 24, G, L, 4) +
-  suite(5, (i) => { const x = 210 + i * 124; const h = 52 + i * 34; return `<path d="M${x} ${250 - h}L${x + 82} ${250 - h - 24}V${250 + h + 24}L${x} ${250 + h}Z" fill="${N}" fill-opacity=".7" stroke="${i === 2 ? L : P}" stroke-width="3"/>` + trait(x + 18, 250, x + 64, 250, "#f5f3ee66"); });
+DESSINS["conservatoire-des-interpretes"] = () =>
+  [0, 1, 2, 3].map((i) => `<g transform="translate(${-190 + i * 130} 0)" opacity="${1 - i * 0.2}"><path d="${PROFIL}" fill="${i ? "none" : G}" stroke="${i ? L : P}" stroke-width="3"${i ? ` stroke-dasharray="${14 - i * 3} ${4 + i * 4}"` : ""}/></g>`).reverse().join("") +
+  trait(60, 452, 740, 452, "#f5f3ee66");
 DESSINS["legal-creative-x"] = () => {
   const n: [number, number, number][] = [[400, 250, 54], [170, 120, 34], [150, 360, 26], [330, 60, 20], [620, 110, 38], [680, 300, 26], [540, 420, 32], [300, 430, 20], [60, 240, 16], [740, 190, 14]];
   return [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [1, 3], [1, 8], [2, 8], [2, 7], [4, 9], [5, 9], [5, 6]].map(([a, b], i) => trait(n[a][0], n[a][1], n[b][0], n[b][1], i < 7 ? L : "#f5f3ee66", i < 7 ? 3 : 2)).join("") +

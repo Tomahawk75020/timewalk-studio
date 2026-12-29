@@ -20,14 +20,15 @@ export type Valeurs = Record<string, string>;
 const NOM: Champ = { nom: "nom", libelle: "Votre nom", type: "text", requis: true, max: 120, auto: "name" };
 const COURRIEL: Champ = { nom: "courriel", libelle: "Votre adresse e-mail", type: "email", requis: true, max: 200, auto: "email" };
 export const AUTRE_FIGURE = "Un autre personnage";
+const AVATAR = "Un avatar 2D ou 3D";
 const NOMS = FIGURES.map((f) => f.nom);
 
 /* Les clés servent dans les liens : /contact?sujet=source&figure=curie */
 export const SUJETS = {
   source: "Transmettre une source",
   coediteur: "Devenir co-éditeur",
-  film: "Commander un film",
-  avatar: "Un avatar sur mesure",
+  production: "Décrire un projet à produire",
+  tournage: "Tourner au Studio Ferber",
   projet: "Rejoindre un projet",
   investir: "Coproduire ou investir",
   scolaire: "Un projet scolaire",
@@ -35,7 +36,7 @@ export const SUJETS = {
   autre: "Autre demande",
 } as const;
 export const PROJETS = {
-  odyssee: "L’Odyssée du cinéma",
+  conservatoire: "Le Conservatoire des interprètes",
   "legal-creative-x": "Legal Creative X",
 } as const;
 const S = SUJETS;
@@ -93,17 +94,22 @@ export const FORMULAIRES = {
       { nom: "profil", libelle: "Vous êtes", type: "select", requis: true, max: 80, si: sujet(S.coediteur), choix: ["Historien ou historienne", "Chercheur ou chercheuse", "Enseignant ou enseignante", "Bibliothécaire ou archiviste", "Descendant ou ayant droit", "Passionné ou passionnée"] },
       { nom: "parcours", libelle: "Vos travaux sur ce personnage", type: "textarea", requis: true, max: 3000, si: sujet(S.coediteur), aide: "Publications, recherches, conférences, site personnel ou des années de lecture." },
 
-      { nom: "format", libelle: "Le format", type: "select", requis: true, max: 80, si: sujet(S.film), choix: ["Formats courts pour les réseaux", "Film institutionnel", "Fiction ou documentaire", "Je ne sais pas encore"] },
-      { nom: "personne", libelle: "Qui serait représenté ?", type: "select", requis: true, max: 80, si: sujet(S.avatar), choix: ["Moi-même", "Une autre personne vivante", "Un personnage historique", "Un personnage inventé"], aide: "Pour une personne vivante, nous demandons son accord écrit avant de commencer." },
+      { nom: "metier", libelle: "Votre projet", type: "select", requis: true, max: 80, si: sujet(S.production), choix: ["Un film ou des formats courts", AVATAR, "Des effets visuels", "Une expérience immersive", "Un cadre juridique ou un partage de recettes", "Je ne sais pas encore"] },
+      { nom: "personne", libelle: "Qui serait représenté ?", type: "select", requis: true, max: 80, si: ["metier", [AVATAR]], choix: ["Moi-même", "Une autre personne vivante", "Un personnage historique", "Un personnage inventé"], aide: "Pour une personne vivante, nous demandons son accord écrit avant de commencer." },
+      { nom: "tournage", libelle: "Que voulez-vous tourner ?", type: "choix", requis: true, max: 80, si: sujet(S.tournage), choix: ["Une interview", "Une émission", "Un podcast", "Un film ou un clip", "Autre chose"] },
+      { nom: "dates", libelle: "Dates et durée souhaitées", type: "text", requis: true, max: 160, si: sujet(S.tournage), aide: "Par exemple : une demi-journée, première quinzaine de mars." },
+      { nom: "equipe", libelle: "Nombre de personnes sur place (facultatif)", type: "text", max: 60, si: sujet(S.tournage) },
       { nom: "projet", libelle: "Quel projet ?", type: "choix", requis: true, max: 80, si: sujet(S.projet), choix: Object.values(PROJETS) },
       { nom: "apport", libelle: "Votre démarche", type: "select", requis: true, max: 80, si: sujet(S.investir), choix: ["Investir dans la société", "Coproduire un avatar", "Coproduire un film", "Mécénat"] },
       { nom: "etablissement", libelle: "Établissement et ville", type: "text", requis: true, max: 160, si: sujet(S.scolaire) },
       { nom: "media", libelle: "Votre média", type: "text", requis: true, max: 160, si: sujet(S.presse) },
-      { nom: "organisation", libelle: "Votre organisation (facultatif)", type: "text", max: 160, auto: "organization", si: sujet(S.film, S.avatar, S.projet, S.investir) },
-      { nom: "delai", libelle: "Votre échéance (facultatif)", type: "text", max: 120, si: sujet(S.film, S.avatar, S.presse) },
+      { nom: "organisation", libelle: "Votre organisation (facultatif)", type: "text", max: 160, auto: "organization", si: sujet(S.production, S.tournage, S.projet, S.investir) },
+      { nom: "delai", libelle: "Votre échéance (facultatif)", type: "text", max: 120, si: sujet(S.production, S.presse) },
+      { nom: "budget", libelle: "Votre budget (facultatif)", type: "select", max: 60, si: sujet(S.production), choix: ["Moins de 2 000 €", "De 2 000 à 5 000 €", "De 5 000 à 10 000 €", "Plus de 10 000 €", "À définir ensemble"] },
 
       { nom: "message", libelle: "Un commentaire (facultatif)", type: "textarea", max: 5000, si: sujet(S.source, S.coediteur) },
-      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000, si: sujet(S.film, S.avatar, S.projet, S.investir, S.scolaire, S.presse, S.autre) },
+      { nom: "message", libelle: "Décrivez votre projet", type: "textarea", requis: true, max: 5000, si: sujet(S.production, S.tournage), aide: "Ce que vous voulez montrer, à qui, et où ce sera diffusé." },
+      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000, si: sujet(S.projet, S.investir, S.scolaire, S.presse, S.autre) },
       { ...NOM, si: sujet(...Object.values(S)) },
       { ...COURRIEL, si: sujet(...Object.values(S)) },
     ] as Champ[],
@@ -123,7 +129,7 @@ export const visibles = (nom: NomFormulaire, v: Record<string, unknown>) => {
 
 /** Objet et texte du message, pour l'envoi par e-mail comme pour la copie. */
 export function rediger(nom: NomFormulaire, v: Valeurs) {
-  const objet = [v.sujet ?? v.session, v.figure ?? v.projet ?? v.profil, v.nom ?? v.courriel].filter(Boolean).join(", ");
+  const objet = [v.sujet ?? v.session, v.figure ?? v.projet ?? v.metier ?? v.tournage ?? v.profil, v.nom ?? v.courriel].filter(Boolean).join(", ");
   return {
     objet: `[${FORMULAIRES[nom].titre}] ${objet}`,
     texte: visibles(nom, v).filter((c) => v[c.nom]).map((c) => `${c.libelle.replace(/ \(facultatif\)| \?$/, "")} :\n${v[c.nom]}`).join("\n\n"),

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Boucle from "../components/Boucle";
 import Ecrire from "../components/Ecrire";
 import Film from "../components/Film";
 import Remontee from "../components/Remontee";
@@ -10,12 +11,38 @@ import { FIGURES } from "../lib/collection";
 import { LISTE_PROJETS } from "../lib/projets";
 import { FILMS, SESSIONS, TARIF } from "../lib/site";
 
+const METIERS = [
+  {
+    video: "metier-avatars",
+    scene: "Napoléon parle dans son bureau, un secrétaire écrit derrière lui",
+    titre: "Avatars 2D et 3D",
+    texte: "Des personnages réalistes qui parlent, écoutent et répondent. Figures historiques, experts ou personnages inventés.",
+  },
+  {
+    video: "metier-effets",
+    scene: "Une ombre sur un mur devient un homme qui s’éloigne dans la rue",
+    titre: "Films et effets créés avec l’IA",
+    texte: "Écriture, direction artistique, génération des images, voix, montage : nous tenons toute la chaîne.",
+  },
+  {
+    video: "metier-immersif",
+    scene: "Traversée d’un récif de coraux",
+    titre: "Expériences immersives",
+    texte: "Réalité virtuelle et hologrammes, en partenariat avec le Laval Virtual Center (ENSAM).",
+  },
+  {
+    video: "",
+    scene: "",
+    titre: "Droits et partage de la valeur",
+    texte: "Nous vérifions les droits de chaque œuvre et fixons par écrit la part de chaque contributeur.",
+  },
+];
+
 const ETAPES = [
-  ["Déjà livrés", "Trois films", "Adopte un assistant, AI is Law et le film de lancement de la Phenix League."],
+  ["Déjà livrés", "Trois films", "AI is Law, Adopte un assistant et le film de lancement de la Phenix League."],
   ["Octobre 2026", "Première session de l’Academy", "Deux jours au Studio Ferber, puis une soirée de projection en décembre."],
   ["Janvier 2027", "Début de production des avatars 2D", "Le travail commence au Studio Ferber avec Victor Hugo."],
-  [SESSIONS[0].court, "AI Creator Lab", "Trois jours au Studio Ferber pour réaliser un premier film."],
-  [SESSIONS[1].court, "AI Creator Lab", "La seconde session de l’année."],
+  ...SESSIONS.map((s, i) => [s.court, "AI Creator Lab", i ? "Même programme, au Studio Ferber." : "Trois jours au Studio Ferber pour réaliser un premier film."]),
 ];
 
 export default function HomePage() {
@@ -46,7 +73,42 @@ export default function HomePage() {
         <Remontee escales={FIGURES.map(({ id, nom, an, dates, role }) => ({ id, nom, an, dates, role }))} />
       </section>
 
-      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-actu">
+      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-film">
+        <div className="cadre grid justify-items-center gap-6 text-center">
+          <h2 id="t-film" className="t1">AI is Law</h2>
+          <p className="chapo">Comment l’Europe peut se servir du droit pour organiser l’IA qu’elle développe</p>
+          <div className="mt-6 w-full"><Film film={FILMS[0]} /></div>
+          <Link href="/films" className="lien mt-4">Voir tous nos films</Link>
+        </div>
+      </section>
+
+      <section id="expertise" className="clair bloc scroll-mt-16" aria-labelledby="t-expertise">
+        <div className="cadre">
+          <h2 id="t-expertise" className="t1">Notre expertise</h2>
+          <p className="chapo mt-6">
+            Timewalk réunit des experts en IA, des spécialistes de la 3D, des
+            producteurs, des juristes et des créatifs. Un même projet passe entre
+            leurs mains, de l’idée au contrat de diffusion.
+          </p>
+          <ul className="metiers mt-16">
+            {METIERS.map((m) => (
+              <li key={m.titre}>
+                {m.video ? <Boucle nom={m.video} texte={m.scene} /> : <Visuel slug="legal-creative-x" />}
+                <h3 className="t2 mt-6">{m.titre}</h3>
+                <p className="corps mt-3">{m.texte}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="petit mt-10">Vidéos réalisées avec l’IA par Timewalk.</p>
+          <div className="invite">
+            <p className="t2">Un projet en tête ?</p>
+            <p className="corps">Décrivez-le en quelques lignes. Nous répondons avec une première approche et un devis.</p>
+            <Link href="/contact?sujet=production" className="bouton">Décrire mon projet</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bloc" aria-labelledby="t-actu">
         <div className="cadre">
           <div className="tete">
             <h2 id="t-actu" className="t1">Actu Tech</h2>
@@ -56,27 +118,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-films">
+      <section className="tourner" aria-labelledby="t-tourner">
+        <Boucle nom="tournage" texte="Une caméra et des projecteurs installés devant le Studio Ferber" />
         <div className="cadre">
-          <h2 id="t-films" className="t2">Nos premières productions</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-14 lg:grid-cols-[2fr_1fr]">
-            <article className="lg:row-span-2">
-              <Film film={FILMS[0]} />
-              <h3 className="t2 mt-6">{FILMS[0].titre}</h3>
-              <p className="date mt-2">{FILMS[0].pour}</p>
-              <p className="corps mt-3">{FILMS[0].texte}</p>
-            </article>
-            {FILMS.slice(1).map((f) => (
-              <article key={f.id}>
-                <Film film={f} />
-                <h3 className="t3 mt-4">{f.titre}</h3>
-                <p className="date mt-1">{f.pour}</p>
-              </article>
-            ))}
+          <h2 id="t-tourner" className="t1">Tourner au Studio Ferber</h2>
+          <p className="chapo">
+            Interviews, émissions, podcasts, films : nous vous accueillons dans
+            nos locaux du 20e arrondissement de Paris.
+          </p>
+          <div className="actions">
+            <Link href="/contact?sujet=tournage" className="bouton">Décrire mon tournage</Link>
+            <Link href="/studio" className="bouton vide">Découvrir le studio</Link>
           </div>
-          <Link href="/offres" className="bouton mt-14">
-            Commander un film
-          </Link>
+          <p className="petit">Film réalisé avec l’IA.</p>
         </div>
       </section>
 

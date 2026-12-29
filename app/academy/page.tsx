@@ -5,7 +5,7 @@ import { SESSIONS } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Timewalk Academy, AI Creator Lab",
-  description: `Trois jours au Studio Ferber pour réaliser son premier film avec l’IA. Sessions 2027 : ${SESSIONS.map((s) => s.court).join(" et ")}.`,
+  description: `Trois jours au Studio Ferber pour réaliser son premier film avec l’IA. Sessions 2027 : ${SESSIONS.map((s) => s.court).join(", ")}.`,
   openGraph: { images: ["/films/academy-facade.jpg"] },
 };
 

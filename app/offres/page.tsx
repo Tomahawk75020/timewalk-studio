@@ -73,7 +73,7 @@ export default function OffresPage() {
             Dites-nous ce que vous voulez montrer, à qui et pour quand. Nous
             répondons avec un devis.
           </p>
-          <Link href="/contact" className="bouton">Nous écrire</Link>
+          <Link href="/contact?sujet=production" className="bouton">Décrire mon projet</Link>
         </div>
       </section>
     </div>

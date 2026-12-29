@@ -1,11 +1,11 @@
 /* Les projets collectifs. « contact » est la clé utilisée par le formulaire. */
 export const LISTE_PROJETS = [
   {
-    slug: "odyssee-du-cinema",
-    contact: "odyssee",
-    titre: "L’Odyssée du cinéma",
-    etat: "En préfiguration, horizon 2030",
-    chapo: "Un lieu imaginé à Cannes pour voir le cinéma, l’apprendre et le fabriquer, avec un musée, des studios et un campus.",
+    slug: "conservatoire-des-interpretes",
+    contact: "conservatoire",
+    titre: "Le Conservatoire des interprètes",
+    etat: "En préfiguration",
+    chapo: "Un lieu où comédiens, danseurs et musiciens déposent leur travail et fixent les règles de sa transmission, y compris par l’IA.",
   },
   {
     slug: "legal-creative-x",

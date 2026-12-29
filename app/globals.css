@@ -152,6 +152,25 @@
   .lecture { position: absolute; right: 0; bottom: 0; background: var(--papier); color: var(--encre); font-weight: 600; font-size: 15px; padding: 13px 20px; }
   .ecran button:hover .lecture { background: var(--encre); color: var(--papier); }
 
+  .boucle { background: var(--encre2); }
+  .boucle button { position: absolute; right: 0; bottom: 0; width: 48px; height: 48px; display: grid; place-items: center; background: var(--encre); color: var(--papier); }
+  .boucle button:hover { background: var(--papier); color: var(--encre); }
+  .boucle button svg { width: 18px; }
+  .metiers { display: grid; gap: 56px; }
+  .metiers .visuel svg { aspect-ratio: 16 / 9; }
+  @media (min-width: 900px) { .metiers { grid-template-columns: 1fr 1fr; gap: 72px 48px; } }
+  .invite { display: grid; justify-items: start; gap: 12px 40px; margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--laiton-fonce); }
+  @media (min-width: 900px) { .invite { grid-template-columns: auto 1fr auto; align-items: center; } }
+  .tourner { position: relative; }
+  .tourner .boucle { width: 100%; }
+  .tourner > .cadre { display: grid; gap: 22px; padding-block: 48px 72px; }
+  @media (min-width: 1000px) {
+    .tourner .boucle { aspect-ratio: auto; height: min(820px, 56vw); }
+    .tourner .boucle::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(#0e0f1200, #0e0f12f2 78%); pointer-events: none; }
+    .tourner .boucle button { z-index: 2; }
+    .tourner > .cadre { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding-block: 0 56px; }
+  }
+
   /* Listes à filets */
   .filets > * { border-top: 1px solid currentColor; padding-block: 22px; }
   .filets > *:last-child { border-bottom: 1px solid currentColor; }

@@ -23,6 +23,9 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
   `public/actu-tech`
 - `lib/motifs.ts` : le dessin de chaque article et de chaque projet, classé par
   adresse. Un article sans dessin reçoit celui de sa rubrique
+- `app/page.tsx` : la liste `METIERS` règle la partie Notre expertise ; vidéos
+  `metier-*.mp4` dans `public/films`, avec une image du même nom
+- `app/studio/page.tsx` : ajouter les photos des lieux dans `PHOTOS`
 - `lib/projets.ts` : les projets ; une page par projet dans `app/projets`
 - `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
 - `public/marque` : logo officiel, charte de décembre 2026
