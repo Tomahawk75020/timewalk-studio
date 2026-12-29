@@ -19,6 +19,9 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 
 - `lib/site.ts` : films, dates de l'Academy, tarif, menu
 - `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
+- `lib/veille.ts` : les articles de la rubrique Veille ; visuels dans `public/veille`
+- `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
+- `public/marque` : logo officiel, charte de décembre 2026
 - `lib/formulaires.ts` : les champs des formulaires
 
 ## Les formulaires

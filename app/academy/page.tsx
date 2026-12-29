@@ -47,7 +47,7 @@ export default function AcademyPage() {
           </dl>
         </div>
       </section>
-      <section className="bloc bg-studio-black text-studio-paper" style={{ ["--ocre-fonce" as string]: "#d9a066" }}>
+      <section className="bloc bg-studio-black text-studio-paper">
         <div className="cadre">
           <h2 className="t2">Le programme</h2>
           <ol className="filets mt-12">

@@ -2,6 +2,8 @@ import Link from "next/link";
 import Ecrire from "../components/Ecrire";
 import Film from "../components/Film";
 import { FIGURES } from "../lib/collection";
+import Reseaux from "../components/Reseaux";
+import { ARTICLES } from "../lib/veille";
 import { FILMS, SESSION, TARIF } from "../lib/site";
 
 const ETAPES = [
@@ -149,6 +151,30 @@ export default function HomePage() {
             </p>
             <p className="petit">Film réalisé avec l’IA. Les enseignes sont imaginées.</p>
             <Link href="/studio" className="lien">Découvrir le lieu</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="bloc border-t border-studio-paper/20" aria-labelledby="t-veille">
+        <div className="cadre">
+          <h2 id="t-veille" className="t2">La veille de Timewalk</h2>
+          <p className="chapo mt-5">
+            Droit d’auteur, avatars, spectacles immersifs : ce qui change pour
+            celles et ceux qui créent avec l’IA.
+          </p>
+          <ul className="cartes trois mt-12">
+            {ARTICLES.slice(0, 3).map((a) => (
+              <li key={a.slug}>
+                <Link href={`/veille/${a.slug}`}>
+                  <span className="date">{a.secteur}</span>
+                  <span className="t3">{a.titre}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-8">
+            <Link href="/veille" className="bouton vide">Lire tous les articles</Link>
+            <Reseaux />
           </div>
         </div>
       </section>

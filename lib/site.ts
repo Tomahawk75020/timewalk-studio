@@ -1,12 +1,15 @@
 export const SITE = "https://www.timewalk.studio";
 export const ADRESSE = "6 rue Pierre Mouillard, 75020 Paris";
-export const LINKEDIN = "https://www.linkedin.com/company/timewalkstudio/";
-export const TARIF = "19,90 €";
+/* Comptes sociaux. Coller ici l’adresse publique de la page Facebook : le lien apparaîtra partout sur le site. */
+export const LINKEDIN = "https://www.linkedin.com/company/112672860/";
+export const FACEBOOK = "";
+export const TARIF = "19,90 €";
 
 export const MENU = [
   ["/collection", "Collection"],
   ["/films", "Films"],
   ["/academy", "Academy"],
+  ["/veille", "Veille"],
   ["/offres", "Offres"],
   ["/studio", "Studio Ferber"],
 ] as const;

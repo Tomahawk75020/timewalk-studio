@@ -3,22 +3,22 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import Menu from "../components/Menu";
-import { ADRESSE, LINKEDIN, SITE } from "../lib/site";
+import Reseaux from "../components/Reseaux";
+import { ADRESSE, FACEBOOK, LINKEDIN, SITE } from "../lib/site";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "./fonts/archivo.woff2",
-  weight: "400 900",
-  variable: "--font-archivo",
-  declarations: [{ prop: "font-stretch", value: "125%" }],
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-instrument",
 });
 
-const newsreader = localFont({
-  src: [
-    { path: "./fonts/newsreader.woff2", weight: "400 600", style: "normal" },
-    { path: "./fonts/newsreader-italic.woff2", weight: "400 600", style: "italic" },
-  ],
-  variable: "--font-newsreader",
+const inter = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "400 600",
+  variable: "--font-inter",
 });
 
 const DESCRIPTION =
@@ -31,10 +31,21 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "fr_FR", siteName: "Timewalk", description: DESCRIPTION },
 };
 
+const ORGANISATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Timewalk Studio",
+  url: SITE,
+  logo: `${SITE}/marque/logo.png`,
+  address: { "@type": "PostalAddress", streetAddress: "6 rue Pierre Mouillard", postalCode: "75020", addressLocality: "Paris", addressCountry: "FR" },
+  sameAs: [LINKEDIN, FACEBOOK].filter(Boolean),
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${newsreader.variable}`}>
+    <html lang="fr" className={`${instrument.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }} />
         <header className="entete">
           <div className="cadre">
             <Link href="/" aria-label="Timewalk, accueil">
@@ -48,17 +59,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="cadre duo">
             <div>
               <Logo className="grand" />
-              <p className="mt-6">
-                Studio Ferber
-                <br />
-                {ADRESSE}
-              </p>
+              <p className="label mt-8">Studio Ferber · Paris XX</p>
+              <p className="mt-3">{ADRESSE}</p>
+              <Reseaux className="mt-8" />
             </div>
-            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <ul className="grid content-start gap-x-8 gap-y-4 sm:grid-cols-2">
               <li><Link className="lien" href="/demonstrateur">Démonstrateur Victor Hugo</Link></li>
               <li><Link className="lien" href="/lyceens">Espace Lycéens</Link></li>
               <li><Link className="lien" href="/droit-et-data">Droits et sources</Link></li>
-              <li><a className="lien" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><Link className="lien" href="/veille">Veille</Link></li>
               <li><Link className="lien" href="/contact">Nous écrire</Link></li>
               <li><Link className="lien" href="/mentions-legales">Mentions légales</Link></li>
             </ul>

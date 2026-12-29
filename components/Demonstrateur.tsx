@@ -71,9 +71,9 @@ const label =
 const champ =
   "mt-2 w-full rounded-sm border border-studio-paper/25 bg-studio-black px-4 py-3 text-[16px] text-studio-paper";
 const principal =
-  "bg-studio-brass px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-studio-black transition hover:bg-studio-paper disabled:cursor-not-allowed disabled:opacity-40";
+  "border border-studio-paper bg-studio-paper px-6 py-4 text-[15px] font-semibold text-studio-black transition hover:border-studio-brass hover:bg-transparent hover:text-studio-paper disabled:cursor-not-allowed disabled:opacity-40";
 const secondaire =
-  "border border-studio-paper/30 px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-studio-paper transition hover:border-studio-brass hover:text-studio-brass";
+  "border border-studio-paper/30 px-6 py-4 text-[15px] font-semibold text-studio-paper transition hover:border-studio-brass hover:text-studio-brass";
 
 function Facture({ lignes, titre }: { lignes: LignePrix[]; titre: string }) {
   return (

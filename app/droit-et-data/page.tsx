@@ -74,7 +74,7 @@ export default function DroitEtDataPage() {
         </div>
         <Link
           href="/demonstrateur"
-          className="mt-12 inline-block bg-studio-brass px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-studio-black transition hover:bg-studio-paper"
+          className="mt-12 inline-block border border-studio-paper bg-studio-paper px-7 py-4 text-[15px] font-semibold text-studio-black transition hover:border-studio-brass hover:bg-transparent hover:text-studio-paper"
         >
           Essayer ces quatre étapes
         </Link>

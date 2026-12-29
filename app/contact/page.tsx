@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Ecrire from "../../components/Ecrire";
+import Reseaux from "../../components/Reseaux";
 import { ADRESSE } from "../../lib/site";
 
 export const metadata: Metadata = { title: "Nous écrire" };
@@ -19,6 +20,7 @@ export default function ContactPage() {
             <br />
             {ADRESSE}
           </p>
+          <Reseaux className="mt-8" />
         </div>
         <Ecrire nom="contact" />
       </div>

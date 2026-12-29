@@ -55,13 +55,13 @@ export default function LyceensPage() {
       <div className="mt-12 flex flex-wrap gap-4">
         <Link
           href="/demonstrateur"
-          className="bg-studio-brass px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-studio-black transition hover:bg-studio-paper"
+          className="border border-studio-paper bg-studio-paper px-7 py-4 text-[15px] font-semibold text-studio-black transition hover:border-studio-brass hover:bg-transparent hover:text-studio-paper"
         >
           Ouvrir le démonstrateur
         </Link>
         <Link
           href="/contact"
-          className="border border-studio-paper/30 px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.14em] transition hover:border-studio-brass hover:text-studio-brass"
+          className="border border-studio-paper/30 px-7 py-4 text-[15px] font-semibold transition hover:border-studio-brass hover:text-studio-brass"
         >
           Proposer votre classe
         </Link>
