@@ -19,6 +19,7 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
 
 - `lib/site.ts` : films, dates de l'Academy (`SESSIONS`), tarif, menu
 - `lib/collection.ts` : les figures de la collection ; portraits dans `public/portraits`
+- `lib/annonces.ts` : les annonces, une page par entrée ; images dans `public/annonces`
 - `lib/actu.ts` : les articles de la rubrique Actu Tech ; images de partage dans
   `public/actu-tech`
 - `lib/motifs.ts` : le dessin de chaque article et de chaque projet, classé par
@@ -27,7 +28,7 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
   `metier-*.mp4` dans `public/films`, avec une image du même nom
 - `app/studio/page.tsx` : ajouter les photos des lieux dans `PHOTOS`
 - `lib/projets.ts` : les projets ; une page par projet dans `app/innovation` (rubrique Innovation)
-- `components/Reseaux.tsx` : liens LinkedIn et Facebook, adresses dans `lib/site.ts`
+- `components/Reseaux.tsx` : liens LinkedIn, Facebook et Instagram, adresses dans `lib/site.ts`
 - `public/marque` : logo officiel, charte de décembre 2026
 - `lib/formulaires.ts` : les champs des formulaires. `si` affiche un champ selon
   la réponse à un autre. Un lien peut remplir le début du formulaire :

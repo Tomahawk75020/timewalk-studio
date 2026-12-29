@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Boucle from "../components/Boucle";
+import CartesAnnonces from "../components/CartesAnnonces";
 import Ecrire from "../components/Ecrire";
 import Film from "../components/Film";
 import Remontee from "../components/Remontee";
@@ -7,6 +8,7 @@ import Reseaux from "../components/Reseaux";
 import Une from "../components/Une";
 import Visuel from "../components/Visuel";
 import { FICHES } from "../lib/actu";
+import { ANNONCES } from "../lib/annonces";
 import { FIGURES } from "../lib/collection";
 import { LISTE_PROJETS } from "../lib/projets";
 import { FILMS, SESSIONS, TARIF } from "../lib/site";
@@ -189,6 +191,16 @@ export default function HomePage() {
               Voir le programme
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bloc" aria-labelledby="t-annonces">
+        <div className="cadre">
+          <div className="tete">
+            <h2 id="t-annonces" className="t1">Travailler avec nous</h2>
+            <Link href="/annonces" className="lien">Voir les {ANNONCES.length} annonces</Link>
+          </div>
+          <CartesAnnonces liste={ANNONCES.slice(0, 3)} />
         </div>
       </section>
 

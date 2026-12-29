@@ -1,3 +1,4 @@
+import { ANNONCES, STAGE } from "./annonces";
 import { FIGURES } from "./collection";
 import { SESSIONS } from "./site";
 
@@ -30,6 +31,7 @@ export const SUJETS = {
   production: "Décrire un projet à produire",
   tournage: "Tourner au Studio Ferber",
   projet: "Rejoindre un projet",
+  annonce: "Répondre à une annonce",
   investir: "Coproduire ou investir",
   scolaire: "Un projet scolaire",
   presse: "Presse",
@@ -41,6 +43,9 @@ export const PROJETS = {
   "avatars-realistes": "Des avatars plus réalistes",
 } as const;
 const S = SUJETS;
+const ANNONCE = ANNONCES.map((a) => a.court);
+const LE_STAGE = ANNONCES.filter((a) => a.slug === STAGE).map((a) => a.court);
+const LES_APPELS = ANNONCE.filter((a) => !LE_STAGE.includes(a));
 const sujet = (...v: string[]): Champ["si"] => ["sujet", v];
 
 export const FORMULAIRES = {
@@ -101,6 +106,12 @@ export const FORMULAIRES = {
       { nom: "dates", libelle: "Dates et durée souhaitées", type: "text", requis: true, max: 160, si: sujet(S.tournage), aide: "Par exemple : une demi-journée, première quinzaine de mars." },
       { nom: "equipe", libelle: "Nombre de personnes sur place (facultatif)", type: "text", max: 60, si: sujet(S.tournage) },
       { nom: "projet", libelle: "Quel projet ?", type: "choix", requis: true, max: 80, si: sujet(S.projet), choix: Object.values(PROJETS) },
+      { nom: "annonce", libelle: "Quelle annonce ?", type: "select", requis: true, max: 80, si: sujet(S.annonce), choix: ANNONCE },
+      { nom: "portfolio", libelle: "Un lien vers votre portfolio ou votre showreel", type: "text", requis: true, max: 400, si: ["annonce", LE_STAGE] },
+      { nom: "cv", libelle: "Un lien vers votre CV", type: "text", requis: true, max: 400, si: ["annonce", LE_STAGE], aide: "Drive, Dropbox ou LinkedIn. Vérifiez que le lien s’ouvre sans mot de passe." },
+      { nom: "formation", libelle: "Votre école, votre niveau et vos dates de stage", type: "text", requis: true, max: 200, si: ["annonce", LE_STAGE] },
+      { nom: "fonction", libelle: "Votre métier ou votre fonction", type: "text", requis: true, max: 160, si: ["annonce", LES_APPELS] },
+      { nom: "structure", libelle: "Votre établissement ou votre organisation (facultatif)", type: "text", max: 160, auto: "organization", si: ["annonce", LES_APPELS] },
       { nom: "apport", libelle: "Votre démarche", type: "select", requis: true, max: 80, si: sujet(S.investir), choix: ["Investir dans la société", "Coproduire un avatar", "Coproduire un film", "Mécénat"] },
       { nom: "etablissement", libelle: "Établissement et ville", type: "text", requis: true, max: 160, si: sujet(S.scolaire) },
       { nom: "media", libelle: "Votre média", type: "text", requis: true, max: 160, si: sujet(S.presse) },
@@ -110,7 +121,7 @@ export const FORMULAIRES = {
 
       { nom: "message", libelle: "Un commentaire (facultatif)", type: "textarea", max: 5000, si: sujet(S.source, S.coediteur) },
       { nom: "message", libelle: "Décrivez votre projet", type: "textarea", requis: true, max: 5000, si: sujet(S.production, S.tournage), aide: "Ce que vous voulez montrer, à qui, et où ce sera diffusé." },
-      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000, si: sujet(S.projet, S.investir, S.scolaire, S.presse, S.autre) },
+      { nom: "message", libelle: "Votre message", type: "textarea", requis: true, max: 5000, si: sujet(S.projet, S.annonce, S.investir, S.scolaire, S.presse, S.autre) },
       { ...NOM, si: sujet(...Object.values(S)) },
       { ...COURRIEL, si: sujet(...Object.values(S)) },
     ] as Champ[],
@@ -130,7 +141,7 @@ export const visibles = (nom: NomFormulaire, v: Record<string, unknown>) => {
 
 /** Objet et texte du message, pour l'envoi par e-mail comme pour la copie. */
 export function rediger(nom: NomFormulaire, v: Valeurs) {
-  const objet = [v.sujet ?? v.session, v.figure ?? v.projet ?? v.metier ?? v.tournage ?? v.profil, v.nom ?? v.courriel].filter(Boolean).join(", ");
+  const objet = [v.sujet ?? v.session, v.figure ?? v.annonce ?? v.projet ?? v.metier ?? v.tournage ?? v.profil, v.nom ?? v.courriel].filter(Boolean).join(", ");
   return {
     objet: `[${FORMULAIRES[nom].titre}] ${objet}`,
     texte: visibles(nom, v).filter((c) => v[c.nom]).map((c) => `${c.libelle.replace(/ \(facultatif\)| \?$/, "")} :\n${v[c.nom]}`).join("\n\n"),

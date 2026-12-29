@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import Menu from "../components/Menu";
 import Reseaux from "../components/Reseaux";
-import { ADRESSE, FACEBOOK, LINKEDIN, SITE } from "../lib/site";
+import { ADRESSE, FACEBOOK, INSTAGRAM, LINKEDIN, SITE } from "../lib/site";
 import "./globals.css";
 
 const instrument = localFont({
@@ -38,7 +38,7 @@ const ORGANISATION = {
   url: SITE,
   logo: `${SITE}/marque/logo.png`,
   address: { "@type": "PostalAddress", streetAddress: "6 rue Pierre Mouillard", postalCode: "75020", addressLocality: "Paris", addressCountry: "FR" },
-  sameAs: [LINKEDIN, FACEBOOK].filter(Boolean),
+  sameAs: [LINKEDIN, FACEBOOK, INSTAGRAM].filter(Boolean),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -69,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <li><Link className="lien" href="/droit-et-data">Droits et sources</Link></li>
               <li><Link className="lien" href="/actu-tech">Actu Tech</Link></li>
               <li><Link className="lien" href="/innovation">Innovation</Link></li>
+              <li><Link className="lien" href="/annonces">Annonces</Link></li>
               <li><Link className="lien" href="/contact">Nous écrire</Link></li>
               <li><Link className="lien" href="/mentions-legales">Mentions légales</Link></li>
             </ul>

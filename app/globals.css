@@ -90,7 +90,7 @@
   .entete nav.ouvert { display: flex; flex-direction: column; width: 100%; padding-bottom: 20px; }
   .entete nav a { padding: 13px 0; }
   .entete nav a:hover, .entete nav a[aria-current] { color: var(--laiton); }
-  @media (min-width: 1140px) {
+  @media (min-width: 1240px) {
     .burger { display: none; }
     .entete nav, .entete nav.ouvert { display: flex; flex-direction: row; align-items: center; gap: 24px; width: auto; padding: 0; }
     .entete nav a.appel { background: var(--papier); color: var(--encre); padding: 10px 16px; border: 1px solid var(--papier); }
@@ -184,6 +184,12 @@
   .visuel svg { display: block; width: 100%; aspect-ratio: 8 / 5; transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1); }
   .visuel.large svg { aspect-ratio: 16 / 7; }
   a:hover > .visuel svg, a:hover > .fondu > .visuel svg { transform: scale(1.04); }
+  .photo { display: block; overflow: hidden; }
+  .photo img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1); }
+  a:hover > .photo img { transform: scale(1.03); }
+  .annonce { display: grid; gap: 40px; align-content: start; }
+  .annonce ul { display: grid; gap: 10px; list-style: disc; padding-left: 20px; }
+  .annonce li::marker { color: var(--laiton-fonce); }
   .vignettes { display: grid; gap: 56px 32px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .vignettes a { display: grid; gap: 20px; align-content: start; }
   .vignettes a:hover .t1, .vignettes a:hover .t2, .vignettes a:hover .t3, .grande:hover .t2, .ensuite:hover .t3 { text-decoration: underline; text-decoration-color: var(--laiton); text-decoration-thickness: 1px; text-underline-offset: 6px; }
