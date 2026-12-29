@@ -94,8 +94,8 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
     if (!v || arret.current) return;
     clearTimeout(silence.current);
     v.muted = v.loop = true;
-    /* La parole commence à 0,7 s dans la prise d'accueil. */
-    v.src = `/films/${PRISES.accueil}.mp4#t=0.7`;
+    /* La parole commence à 0,5 s dans la prise d'accueil. */
+    v.src = `/films/${PRISES.accueil}.mp4#t=0.5`;
     setPrise(MUET);
     v.play().catch(() => setPrise(""));
     silence.current = window.setTimeout(taire, Math.min(2500 + texte.length * 35, 9000));

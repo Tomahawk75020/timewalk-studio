@@ -9,11 +9,11 @@ import { normaliser, repondre } from "./agent.ts";
 
 /* Vidéos de l'avatar : une clé par passage. Déposer le fichier dans public/films et l'ajouter ici suffit. */
 export const PRISES: Record<string, string> = {
-  accueil: "hugo-accueil",
+  accueil: "hugo-bonjour",
 };
 
 export const ACCUEIL =
-  "Je ne suis pas l’homme qui écrit, mais la trace vivante de ses pages. Posez-moi une question sur Les Misérables, la justice ou la misère, et nous ouvrirons ensemble le livre.";
+  "Je suis un avatar de Victor Hugo, créé avec l’IA. Posez-moi une question sur Les Misérables, la justice ou la misère. Je vous répondrai avec ses textes.";
 
 export const DEPART = [
   "Pourquoi avoir écrit Les Misérables ?",
