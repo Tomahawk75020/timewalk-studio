@@ -69,7 +69,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Reseaux className="mt-8" />
             </div>
             <ul className="grid content-start gap-x-8 gap-y-4 sm:grid-cols-2">
-              <li><Link className="lien" href="/demonstrateur">Parler avec Victor Hugo</Link></li>
               <li><Link className="lien" href="/lyceens">Espace Lycéens</Link></li>
               <li><Link className="lien" href="/droit-et-data">Droits et sources</Link></li>
               <li><Link className="lien" href="/actu-tech">Raccord</Link></li>

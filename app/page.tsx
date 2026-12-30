@@ -16,7 +16,7 @@ import { fiche } from "../lib/seo";
 import { FILMS, SESSIONS, TARIF } from "../lib/site";
 
 export const metadata = fiche("/", "Timewalk, studio de création IA à Paris 20e",
-  "Films, avatars et formation à la création IA, au Studio Ferber, Paris 20e. Parlez avec l’avatar de Victor Hugo, qui cite ses textes et ses sources.", { long: true });
+  "Films, avatars et formation à la création IA, au Studio Ferber, Paris 20e. Vingt-trois avatars de figures historiques en préparation.", { long: true });
 
 const METIERS: Volet[] = [
   { titre: "Films et effets", texte: "Écriture, direction artistique, génération des images, voix, montage : nous tenons toute la chaîne.", href: "/films", lien: "Voir les films", image: "/films/metier-effets.jpg", video: "metier-effets" },
@@ -48,14 +48,10 @@ export default function HomePage() {
             <Link href="/collection" className="bouton">
               Voir la collection
             </Link>
-            <Link href="/demonstrateur" className="bouton vide">
-              Parler avec Victor Hugo
+            <Link href="/films" className="bouton vide">
+              Voir nos films
             </Link>
           </div>
-          <p className="petit">
-            Le premier avatar se présente en vidéo et répond par écrit, avec
-            vingt-six textes de Hugo cités mot pour mot.
-          </p>
       </Remontee>
 
       <section id="expertise" className="clair bloc scroll-mt-16" aria-labelledby="t-expertise">
