@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Fil from "../../../components/Fil";
 import Reseaux from "../../../components/Reseaux";
 import Visuel from "../../../components/Visuel";
 import { SITE } from "../../../lib/site";
-import { ARTICLES, REDIGE, actualite, jour } from "../../../lib/actu";
+import { ARTICLES, FICHES, REVU, actualite, jour, redige, rubrique } from "../../../lib/actu";
 import { donnees, fiche, fil } from "../../../lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
-  return fiche(`/actu-tech/${slug}`, a.titre, a.chapo, { image: `/actu-tech/${slug}.jpg`, long: true, article: REDIGE });
+  return fiche(`/actu-tech/${slug}`, a.titre, a.chapo, { image: `/actu-tech/${slug}.jpg`, long: true, article: redige(a) });
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -24,15 +25,19 @@ export default async function ArticlePage({ params }: Props) {
   const i = ARTICLES.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const a = ARTICLES[i];
-  const suite = ARTICLES[(i + 1) % ARTICLES.length];
+  const le = redige(a);
+  const r = rubrique(a.secteur);
+  const autres = FICHES.filter((x) => x.slug !== slug);
+  const suite = [...autres.filter((x) => x.secteur === a.secteur), ...autres.filter((x) => x.secteur !== a.secteur)].slice(0, 3);
   const adresse = encodeURIComponent(`${SITE}/actu-tech/${slug}`);
   const article = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "NewsArticle",
     headline: a.titre,
     description: a.chapo,
     image: `${SITE}/actu-tech/${slug}.jpg`,
-    datePublished: REDIGE,
+    datePublished: le,
+    dateModified: REVU,
     inLanguage: "fr",
     articleSection: a.secteur,
     author: { "@type": "Organization", name: "Timewalk Studio", url: SITE },
@@ -42,10 +47,10 @@ export default async function ArticlePage({ params }: Props) {
   };
   return (
     <article className="article bloc">
-      <script type="application/ld+json" dangerouslySetInnerHTML={donnees([article, fil(["Actu Tech", "/actu-tech"], [a.titre, `/actu-tech/${slug}`])])} />
-      <p className="date"><Link href="/actu-tech" className="lien">Actu Tech</Link>, {a.secteur}</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees([article, fil(["Actu Tech", "/actu-tech"], [r.nom, `/actu-tech/rubrique/${r.slug}`], [a.titre, `/actu-tech/${slug}`])])} />
+      <p className="date"><Link href="/actu-tech" className="lien">Actu Tech</Link>, <Link href={`/actu-tech/rubrique/${r.slug}`} className="lien">{r.nom}</Link></p>
       <h1 className="t1 mt-5">{a.titre}</h1>
-      <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={REDIGE}>{jour(REDIGE)}</time>.</p>
+      <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={le}>{jour(le)}</time>.</p>
       <figure className="repere mt-10">
         <Visuel slug={slug} secteur={a.secteur} />
         <figcaption>
@@ -79,16 +84,11 @@ export default async function ArticlePage({ params }: Props) {
           informe et ne remplace pas l’avis d’un avocat.
         </p>
       </section>
-      <div className="mt-14 grid gap-8 border-t border-studio-paper/20 pt-8">
-        <Link className="ensuite" href={`/actu-tech/${suite.slug}`}>
-          <Visuel slug={suite.slug} secteur={suite.secteur} />
-          <span>
-            <span className="date block">À lire ensuite</span>
-            <span className="t3 mt-2 block">{suite.titre}</span>
-          </span>
-        </Link>
-        <Reseaux />
-      </div>
+      <section className="mt-14" aria-labelledby="t-suite">
+        <h2 id="t-suite" className="t2 mb-8">À lire aussi</h2>
+        <Fil fiches={suite} court />
+        <Reseaux className="mt-10" />
+      </section>
     </article>
   );
 }

@@ -7,6 +7,8 @@ export type Article = {
   secteur: string;
   /** Date du fait commenté. Les articles sont classés du plus récent au plus ancien. */
   date: string;
+  /** Date de rédaction, si elle diffère de celle de la première série. */
+  redige?: string;
   /** Remplace « Actualité du … » si la date exacte n’a pas de sens. */
   quand?: string;
   /** Le grand repère du visuel et sa légende. */
@@ -23,11 +25,249 @@ export const REDIGE = "2026-12-29";
 
 const SERIE: Article[] = [
   {
+    slug: "gods-dont-give-gifts-film-ia",
+    secteur: "Cinéma et création numérique",
+    date: "2026-12-04",
+    redige: "2026-12-30",
+    repere: ["31", "personnes environ ont travaillé un an sur le film, selon son réalisateur"],
+    titre: "Un long métrage aux images 100 % IA sort en salle, la critique l’étrille",
+    chapo:
+      "« Gods Don’t Give Gifts » est sorti le 4 décembre dans une salle de Los Angeles. Une sortie plus large est annoncée pour le 22 janvier. Les images viennent toutes de l’IA, les voix et la musique sont humaines.",
+    corps: [
+      { p: "Le film dure 1 h 47. C’est une suite de quatre récits de science-fiction, réalisée par Zack London, connu en ligne sous le nom de Gossip Goblin, et produite par Fable. CBS News y voit la première grande sortie en salle d’un long métrage dont chaque image a été générée." },
+      { h: "Une équipe et un scénariste" },
+      { p: "Le réalisateur affirme à CBS qu’environ 31 personnes ont travaillé sur le film, pendant un an et à raison de soixante heures par semaine. Le scénario est crédité à Jacob Batchelor. London compare l’outil à de nouveaux effets numériques, qui rendent possible ce qui aurait coûté trop cher autrement." },
+      { p: "L’accueil est rude. IndieWire décrit un film hideux et pénible, sans continuité d’un moment à l’autre. Le journal reconnaît que l’on finit par s’habituer aux images, puis que l’attention se perd." },
+      { h: "Écarté de l’Oscar du film d’animation" },
+      { p: "L’Académie des Oscars a jugé le film inéligible dans la catégorie animation, dont les règles définissent l’animation comme un travail humain. La semaine d’exploitation à Los Angeles devait pourtant le qualifier pour la saison des prix, selon IndieWire." },
+      { p: "La formule « entièrement généré » mérite d’être précisée à chaque fois. Ici, elle vaut pour les images. Le texte, le jeu vocal et la musique ont des auteurs et des interprètes identifiés, ce qui change la réponse aux questions de droits et d’aides publiques." },
+    ],
+    chez: "Nos films générés portent une mention à l’écran ou au générique. Nous indiquons aussi ce qui a été écrit, joué ou composé par des personnes.",
+    sources: [
+      { titre: "First-ever fully AI movie hits theaters", editeur: "CBS News, 4 décembre 2026", url: "https://www.cbsnews.com/news/gods-dont-give-gifts-first-fully-ai-movie-theaters/" },
+      { titre: "« Gods Don’t Give Gifts » Review", editeur: "IndieWire, 10 décembre 2026", url: "https://www.indiewire.com/criticism/movies/gods-dont-give-gifts-ai-movie-review-1235234403/" },
+      { titre: "Gods Don’t Give Gifts (2026), fiche du film", editeur: "The Numbers", url: "https://www.the-numbers.com/movie/Gods-Dont-Give-Gifts-(2026)" },
+    ],
+  },
+  {
+    slug: "kaix-seoul-films-ia-en-salle",
+    secteur: "Cinéma et création numérique",
+    date: "2026-12-03",
+    redige: "2026-12-30",
+    repere: ["43", "œuvres produites avec l’IA au programme, en trois jours"],
+    titre: "À Séoul, 43 films faits avec l’IA projetés dans un cinéma",
+    chapo:
+      "La conférence KAIX a réservé du 3 au 5 décembre des écrans du CGV Daehangno à des œuvres faites avec l’IA. Leurs auteurs viennent du cinéma, des séries et de la publicité.",
+    corps: [
+      { p: "L’événement est porté par deux laboratoires de l’Université nationale des arts de Corée, l’AT Lab et le KKAI Lab. Les œuvres sortent d’un programme de six mois ouvert en juillet et soutenu par l’agence coréenne des contenus créatifs, la KOCCA." },
+      { h: "Des professionnels déjà installés" },
+      { p: "Les 43 participants sont réalisateurs, acteurs, producteurs, chefs opérateurs ou scénaristes. Certains ont travaillé sur « Exhuma » ou « All of Us Are Dead ». Parmi les réalisateurs annoncés figurent Choo Chang-min et Lee Seok-hoon." },
+      { p: "Deux façons de travailler coexistaient. Dans les projets individuels, le réalisateur manipulait lui-même les outils. Dans les projets d’équipe, il dirigeait et prenait part à la fabrication." },
+      { h: "Une formation qui va jusqu’à la salle" },
+      { p: "Le programme associe un financement public, une formation longue et une projection en public. Le laboratoire veut ensuite aider ces œuvres à trouver des coproducteurs, des investisseurs et des distributeurs. L’annonce, publiée avant l’événement, ne donne ni budget ni chiffres de fréquentation." },
+      { p: "En France, les règles d’aide se resserrent autour de la présence d’un auteur. La Corée travaille sur un autre point, l’apprentissage des équipes en activité. Les deux sujets finiront par se rencontrer dans les coproductions." },
+    ],
+    chez: "Timewalk Academy propose des stages courts où chaque participant réalise un film avec l’IA, puis le montre à ses proches lors d’une projection.",
+    sources: [
+      { titre: "43 Generative AI-Made Films to Premiere in Theaters at KAIX 2026", editeur: "SBS News, 2 décembre 2026", url: "https://news.sbs.co.kr/english/article.do?news_id=N1008874697" },
+    ],
+  },
+  {
+    slug: "guide-production-virtuelle-cst",
+    secteur: "Cinéma et création numérique",
+    date: "2026-10-20",
+    redige: "2026-12-30",
+    repere: ["2 parties", "l’une pour décider, l’autre pour les équipes techniques"],
+    titre: "Murs LED, décors 3D : la CST publie un guide de la production virtuelle",
+    chapo:
+      "La Commission supérieure technique de l’image et du son a mis en ligne le 20 octobre un guide en français. Il aide une production à décider si elle a besoin d’un plateau virtuel, et à quel moment.",
+    corps: [
+      { p: "La production virtuelle regroupe plusieurs pratiques : la prévisualisation, le tournage devant des murs LED, les dispositifs hybrides sur fond vert ou bleu, et l’animation fabriquée avec des outils du jeu vidéo. Le guide se concentre sur la fiction de cinéma et la publicité." },
+      { h: "D’abord choisir, ensuite s’équiper" },
+      { p: "La première partie s’adresse aux producteurs, aux réalisateurs et aux chefs de poste. Elle décrit les rôles, les étapes et l’impact environnemental, avec des logigrammes pour la décision. La seconde entre dans la technique : capture des décors, suivi de la caméra, éclairage, couleur, prise de son." },
+      { p: "Pour un petit budget, le calendrier est le premier point à regarder. Un décor virtuel se prépare avant le tournage, avec des essais, alors qu’un fond vert repousse une partie des choix après. La dépense se déplace donc vers la préparation." },
+      { h: "L’IA étudiée à part" },
+      { p: "Le même jour, la CST réunissait des professionnels à Orly, avec l’École Méliès, autour du temps réel et des outils d’IA en fiction. Elle porte aussi un projet d’évaluation de ces outils selon la qualité des œuvres, la propriété intellectuelle, l’environnement et les métiers. Ce projet cherche encore son financement." },
+      { p: "Le guide s’obtient sur demande, depuis la page de la CST." },
+    ],
+    chez: "Le Studio Ferber accueille des tournages à Paris 20e. Pour un film qui mêle prises réelles et décors générés, écrivez-nous avant de fixer les dates de tournage.",
+    sources: [
+      { titre: "Production virtuelle : le guide pratique", editeur: "CST, 20 octobre 2026", url: "https://cst.fr/production-virtuelle-guide-pratique/" },
+      { titre: "La CST en 2026", editeur: "CST, 29 décembre 2026", url: "https://cst.fr/cst-2026/" },
+    ],
+  },
+  {
+    slug: "oscars-2027-regles-ia",
+    secteur: "Cinéma et création numérique",
+    date: "2026-05-01",
+    redige: "2026-12-30",
+    quand: "Règles publiées le 1er mai 2026",
+    repere: ["14 mars", "2027 : la cérémonie concernée par ces règles"],
+    titre: "Oscars 2027 : seuls des humains pourront être nommés pour le jeu et le scénario",
+    chapo:
+      "Les nominations seront annoncées le 21 janvier. Le règlement exige désormais un jeu d’acteur accompli par un humain consentant et un scénario écrit par un humain.",
+    corps: [
+      { p: "L’Académie a publié ses règles le 1er mai. Dans les catégories d’interprétation, un rôle doit figurer au générique contractuel du film et avoir été joué, de façon démontrable, par une personne qui y a consenti. Dans les catégories de scénario, le texte doit avoir un auteur humain." },
+      { h: "L’IA reste permise ailleurs" },
+      { p: "Le règlement n’interdit pas l’IA dans la fabrication d’un film. L’Académie se réserve le droit de demander des précisions sur l’usage qui en a été fait et sur la part humaine. Un film peut donc concourir avec des effets générés, à condition de pouvoir répondre." },
+      { p: "Le mot « démontrable » a une conséquence pratique. Une production a intérêt à garder les versions du scénario, les rushes, les contrats des interprètes et la liste des plans retouchés. Reconstituer ces preuves après la sortie est difficile." },
+      { h: "Le CNC a retenu un critère voisin" },
+      { p: "Depuis le 1er novembre, une aide du CNC suppose au moins un auteur au scénario. Un prix américain et une aide publique française n’ont ni le même but ni la même portée juridique. Les deux demandent pourtant au producteur de prouver qui a écrit." },
+    ],
+    chez: "Nos films générés portent une mention à l’écran ou au générique. Le visage ou la voix d’une personne vivante n’est utilisé qu’avec son accord écrit.",
+    sources: [
+      { titre: "Biggest takeaways from 2027 Oscar rules changes", editeur: "Gold Derby, 1er mai 2026", url: "https://www.goldderby.com/film/2026/biggest-takeaways-2027-oscar-rules-changes-anti-ai/" },
+    ],
+  },
+  {
+    slug: "mika-ninagawa-grand-palais",
+    secteur: "Expériences immersives",
+    date: "2026-12-16",
+    redige: "2026-12-30",
+    repere: ["3 mois", "d’exposition, du 16 décembre au 21 mars 2027"],
+    titre: "Mika Ninagawa installe ses fleurs et ses ombres au Grand Palais",
+    chapo:
+      "La photographe japonaise et son collectif EiM présentent « Alive with Shadows » jusqu’au 21 mars 2027. Le Grand Palais parle de sa première grande exposition institutionnelle en Europe.",
+    corps: [
+      { p: "Née à Tokyo en 1972, Mika Ninagawa est connue pour des photographies aux couleurs saturées, peuplées de fleurs, de poissons rouges et de fragments de ville. L’exposition mêle photographies, vidéos et installations à grande échelle. La scénographie est de l’atelier Tsuyoshi Tane Architects." },
+      { h: "Un collectif au générique" },
+      { p: "EiM, pour « Eternity in a Moment », a été fondé en 2022. Le collectif conçoit des environnements où les images projetées se mêlent à des objets, à la lumière et au son. Son nom figure dans le titre de l’exposition, à côté de celui de l’artiste." },
+      { p: "Ce choix règle une question que beaucoup de projets immersifs laissent ouverte. Une installation de ce type réunit des images, une scénographie, une bande sonore et de la programmation. Nommer le collectif dès le titre fait savoir au public que l’œuvre a plusieurs auteurs." },
+      { h: "L’immersif revient par les artistes" },
+      { p: "Le Grand Palais Immersif, qui occupait une salle à la Bastille, a quitté Paris. Quelques mois plus tard, le Grand Palais accueille des salles immersives dans une exposition d’art contemporain, au milieu de tirages et de vidéos." },
+    ],
+    chez: "Legal Creative X, notre projet de recherche, part de la même question : relier une œuvre, ses auteurs et leurs droits, pour savoir qui doit être payé.",
+    sources: [
+      { titre: "De la photographie à l’expérience immersive", editeur: "Grand Palais", url: "https://www.grandpalais.fr/fr/magazine/de-la-photographie-lexperience-immersive-lexposition-de-mika-ninagawa-ouvre-ses-portes-au" },
+      { titre: "Mika Ninagawa with EiM, Alive with Shadows", editeur: "Grand Palais", url: "https://www.grandpalais.fr/en/program/mika-ninagawa-eim-alive-shadows" },
+      { titre: "Le Grand Palais Immersif, histoire d’un demi-fiasco", editeur: "Le Journal des Arts, 12 juin 2026", url: "https://www.lejournaldesarts.fr/expositions/le-grand-palais-immersif-histoire-dun-demi-fiasco-184169" },
+    ],
+  },
+  {
+    slug: "cnc-creation-immersive-decembre-2026",
+    secteur: "Expériences immersives",
+    date: "2026-12-07",
+    redige: "2026-12-30",
+    repere: ["1 M€", "environ, pour 29 projets, d’après notre addition"],
+    titre: "Création immersive : le CNC répartit un million d’euros entre 29 projets",
+    chapo:
+      "Les commissions du 7 décembre ont retenu des projets d’écriture, de préproduction et de production. Les montants vont de 7 000 à 125 000 euros.",
+    corps: [
+      { p: "Dix projets reçoivent 10 000 euros chacun pour l’écriture. Cinq sont aidés en préproduction, entre 20 000 et 50 000 euros, dont « Montmartre 1891 » d’Arstoria et « Libre Isadora » de Lucid Realities. Huit entrent en production, avec des aides de 30 000 à 125 000 euros. La plus élevée va à « Repenser l’exil queer », porté par Adventice." },
+      { p: "Six opérations collectives complètent la liste, parmi lesquelles les rencontres Calipso à Chaillot et une résidence de vidéo mapping à Lille. L’ensemble approche 1 015 000 euros, d’après notre addition des montants publiés." },
+      { h: "Des règles changées cet été" },
+      { p: "Une délibération entrée en vigueur le 24 juillet a simplifié le fonds. La commission est passée de 19 à 12 membres et ses deux collèges ont fusionné. L’aide à l’écriture est versée jusqu’à 85 % dès l’attribution, sans convention préalable. L’auteur a ensuite douze mois pour remettre ses justificatifs." },
+      { h: "Ce que les montants disent du secteur" },
+      { p: "Les aides à la production de cette session s’élèvent en moyenne à 75 600 euros. Une expérience en réalité virtuelle destinée à un musée réunit donc d’autres financements : un lieu, une région, un coproducteur étranger ou une billetterie. Le dossier gagne à montrer tôt où l’œuvre sera vue." },
+    ],
+    chez: "Nous pouvons aider un porteur de projet à préciser les droits, les auteurs et la part d’IA avant le dépôt d’un dossier.",
+    sources: [
+      { titre: "Fonds d’aide à la création immersive : résultats des commissions du 7 décembre 2026", editeur: "CNC", url: "https://www.cnc.fr/professionnels/aides-et-financements/resultats-commissions/fonds-daide-a-la-creation-immersive--resultats-des-commissions-du-7-decembre-2026_2718703" },
+      { titre: "La grande réforme des aides du CNC de l’été 2026", editeur: "Juris Métiers, 24 juillet 2026", url: "https://jurismetiers.fr/aides-du-cnc-nouvelles-regles-pour-le-jeu-video-et-limmersif/" },
+    ],
+  },
+  {
+    slug: "eclipso-montparnasse-realite-virtuelle",
+    secteur: "Expériences immersives",
+    date: "2026-11-20",
+    redige: "2026-12-30",
+    repere: ["1 500 m²", "environ, au 80 avenue du Maine à Paris"],
+    titre: "Eclipso quitte Bercy et ouvre 1 500 m² de réalité virtuelle à Montparnasse",
+    chapo:
+      "Le centre a ouvert le 20 novembre aux Ateliers Gaîté, avec cinq visites en casque. On y marche dans l’Égypte antique, à Carcassonne ou dans le Paris des impressionnistes.",
+    corps: [
+      { p: "Le site de Bercy Village est définitivement fermé. À Montparnasse, les visiteurs se déplacent à pied et en groupe, casque sur la tête, pendant 35 à 45 minutes. Il n’y a ni score ni énigme. Le billet adulte était annoncé à 32 euros, le tarif réduit à 25 euros." },
+      { h: "Des musées parmi les coproducteurs" },
+      { p: "Excurio produit ou coproduit les cinq titres. « Mondes disparus » est fait avec le Muséum national d’Histoire naturelle, « Les Derniers Remparts » avec le Centre des monuments nationaux, « Un soir avec les impressionnistes » avec GEDEON Experiences et le musée d’Orsay. « Éternelle Notre-Dame » devait s’y ajouter le 16 décembre." },
+      { p: "Le même titre peut donc passer d’un musée à un centre commercial. Pour l’institution, c’est un second public, et une œuvre qui continue de vivre après l’exposition. Pour l’exploitant, un catalogue de plusieurs visites donne une raison de revenir." },
+      { h: "Le lieu compte autant que l’œuvre" },
+      { p: "La marche libre demande de la surface, des casques et du personnel à chaque départ. Ces coûts reviennent tous les jours, alors qu’un film se copie sans frais. Un contrat de diffusion doit donc préciser le nombre de visiteurs par créneau, la durée d’exploitation et qui paie les mises à jour." },
+    ],
+    chez: "Nos personnages historiques sont pensés pour servir dans plusieurs lieux, musées, écoles ou parcours de visite. La production commence avec Victor Hugo.",
+    sources: [
+      { titre: "Réalité virtuelle à Montparnasse : cinq voyages à vivre chez Eclipso", editeur: "Sortir à Paris, 7 décembre 2026", url: "https://www.sortiraparis.com/loisirs/gaming/articles/358572-realite-virtuelle-a-montparnasse-cinq-voyages-a-vivre-chez-eclipso-dans-le-14e" },
+      { titre: "Voyagez au cœur de l’histoire en réalité virtuelle", editeur: "Culture Évasion, 18 novembre 2026", url: "https://cultureevasion.com/voyagez-au-coeur-de-lhistoire-en-realite-virtuelle-aux-ateliers-gaite-des-le-20-novembre/" },
+      { titre: "Eclipso Paris : cinq expériences VR à Montparnasse", editeur: "W3sh, 13 novembre 2026", url: "https://w3sh.com/2026/11/eclipso-paris-vr-montparnasse/" },
+    ],
+  },
+  {
+    slug: "statue-liberte-realite-virtuelle-orsay",
+    secteur: "Expériences immersives",
+    date: "2026-09-15",
+    redige: "2026-12-30",
+    quand: "À voir jusqu’au 31 janvier 2027",
+    repere: ["35 min", "sous casque, au cœur d’une visite de 50 minutes"],
+    titre: "À Orsay, la statue de la Liberté renaît dans un Paris peint en réalité virtuelle",
+    chapo:
+      "« Une statue pour la liberté » suit Bartholdi de Versailles à New York. Les décors ont été peints à la main dans le casque, et l’atelier parisien disparu a été reconstitué d’après les archives.",
+    corps: [
+      { p: "Le parcours occupe près de 700 m² au musée d’Orsay, jusqu’au 31 janvier 2027. La visite dure 50 minutes, dont 35 en réalité virtuelle, en dix chapitres. Stéphane Landowski l’a écrite et la coréalise avec Jonathan Astruc. GEDEON Experiences la produit avec le studio BackLight, le musée d’Orsay et VIVE Arts." },
+      { h: "Le choix de la peinture" },
+      { p: "L’équipe a écarté le photoréalisme. Les artistes ont peint les décors en volume avec le logiciel Quill, sous la direction artistique de Claire Allante. Les personnages suivent le même style, d’après des photographies d’époque. Le visiteur voit tout de suite qu’il regarde une interprétation." },
+      { h: "Un atelier retrouvé dans les cadastres" },
+      { p: "Entre 1881 et 1884, la statue a été montée rue de Chazelles, dans le 17e arrondissement, chez Gaget, Gauthier & Cie. L’atelier n’existe plus. La société Aristeas l’a restitué à partir de plans, de cadastres et de photographies. Les commissaires de l’exposition Bartholdi ont suivi le projet comme conseillers scientifiques." },
+      { p: "Le récit prend une liberté. Une scène réunit Laboulaye, Bartholdi, Eiffel et Pulitzer dans un bureau new-yorkais, alors que Laboulaye est mort en 1883, avant la souscription de 1885. Expo Paris le signale dans sa présentation. Une reconstitution gagne à indiquer elle-même ce genre d’écart." },
+    ],
+    chez: "Dans notre démonstrateur, Victor Hugo répond à partir de textes dont la source est affichée. Nous préparons sur le même principe une fiche par personnage, avec un degré de certitude pour chaque trait.",
+    sources: [
+      { titre: "Une statue pour la liberté au musée d’Orsay", editeur: "Expo Paris", url: "https://expo.paris/immersif/une-statue-pour-la-liberte-vr-musee-d-orsay-2026" },
+    ],
+  },
+  {
+    slug: "venise-immersive-2026-palmares",
+    secteur: "Expériences immersives",
+    date: "2026-09-12",
+    redige: "2026-12-30",
+    repere: ["30", "projets en compétition à Venice Immersive"],
+    titre: "Venise prime une œuvre immersive chinoise, « The Pigeon Ring »",
+    chapo:
+      "La Mostra a remis le 12 septembre ses trois prix immersifs. Le Grand Prix va à Shixin Tao et Yuqi Zhang, les deux autres à des projets américains sur le climat.",
+    corps: [
+      { p: "Le jury était présidé par Paul Raphaël, avec Négar Motevalymeidanshah et Kate Voet. Il a vu trente projets. Ses prix ont été annoncés pendant la cérémonie qui a remis le Lion d’or à « Woman Unknown », de May el-Toukhy." },
+      { h: "Los Angeles après les incendies" },
+      { p: "Le prix spécial du jury revient à « Out of the Ashes », de Rory Mitchell et Nonny de la Peña. Le projet documente en sept tableaux les maisons détruites par les incendies de janvier 2025. Les deux artistes ont grandi à Los Angeles et veulent garder la mémoire de ceux qui vivaient là." },
+      { h: "Une fiction en réalité augmentée" },
+      { p: "Le prix de l’accomplissement va à « Empire at Sea », de Peter Flaherty, une commande du Lincoln Center. Des climatologues installés sur une plateforme pétrolière y perdent le contact avec le continent. Orlando Jones et Ayelet Zurer font partie de la distribution. L’équipe parle d’une technologie holographique." },
+      { p: "L’un montre des maisons réelles, l’autre des acteurs reconnaissables. Les deux posent donc les questions d’un tournage : l’accord des personnes, celui des habitants, et la durée de conservation des fichiers. Nous n’avons pas vu ces œuvres et nous nous appuyons sur leur présentation officielle." },
+    ],
+    chez: "Nous demandons un accord écrit avant tout travail sur le visage, le corps ou la voix d’une personne vivante.",
+    sources: [
+      { titre: "Official awards of the 83rd Venice International Film Festival", editeur: "La Biennale di Venezia", url: "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival" },
+      { titre: "Out of the Ashes", editeur: "La Biennale di Venezia", url: "https://www.labiennale.org/en/cinema/2026/venice-immersive/out-ashes" },
+      { titre: "Empire at Sea", editeur: "La Biennale di Venezia", url: "https://www.labiennale.org/en/cinema/2026/venice-immersive/empire-sea" },
+    ],
+  },
+  {
+    slug: "grand-palais-immersif-quitte-paris",
+    secteur: "Expériences immersives",
+    date: "2026-06-12",
+    redige: "2026-12-30",
+    repere: ["550 000", "à 600 000 visiteurs en trois ans, selon Le Journal des Arts"],
+    titre: "Le Grand Palais Immersif perd sa salle de la Bastille et quitte Paris",
+    chapo:
+      "La salle de l’Opéra Bastille est vide depuis octobre 2025. Le Journal des Arts a raconté en juin la fin de l’aventure parisienne et le changement de programme qui l’accompagne.",
+    corps: [
+      { p: "Ouvert en 2022 par la Réunion des musées nationaux et ses partenaires, le Grand Palais Immersif est contrôlé depuis 2024 par Chargeurs Museum Studio. Sa présidente, Delphine de Canecaude, explique que l’Opéra a repris la salle pour ses travaux. Une installation au Grand Palais a été étudiée, puis écartée." },
+      { h: "Un écart de fréquentation" },
+      { p: "Selon le journal, le lieu a reçu entre 550 000 et 600 000 visiteurs en trois ans. L’Atelier des Lumières en aurait compté 3 millions sur la même période. L’exposition sur Pompéi a fait le meilleur score, avec 169 000 entrées entre décembre 2024 et mai 2025." },
+      { p: "Christophe Chauffour, de Grand Palais-RMN, décrit une ligne difficile à tenir entre l’émotion et l’exigence scientifique. La suite passera par de grandes figures, à commencer par Napoléon, et par des expositions capables de voyager à l’étranger." },
+      { h: "D’autres lieux ont ouvert" },
+      { p: "Le public parisien n’a pas abandonné ces formats. Eclipso a ouvert en novembre 1 500 m² à Montparnasse, et le musée d’Orsay consacre près de 700 m² à une visite en réalité virtuelle. Ces deux offres racontent une histoire précise, que l’on parcourt en groupe, souvent avec un musée ou un monument parmi les coproducteurs." },
+      { p: "Pour un porteur de projet, le lieu est un risque à part. Une œuvre pensée pour une seule salle s’arrête avec le bail. Prévoir dès l’écriture une version pour un autre espace coûte moins cher que de l’adapter ensuite." },
+    ],
+    chez: "Victor Hugo, premier personnage de notre collection, est pensé pour un écran, une salle de classe ou un parcours de visite.",
+    sources: [
+      { titre: "Le Grand Palais Immersif, histoire d’un demi-fiasco", editeur: "Le Journal des Arts, 12 juin 2026", url: "https://www.lejournaldesarts.fr/expositions/le-grand-palais-immersif-histoire-dun-demi-fiasco-184169" },
+      { titre: "Réalité virtuelle à Montparnasse", editeur: "Sortir à Paris, 7 décembre 2026", url: "https://www.sortiraparis.com/loisirs/gaming/articles/358572-realite-virtuelle-a-montparnasse-cinq-voyages-a-vivre-chez-eclipso-dans-le-14e" },
+      { titre: "Une statue pour la liberté au musée d’Orsay", editeur: "Expo Paris", url: "https://expo.paris/immersif/une-statue-pour-la-liberte-vr-musee-d-orsay-2026" },
+    ],
+  },
+  {
     slug: "raffaella-carra-concert-hologramme",
     secteur: "Expériences immersives",
     date: "2026-12-28",
-    repere: ["100 min", "de concert annoncées, avec une artiste disparue en 2021"],
-    titre: "Raffaella Carrà en hologramme : ce que les ayants droit doivent signer",
+    repere: ["100 min", "de concert annoncées, avec une artiste disparue en 2021"],
+    titre: "Raffaella Carrà à l’affiche à Rome, en hologramme",
     chapo:
       "Un concert de cent minutes était programmé à Rome le 28 décembre, avec une chanteuse disparue en 2021. L’organisateur annonce l’accord des ayants droit. Cet accord doit couvrir plusieurs droits à la fois.",
     corps: [
@@ -49,10 +289,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "meta-hologram-visage-voix",
-    secteur: "Avatars hyperréalistes",
+    secteur: "Avatars",
     date: "2026-12-24",
     repere: ["0 caméra", "tournée vers le visage : les expressions viennent de la voix"],
-    titre: "Un avatar réaliste animé par la voix seule : que devient la capture du visage ?",
+    titre: "Meta lance des appels vidéo où un double généré remplace le visage",
     chapo:
       "Meta ouvre aux États-Unis des appels vidéo où le porteur de lunettes apparaît sous la forme d’un double généré. Le procédé tient en une capture du visage, ce qui en fait un bon cas d’école pour les contrats.",
     corps: [
@@ -64,7 +304,7 @@ const SERIE: Article[] = [
       { h: "Ce que le contrat d’un avatar professionnel doit prévoir" },
       { p: "Un dirigeant ou un médecin qui confie son visage à un studio a intérêt à savoir où sont conservés les fichiers de capture, qui peut les réutiliser et à quelle date ils seront détruits. Il faut aussi décider qui valide les expressions et les paroles ajoutées, puisque l’avatar peut montrer une émotion que la personne n’a pas eue." },
     ],
-    chez: "Nos avatars d’experts, à partir de 5 000 € HT, sont créés avec l’accord écrit de la personne et sous son contrôle.",
+    chez: "Nos avatars d’experts, à partir de 5 000 € HT, sont créés avec l’accord écrit de la personne et sous son contrôle.",
     sources: [
       { titre: "How We Built Hologram", editeur: "Meta", url: "https://www.meta.com/blog/introducing-hologram-most-powerful-way-connect-using-meta-ray-ban-display/" },
       { titre: "How to create and use your hologram on Meta Ray-Ban Display", editeur: "Meta, centre d’aide", url: "https://www.meta.com/en-gb/help/ai-glasses/3031825250486031/" },
@@ -74,10 +314,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "musiciens-ia-nouvel-usage",
-    secteur: "Partage de la valeur",
+    secteur: "Rémunération et aides",
     date: "2026-12-18",
     repere: ["7 artistes", "ont accepté la licence proposée par Secretly"],
-    titre: "Entraîner une IA sur un enregistrement, est-ce un nouvel usage à payer ?",
+    titre: "Accords avec l’IA : les musiciens américains attaquent Universal et Warner",
     chapo:
       "Le syndicat américain des musiciens attaque Universal et Warner sur leurs accords avec des sociétés d’IA. Le juge vient de refuser d’élargir l’affaire, pour l’instant.",
     corps: [
@@ -89,7 +329,7 @@ const SERIE: Article[] = [
       { p: "Secretly, un distributeur de labels indépendants, a proposé une licence ElevenLabs à plus de cent labels partenaires, chacun restant libre d’accepter. Trois labels et sept artistes ont dit oui." },
       { p: "En droit français, l’autorisation écrite de l’artiste-interprète est requise pour fixer sa prestation, la reproduire et la communiquer au public. Elle l’est aussi pour utiliser séparément le son et l’image (article L. 212-3 du code de la propriété intellectuelle). Un contrat signé avant l’arrivée de ces outils a peu de chances d’avoir prévu l’entraînement d’un modèle. Mieux vaut le relire avant d’ouvrir ses archives." },
     ],
-    chez: "Dans nos coproductions, à partir de 10 000 € HT, le partage des recettes est proportionnel à l’apport de chacun et il est écrit avant le début de la production.",
+    chez: "Dans nos coproductions, à partir de 10 000 € HT, le partage des recettes est proportionnel à l’apport de chacun et il est écrit avant le début de la production.",
     sources: [
       { titre: "US musicians’ union moves to expand AI lawsuit", editeur: "Music Business Worldwide", url: "https://www.musicbusinessworldwide.com/us-musicians-union-moves-to-expand-ai-lawsuit-against-universal-and-warner-citing-universals-spotify-and-tyger-deals/" },
       { titre: "Judge blocks musicians’ union from widening AI lawsuit for now", editeur: "Muzer", url: "https://muzer.ai/news/judge-denies-musicians-union-amend-ai-lawsuit-universal-warner" },
@@ -99,10 +339,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "prouver-entrainement-ia",
-    secteur: "Droit d’auteur et IA",
+    secteur: "Droit et IA",
     date: "2026-11-19",
     repere: ["110", "amendements sur un texte d’un seul article"],
-    titre: "Prouver qu’une œuvre a servi à entraîner une IA reste le point faible des auteurs",
+    titre: "Entraînement des IA : les auteurs butent sur la preuve",
     chapo:
       "À Luxembourg, un avocat général écarte une partie du débat faute de preuve. À Paris, le texte qui devait alléger cette preuve a quitté l’ordre du jour de l’Assemblée.",
     corps: [
@@ -119,15 +359,15 @@ const SERIE: Article[] = [
       { titre: "Conclusions dans l’affaire C-250/25, Like Company", editeur: "Cour de justice de l’Union européenne", url: "https://curia.europa.eu/site/jcms/p1_1000088866/fr/conclusions-affaire-c-250/25-like-company" },
       { titre: "First Reflections on AG Szpunar’s Opinion in Like Company", editeur: "Kluwer Copyright Blog", url: "https://legalblogs.wolterskluwer.com/copyright-blog/first-reflections-on-ag-szpunars-opinion-in-like-company/" },
       { titre: "Dossier législatif de la proposition de loi", editeur: "Assemblée nationale", url: "https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N53359" },
-      { titre: "Droits d’auteur et IA : l’Assemblée nationale bloque la loi", editeur: "Le Journal des Arts", url: "https://www.lejournaldesarts.fr/actualites/droits-dauteur-et-ia-lassemblee-nationale-bloque-la-loi-183923" },
+      { titre: "Droits d’auteur et IA : l’Assemblée nationale bloque la loi", editeur: "Le Journal des Arts", url: "https://www.lejournaldesarts.fr/actualites/droits-dauteur-et-ia-lassemblee-nationale-bloque-la-loi-183923" },
     ],
   },
   {
     slug: "aides-creation-ia-2027",
-    secteur: "Aides à la création",
+    secteur: "Rémunération et aides",
     date: "2026-12-16",
     repere: ["2 pièces", "à joindre au dossier dès janvier 2027"],
-    titre: "Aides à la création : il faudra dire si l’on utilise l’IA, et comment",
+    titre: "Culture : les œuvres 100 % IA privées des aides du ministère",
     chapo:
       "Le ministère de la Culture a publié le 16 décembre 2026 un cadre de référence pour ses aides. Il s’applique à partir de janvier 2027.",
     corps: [
@@ -148,10 +388,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "signaler-un-avatar-ia",
-    secteur: "Production d’avatars 2D et 3D",
+    secteur: "Avatars",
     date: "2026-12-02",
     repere: ["Article 50", "du règlement européen sur l’IA"],
-    titre: "Comment signaler un avatar généré par l’IA au public",
+    titre: "Avatars et hypertrucages : ce que l’Europe oblige à signaler",
     chapo:
       "Les obligations de transparence du règlement européen sur l’IA s’appliquent depuis le 2 août 2026. Voici ce qu’elles demandent à un musée, à une école ou à une marque qui met un personnage en ligne.",
     corps: [
@@ -160,7 +400,7 @@ const SERIE: Article[] = [
       { h: "Le cas des œuvres" },
       { p: "Le règlement prévoit un régime plus souple pour une œuvre manifestement artistique, satirique ou de fiction. L’existence du contenu généré doit être signalée, mais d’une manière qui ne gêne pas la présentation de l’œuvre. Un carton au générique ou une mention sur le cartel d’exposition peuvent convenir." },
       { h: "Personnage dessiné ou double réaliste" },
-      { p: "Un Victor Hugo dessiné en 2D ne risque guère de passer pour une vidéo d’époque. Un double réaliste d’une personne vivante, si. En France, diffuser sans son accord l’image ou les paroles générées d’une personne est un délit quand le procédé n’est ni évident ni signalé. La peine peut atteindre deux ans de prison et 45 000 € d’amende en ligne (article 226-8 du code pénal)." },
+      { p: "Un Victor Hugo dessiné en 2D ne risque guère de passer pour une vidéo d’époque. Un double réaliste d’une personne vivante, si. En France, diffuser sans son accord l’image ou les paroles générées d’une personne est un délit quand le procédé n’est ni évident ni signalé. La peine peut atteindre deux ans de prison et 45 000 € d’amende en ligne (article 226-8 du code pénal)." },
       { p: "Pour un dialogue avec un personnage historique, nous conseillons une phrase avant la première question, une mention visible pendant l’échange et une source sous chaque citation. Le visiteur distingue alors ce que l’auteur a écrit de ce que la machine formule." },
     ],
     chez: "Notre démonstrateur Victor Hugo répond par des citations exactes, avec leur source, et le dit quand les textes choisis ne permettent pas de répondre.",
@@ -173,10 +413,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "danemark-loi-visage-voix",
-    secteur: "Avatars hyperréalistes",
+    secteur: "Avatars",
     date: "2026-12-03",
     repere: ["97 à 13", "le vote du Parlement danois"],
-    titre: "Le Danemark exige l’accord de la personne avant de publier son double numérique",
+    titre: "Le Danemark interdit de publier un double numérique sans accord",
     chapo:
       "Le Parlement danois a adopté le 3 décembre une loi sur les imitations réalistes du visage et de la voix. Elle s’applique le 1er janvier 2027.",
     corps: [
@@ -198,10 +438,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "getty-stability-appel",
-    secteur: "Droit d’auteur et IA",
+    secteur: "Droit et IA",
     date: "2026-12-10",
     repere: ["0 photo", "dans le modèle, comme Getty l’avait admis"],
-    titre: "Getty perd en appel à Londres : un modèle d’IA qui ne contient pas les photos n’en est pas la copie",
+    titre: "Getty Images perd en appel à Londres contre Stability AI",
     chapo:
       "La cour d’appel d’Angleterre a rejeté le 10 décembre le recours de Getty Images contre Stability AI. Elle n’a pas eu à dire si l’entraînement lui-même était licite.",
     corps: [
@@ -221,10 +461,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "doublage-clause-ia-electronic-arts",
-    secteur: "Partage de la valeur",
+    secteur: "Rémunération et aides",
     date: "2026-12-06",
     repere: ["1 clause", "que les comédiens français sont appelés à refuser"],
-    titre: "Doublage : interdire le clonage d’une voix ne règle pas la question de l’entraînement",
+    titre: "Doublage : les comédiens appelés à refuser la clause IA d’Electronic Arts",
     chapo:
       "Le SFA-CGT et l’association Les Voix ont appelé le 6 décembre les comédiens à refuser une clause d’Electronic Arts. Leur critique porte sur ce que la clause ne dit pas.",
     corps: [
@@ -236,17 +476,17 @@ const SERIE: Article[] = [
     ],
     chez: "Le Studio Ferber enregistre des voix. Pour un avatar, nous écrivons l’usage prévu dans l’autorisation signée par la personne.",
     sources: [
-      { titre: "IA et doublage : les comédiens dénoncent une nouvelle clause d’EA", editeur: "Xboxygen", url: "https://www.xboxygen.com/News/377635-ia-et-doublage-les-comediens-denoncent-une-nouvelle-clause-controversee-dea" },
+      { titre: "IA et doublage : les comédiens dénoncent une nouvelle clause d’EA", editeur: "Xboxygen", url: "https://www.xboxygen.com/News/377635-ia-et-doublage-les-comediens-denoncent-une-nouvelle-clause-controversee-dea" },
       { titre: "French Voice Actors Told to Refuse EA’s AI Clause", editeur: "Voice Over Herald", url: "https://www.voiceoverherald.com/french-voice-actors-refuse-ea-ai-clause-star-wars-game/" },
       { titre: "Article L. 212-3 du code de la propriété intellectuelle", editeur: "Légifrance", url: "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043499669" },
     ],
   },
   {
     slug: "societes-auteurs-negocier-ensemble-ia",
-    secteur: "Partage de la valeur",
+    secteur: "Rémunération et aides",
     date: "2026-12-02",
     repere: ["95 %", "des ayants droit de l’ADAGP vivant surtout du numérique ont touché moins de 100 € en 2025"],
-    titre: "Licences d’IA : sept sociétés d’auteurs et d’artistes invitées à négocier ensemble",
+    titre: "Licences d’IA : la Sacem et six sociétés invitées à faire front commun",
     chapo:
       "La commission qui contrôle les organismes de gestion des droits a publié début décembre son rapport annuel. Elle y recommande des principes communs pour les premiers contrats avec l’IA.",
     corps: [
@@ -260,16 +500,16 @@ const SERIE: Article[] = [
     chez: "Pour nos coproductions, le partage des recettes est écrit avant le début du travail, en proportion de l’apport de chacun.",
     sources: [
       { titre: "Les organismes de gestion collective face aux enjeux de la révolution numérique", editeur: "Cour des comptes", url: "https://www.ccomptes.fr/fr/publications/les-organismes-de-gestion-collective-face-aux-enjeux-de-la-revolution-numerique" },
-      { titre: "Intelligence artificielle : pourquoi le livre n’a-t-il pas encore sa Sacem ?", editeur: "ActuaLitté", url: "https://actualitte.com/article/135623/technologie/intelligence-artificielle-pourquoi-le-livre-n-a-t-il-pas-encore-sa-sacem" },
-      { titre: "Les géants de l’IA paieront-ils les auteurs pour leurs œuvres ?", editeur: "Clubic", url: "https://www.clubic.com/actualite-642436-les-geants-de-l-ia-paieront-ils-les-auteurs-pour-leurs-uvres.html" },
+      { titre: "Intelligence artificielle : pourquoi le livre n’a-t-il pas encore sa Sacem ?", editeur: "ActuaLitté", url: "https://actualitte.com/article/135623/technologie/intelligence-artificielle-pourquoi-le-livre-n-a-t-il-pas-encore-sa-sacem" },
+      { titre: "Les géants de l’IA paieront-ils les auteurs pour leurs œuvres ?", editeur: "Clubic", url: "https://www.clubic.com/actualite-642436-les-geants-de-l-ia-paieront-ils-les-auteurs-pour-leurs-uvres.html" },
     ],
   },
   {
     slug: "sam-kinison-avatar-succession",
-    secteur: "Avatars hyperréalistes",
+    secteur: "Avatars",
     date: "2026-11-20",
     repere: ["1992", "l’année de la mort de Sam Kinison, dont l’avatar cherche des contrats"],
-    titre: "Une agence représente l’avatar d’un humoriste mort en 1992 : que peut-il encore dire ?",
+    titre: "Mort en 1992, l’humoriste Sam Kinison a un agent pour son avatar",
     chapo:
       "L’agence américaine Buchwald a signé le 20 novembre avec la succession de Sam Kinison. Elle cherche des débouchés pour son nom et pour un avatar créé par l’IA.",
     corps: [
@@ -288,10 +528,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "musee-munich-avatar-sam",
-    secteur: "Production d’avatars 2D et 3D",
+    secteur: "Avatars",
     date: "2026-11-15",
     repere: ["2 langues", "allemand et anglais, avec une version facile à lire en allemand"],
-    titre: "À Munich, un musée du design confie ses questions à un avatar au savoir limité",
+    titre: "À Munich, un musée confie les questions des visiteurs à un guide IA",
     chapo:
       "Depuis le 15 novembre, les visiteurs de la Neue Sammlung peuvent parler avec Sam, un guide animé par l’IA. Le musée a choisi lui-même les textes sur lesquels il s’appuie.",
     corps: [
@@ -309,10 +549,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "cnc-auteur-humain-aides",
-    secteur: "Aides à la création",
+    secteur: "Rémunération et aides",
     date: "2026-10-31",
     repere: ["122-8-1", "l’article du règlement des aides qui demande un auteur"],
-    titre: "Au CNC, une aide suppose désormais au moins un auteur au scénario",
+    titre: "Le CNC réserve ses aides aux projets écrits par au moins un auteur",
     chapo:
       "La délibération du 14 octobre a paru au Journal officiel le 31. Elle s’applique aux demandes d’aide déposées depuis le 1er novembre 2026.",
     corps: [
@@ -334,10 +574,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "animation-doublage-replique-numerique",
-    secteur: "Production d’avatars 2D et 3D",
+    secteur: "Avatars",
     date: "2026-10-29",
     repere: ["94,95 %", "de votes favorables, selon Deadline"],
-    titre: "Animation américaine : l’accord du comédien pour le doubler avec sa propre voix numérique",
+    titre: "Animation : les acteurs américains obtiennent un droit de regard sur le doublage par IA",
     chapo:
       "Les membres du syndicat SAG-AFTRA ont ratifié fin octobre leur contrat pour l’animation télévisée. Une clause de l’accord précédent sur le doublage par l’IA est inversée.",
     corps: [
@@ -357,10 +597,10 @@ const SERIE: Article[] = [
   },
   {
     slug: "universal-tyger-musique-jeu-video",
-    secteur: "Partage de la valeur",
+    secteur: "Rémunération et aides",
     date: "2026-10-22",
     repere: ["22 oct.", "Universal signe avec TYGER, un service de musique pour le jeu vidéo"],
-    titre: "Universal autorise une IA à adapter ses chansons au jeu vidéo, sans dire qui touchera quoi",
+    titre: "Universal confie des chansons à l’IA de TYGER pour les jeux vidéo",
     chapo:
       "La maison de disques a annoncé le 22 octobre une licence avec TYGER, un service qui modifie la musique en fonction de la partie. Les redevances des artistes ne sont pas détaillées.",
     corps: [
@@ -383,8 +623,8 @@ const SERIE: Article[] = [
     secteur: "Expériences immersives",
     date: "2026-10-01",
     quand: "Actualité d’octobre 2026",
-    repere: ["20 min", "de réalité virtuelle au musée de l’Orangerie"],
-    titre: "Monet en réalité virtuelle : le peintre est au domaine public, l’expérience a ses auteurs",
+    repere: ["20 min", "de réalité virtuelle au musée de l’Orangerie"],
+    titre: "À l’Orangerie, Monet se visite en réalité virtuelle",
     chapo:
       "Le musée de l’Orangerie propose depuis le 30 septembre un parcours en casque pour le centenaire de la mort de Claude Monet. Il illustre bien les droits qui naissent autour d’une œuvre libre.",
     corps: [
@@ -411,5 +651,31 @@ export const jour = (d: string) =>
 
 export const actualite = (a: Article) => a.quand ?? `Actualité du ${jour(a.date)}`;
 
+export const redige = (a: Article) => a.redige ?? REDIGE;
+/** Dernière relecture de l’ensemble : titres et rubriques. */
+export const REVU = "2026-12-30";
+
+export type Fiche = { slug: string; secteur: string; titre: string; chapo: string; quand: string; date: string };
+
 /** Ce que les listes affichent, sans le corps des articles. */
-export const FICHES = ARTICLES.map(({ slug, secteur, titre, chapo, date, quand }) => ({ slug, secteur, titre, chapo, quand: quand?.replace(/^Actualité d(e |’)/, "") ?? jour(date) }));
+export const FICHES: Fiche[] = ARTICLES.map((a) => ({ slug: a.slug, secteur: a.secteur, titre: a.titre, chapo: a.chapo, quand: jour(a.date), date: a.date }));
+
+/** La une : le premier article en grand, les suivants à côté. À changer à la main. */
+const EN_UNE = [
+  "gods-dont-give-gifts-film-ia",
+  "cnc-creation-immersive-decembre-2026",
+  "raffaella-carra-concert-hologramme",
+  "aides-creation-ia-2027",
+  "eclipso-montparnasse-realite-virtuelle",
+];
+export const UNE = EN_UNE.map((s) => FICHES.find((f) => f.slug === s)!);
+
+/** Les rubriques, avec une page chacune sous /actu-tech/rubrique. */
+export const RUBRIQUES = [
+  { slug: "experiences-immersives", nom: "Expériences immersives", texte: "Réalité virtuelle, hologrammes, expositions et lieux : l’actualité des expériences immersives culturelles." },
+  { slug: "cinema-creation-numerique", nom: "Cinéma et création numérique", texte: "Films faits avec l’IA, production virtuelle, règles des festivals et des prix : ce qui change dans la fabrication des films." },
+  { slug: "avatars", nom: "Avatars", texte: "Doubles numériques, guides de musée, personnages 2D et 3D : les usages et les règles des avatars créés avec l’IA." },
+  { slug: "droit-et-ia", nom: "Droit et IA", texte: "Procès, lois et décisions sur l’IA et le droit d’auteur, expliqués aux créateurs." },
+  { slug: "remuneration-et-aides", nom: "Rémunération et aides", texte: "Licences, conventions collectives et aides publiques : comment les artistes sont payés à l’heure de l’IA." },
+];
+export const rubrique = (nom: string) => RUBRIQUES.find((r) => r.nom === nom)!;

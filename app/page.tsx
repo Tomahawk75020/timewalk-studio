@@ -8,7 +8,7 @@ import Remontee from "../components/Remontee";
 import Reseaux from "../components/Reseaux";
 import Une from "../components/Une";
 import Visuel from "../components/Visuel";
-import { FICHES } from "../lib/actu";
+import { FICHES, UNE } from "../lib/actu";
 import { ANNONCES } from "../lib/annonces";
 import { FIGURES } from "../lib/collection";
 import { LISTE_PROJETS } from "../lib/projets";
@@ -130,7 +130,7 @@ export default function HomePage() {
             <h2 id="t-actu" className="t1">Actu Tech</h2>
             <Link href="/actu-tech" className="lien">Lire les {FICHES.length} articles</Link>
           </div>
-          <Une fiches={FICHES.slice(0, 5)} />
+          <Une fiches={UNE} />
         </div>
       </section>
 

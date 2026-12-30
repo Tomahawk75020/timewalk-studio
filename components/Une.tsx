@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useDefilement } from "./defilement";
 import Visuel from "./Visuel";
-
-export type Fiche = { slug: string; secteur: string; titre: string; chapo: string; quand: string };
+import type { Fiche } from "../lib/actu";
 
 /** Les derniers articles d'Actu Tech, qui se relaient à l'accueil. */
 export default function Une({ fiches }: { fiches: Fiche[] }) {
