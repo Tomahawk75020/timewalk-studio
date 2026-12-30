@@ -4,6 +4,7 @@ import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
 import { fiche } from "../../../lib/seo";
+import Ariane from "../../../components/Ariane";
 
 const P = LISTE_PROJETS[1];
 export const metadata: Metadata = fiche("/innovation/legal-creative-x", P.titre, P.chapo);
@@ -28,6 +29,7 @@ const SECTEURS = [
 export default function LegalCreativeXPage() {
   return (
     <>
+      <Ariane pas={[["Innovation", "/innovation"], ["Legal Creative X", "/innovation/legal-creative-x"]]} />
       <section className="bloc">
         <div className="cadre duo items-center">
           <div>

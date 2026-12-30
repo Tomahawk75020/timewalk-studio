@@ -5,6 +5,7 @@ import Ensemble from "../../../components/Ensemble";
 import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
 import { fiche } from "../../../lib/seo";
+import Ariane from "../../../components/Ariane";
 
 const P = LISTE_PROJETS[0];
 export const metadata: Metadata = fiche("/innovation/avatars-realistes", P.titre, P.chapo);
@@ -12,6 +13,7 @@ export const metadata: Metadata = fiche("/innovation/avatars-realistes", P.titre
 export default function AvatarsRealistesPage() {
   return (
     <>
+      <Ariane pas={[["Innovation", "/innovation"], ["Avatars réalistes", "/innovation/avatars-realistes"]]} />
       <section className="bloc">
         <div className="cadre duo items-center">
           <div>

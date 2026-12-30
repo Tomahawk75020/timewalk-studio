@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Ecrire from "../../components/Ecrire";
 import { FIGURES } from "../../lib/collection";
-import { FERBER, TARIF } from "../../lib/site";
-import { fiche } from "../../lib/seo";
+import { FERBER, SITE, TARIF } from "../../lib/site";
+import { donnees, fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/collection", "Avatars de figures historiques, la collection",
   "Vingt-trois figures du domaine public, de Pierre-Victor Continsouza à Jules César. La production des avatars 2D commence en janvier 2027 avec Victor Hugo.");
@@ -21,9 +22,30 @@ const FABRICATION = [
   ["La transparence", "Chaque avatar sera présenté comme une création de l’IA. Le journal de production gardera la liste des sources et des outils."],
 ];
 
+/* La collection lue par les moteurs : une liste de personnes, avec leur rôle et leur portrait. */
+const LISTE = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Collection d’avatars de figures historiques, Timewalk",
+  numberOfItems: FIGURES.length,
+  itemListElement: FIGURES.map((f, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Person",
+      name: f.nom,
+      description: f.role,
+      image: `${SITE}/portraits/${f.id}.jpg`,
+      ...(f.an > 0 ? { birthDate: String(f.an) } : {}),
+    },
+  })),
+};
+
 export default function CollectionPage() {
   return (
     <>
+      <Ariane pas={[["La collection", "/collection"]]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(LISTE)} />
       <section className="bloc">
         <div className="cadre grid gap-6">
           <h1 className="t1">La collection</h1>

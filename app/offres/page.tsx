@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fiche } from "../../lib/seo";
+import { donnees, fiche } from "../../lib/seo";
+import { SITE } from "../../lib/site";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/offres", "Tarifs vidéo IA, avatars et tournage",
   "Packs vidéo IA dès 1 000 € HT, avatars sur mesure dès 5 000 € HT, tournage au Studio Ferber et coproduction.");
@@ -25,6 +27,23 @@ const AVATAR = [
   "Le module s’intègre à votre site.",
 ];
 
+/* Les tarifs lus par les moteurs : un catalogue de services, prix hors taxes. */
+const montant = (prix: string) => { const m = prix.replace(/\s/g, "").match(/(\d+)€/); return m ? Number(m[1]) : null; };
+const CATALOGUE = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "Offres et tarifs de Timewalk Studio",
+  url: `${SITE}/offres`,
+  itemListElement: [...PACKS, ...AUTRES].map(([nom, prix, texte]) => {
+    const n = montant(prix);
+    return {
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: nom, description: texte, provider: { "@id": `${SITE}/#organisation` } },
+      ...(n ? { priceSpecification: { "@type": "PriceSpecification", minPrice: n, priceCurrency: "EUR", valueAddedTaxIncluded: false } } : {}),
+    };
+  }),
+};
+
 function Tarifs({ lignes }: { lignes: string[][] }) {
   return (
     <ul className="filets">
@@ -42,6 +61,8 @@ function Tarifs({ lignes }: { lignes: string[][] }) {
 export default function OffresPage() {
   return (
     <div className="clair">
+      <Ariane pas={[["Offres et tarifs", "/offres"]]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(CATALOGUE)} />
       <section className="bloc">
         <div className="cadre">
           <h1 className="t1">Offres et tarifs</h1>

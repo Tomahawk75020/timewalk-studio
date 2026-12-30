@@ -4,6 +4,7 @@ import Visuel from "../../components/Visuel";
 import { LISTE_PROJETS } from "../../lib/projets";
 import { FERBER } from "../../lib/site";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/innovation", "Innovation : avatars, droits et interprètes",
   "Le Conservatoire des interprètes, Legal Creative X et la recherche sur les avatars réalistes : les projets de Timewalk.");
@@ -11,6 +12,7 @@ export const metadata: Metadata = fiche("/innovation", "Innovation : avatars, dr
 export default function InnovationPage() {
   return (
     <>
+      <Ariane pas={[["Innovation", "/innovation"]]} />
       <section className="bloc">
         <div className="cadre">
           <h1 className="t1">Innovation</h1>

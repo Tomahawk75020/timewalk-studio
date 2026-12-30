@@ -3,6 +3,7 @@ import Link from "next/link";
 import Film from "../../components/Film";
 import { FILMS } from "../../lib/site";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/films", "Films réalisés avec l’IA",
   "Les films réalisés par Timewalk avec l’IA pour le consortium AI is Law, l’ACE, l’AFDIT et la Phenix League. Quatre productions à regarder en ligne.");
@@ -10,6 +11,7 @@ export const metadata: Metadata = fiche("/films", "Films réalisés avec l’IA"
 export default function FilmsPage() {
   return (
     <>
+      <Ariane pas={[["Films", "/films"]]} />
       <section className="bloc">
         <div className="cadre">
           <h1 className="t1">Films</h1>

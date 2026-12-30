@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Dialogue, { Poser } from "../../components/Dialogue";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/lyceens", "Espace Lycéens : étudier Victor Hugo avec un avatar",
   "Parlez avec l’avatar de Victor Hugo, vérifiez ses sources et suivez trois activités de classe. Sans compte.", { image: "/films/partage-hugo.jpg", alt: "L’avatar de Victor Hugo, créé avec l’IA" , long: true });
@@ -36,6 +37,7 @@ const ACTIVITES = [
 export default function LyceensPage() {
   return (
     <>
+      <Ariane pas={[["Espace Lycéens", "/lyceens"]]} />
       <Dialogue>
         <p className="date">Espace Lycéens</p>
         <h1 className="t1">Posez vos questions à Victor Hugo</h1>

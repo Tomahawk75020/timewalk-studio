@@ -5,6 +5,7 @@ import Visuel from "../../../components/Visuel";
 import { LISTE_PROJETS } from "../../../lib/projets";
 import { FERBER } from "../../../lib/site";
 import { fiche } from "../../../lib/seo";
+import Ariane from "../../../components/Ariane";
 
 const P = LISTE_PROJETS[2];
 export const metadata: Metadata = fiche("/innovation/conservatoire-des-interpretes", P.titre, P.chapo);
@@ -19,6 +20,7 @@ const GESTES = [
 export default function ConservatoirePage() {
   return (
     <>
+      <Ariane pas={[["Innovation", "/innovation"], ["Conservatoire des interprètes", "/innovation/conservatoire-des-interpretes"]]} />
       <section className="bloc">
         <div className="cadre">
           <p className="date"><Link href="/innovation" className="lien">Innovation</Link>, {P.etat.toLowerCase()}</p>

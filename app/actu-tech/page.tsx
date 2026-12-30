@@ -6,6 +6,7 @@ import Rubriques from "../../components/Rubriques";
 import Visuel from "../../components/Visuel";
 import { FICHES, UNE } from "../../lib/actu";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/actu-tech", "Raccord, l’actualité de l’image et de l’IA",
   "L’actualité des expériences immersives culturelles, du cinéma numérique, des avatars et du droit de l’IA. Chaque article cite ses sources.");
@@ -19,6 +20,7 @@ export default function ActuTechPage() {
   const mois = [...new Set(autres.map((f) => f.date.slice(0, 7)))].map((m) => autres.filter((f) => f.date.startsWith(m)));
   return (
     <section className="bloc">
+      <Ariane pas={[["Raccord", "/actu-tech"]]} />
       <div className="cadre">
         <h1 className="t1">Raccord</h1>
         <p className="chapo mt-6">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/droit-et-data", "Droits et sources",
   "Comment Timewalk choisit ses textes, cite ses sources et demande les accords avant de créer un avatar.");
@@ -34,6 +35,7 @@ const ETAPES = [
 export default function DroitEtDataPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
+      <Ariane pas={[["Droits et sources", "/droit-et-data"]]} />
       <div className="mb-16 max-w-3xl border-b border-studio-slate/40 pb-12">
         <p className="mb-4 text-[12px] font-medium uppercase tracking-[0.28em] text-studio-slate">
           Droits et sources

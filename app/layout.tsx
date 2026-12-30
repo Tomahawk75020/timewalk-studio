@@ -42,6 +42,8 @@ const ORGANISATION = {
   logo: `${SITE}/marque/logo.png`,
   address: { "@type": "PostalAddress", streetAddress: "6 rue Pierre Mouillard", postalCode: "75020", addressLocality: "Paris", addressCountry: "FR" },
   sameAs: [LINKEDIN, FACEBOOK, INSTAGRAM].filter(Boolean),
+  areaServed: "FR",
+  knowsAbout: ["Création vidéo par intelligence artificielle", "Avatars de figures historiques", "Avatars conversationnels", "Formation à la création de films avec l’IA", "Droit d’auteur et intelligence artificielle", "Tournage et podcast"],
 };
 
 const SITE_WEB = { "@context": "https://schema.org", "@type": "WebSite", name: "Timewalk", alternateName: "Timewalk Studio", url: SITE, inLanguage: "fr", publisher: { "@id": `${SITE}/#organisation` } };

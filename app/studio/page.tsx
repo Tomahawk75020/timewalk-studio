@@ -3,6 +3,7 @@ import Link from "next/link";
 import Boucle from "../../components/Boucle";
 import { ADRESSE } from "../../lib/site";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/studio", "Tournage et podcast au Studio Ferber, Paris 20e",
   "Interviews, émissions, podcasts et tournages au Studio Ferber, 6 rue Pierre Mouillard, Paris 20e, avec l’équipe de Timewalk. À partir de 2 000 € HT.", { image: "/films/partage-studio.jpg", long: true });
@@ -20,6 +21,7 @@ const PHOTOS: [string, string][] = [];
 export default function StudioPage() {
   return (
     <>
+      <Ariane pas={[["Le studio", "/studio"]]} />
       <section className="bloc">
         <div className="cadre">
           <h1 className="t1">Tourner au Studio Ferber</h1>

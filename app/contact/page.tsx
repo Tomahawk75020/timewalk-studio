@@ -6,8 +6,9 @@ import { FIGURES } from "../../lib/collection";
 import { AUTRE_FIGURE, PROJETS, SUJETS, type Valeurs } from "../../lib/formulaires";
 import { ADRESSE } from "../../lib/site";
 import { fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
-export const metadata: Metadata = fiche("/contact", "Nous écrire",
+export const metadata: Metadata = fiche("/contact", "Contact : écrire au studio, Paris 20e",
   "Un film, un avatar, un tournage, une inscription à l’Academy ou une source à proposer : écrivez à l’équipe de Timewalk, à Paris 20e.");
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -25,6 +26,7 @@ export default async function ContactPage({ searchParams }: Props) {
   };
   return (
     <section className="clair bloc">
+      <Ariane pas={[["Contact", "/contact"]]} />
       <div className="cadre duo">
         <div>
           <h1 className="t1">Nous écrire</h1>

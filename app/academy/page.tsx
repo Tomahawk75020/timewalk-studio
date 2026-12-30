@@ -3,6 +3,7 @@ import Ecrire from "../../components/Ecrire";
 import Visuel from "../../components/Visuel";
 import { SESSIONS, SITE } from "../../lib/site";
 import { donnees, fiche } from "../../lib/seo";
+import Ariane from "../../components/Ariane";
 
 export const metadata: Metadata = fiche("/academy", "Stage création de films avec l’IA à Paris, Timewalk Academy",
   `Trois jours au Studio Ferber pour réaliser son premier film avec l’IA. Sessions 2027 : ${SESSIONS.map((s) => s.court).join(", ")}.`, { image: "/films/partage-academy.jpg", long: true });
@@ -62,6 +63,7 @@ const PRATIQUE = [
 export default function AcademyPage() {
   return (
     <>
+      <Ariane pas={[["Academy", "/academy"]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={donnees(DATES)} />
       <section className="affiche">
         <figure>
