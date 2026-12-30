@@ -30,9 +30,10 @@ export default function DemonstrateurPage() {
               {!LIBRE && "Aucun modèle d’IA ne rédige de réponse pendant la conversation."}
             </p>
             <p className="corps mt-5">
-              Son visage et sa voix sont créés avec l’IA. Il parle à voix haute
-              dans son message d’accueil. Pour les réponses écrites, ses lèvres
-              bougent sans le son et ne suivent pas les mots affichés.
+              Son visage et sa voix sont créés avec l’IA. Demandez à écouter
+              une réponse : si elle a été filmée, il la dit face à vous. Sinon,
+              il garde les lèvres closes et la voix de synthèse de votre
+              appareil lit le texte, quand il en a une en français.
             </p>
             {LIBRE && (
               <p className="corps mt-5">

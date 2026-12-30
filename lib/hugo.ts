@@ -7,11 +7,6 @@ import { normaliser, repondre } from "./agent.ts";
  * et les mots de l'avatar, écrits par Timewalk, qui sont tous dans ce fichier.
  */
 
-/* Vidéos de l'avatar : une clé par passage. Déposer le fichier dans public/films et l'ajouter ici suffit. */
-export const PRISES: Record<string, string> = {
-  accueil: "hugo-bonjour",
-};
-
 export const ACCUEIL =
   "Je suis un avatar de Victor Hugo, créé avec l’IA. Posez-moi une question sur Les Misérables, la justice ou la misère. Je vous répondrai avec ses textes.";
 
@@ -282,6 +277,8 @@ const REGLES: Regle[] = [
   },
 ];
 
+/* Toutes les répliques fixes, sauf celles qui donnent un numéro d'aide : elles ne se mettent pas en scène. */
+export const FIXES = REGLES.filter((r) => !/\b3114\b/.test(r.texte)).map(({ id, texte }) => ({ id, texte }));
 export const REPERES = REGLES.filter((r) => r.repere).map((r) => r.texte);
 
 const POEME = /\b(recit\w*|dis moi|lis moi|lisez moi|un) (moi )?(un |de la |tes |vos )?(poeme|poemes|poesie|vers)\b/;

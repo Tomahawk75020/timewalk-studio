@@ -1,15 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ACCUEIL, compteRendu, converser, DEPART, PRISES, type Tour } from "../lib/hugo";
+import { ACCUEIL, compteRendu, converser, DEPART, type Tour } from "../lib/hugo";
 import { masquer, TOURS_TRANSMIS } from "../lib/hugo-libre";
 import exil from "../lib/corpus-hugo.json";
 import vie from "../lib/textes-hugo.json";
-import type { Ressource } from "../lib/types";
+import type { Passage, Ressource } from "../lib/types";
+import { decouper, ere, ERES, TOUTE_SA_VIE, type Repliques } from "../lib/repliques";
+import { lire, lisible, voixLocale, type Partie } from "./lecteur";
 
 const CATALOGUE: Ressource[] = [...exil, ...vie];
-const ANNEES = [1832, 1849, 1856, 1862, 1869, 1885];
-const MUET = "muet";
+/* La dernière époque ouvre tous les textes : elle se confond avec « Toute sa vie ». */
+const EPOQUES = [...ERES.slice(0, -1), TOUTE_SA_VIE];
+const FIN = TOUTE_SA_VIE.year_range[1];
+/* L'époque choisie ouvre tous les textes écrits jusqu'à sa dernière année. */
+const finEpoque = (annee: number) => (annee >= FIN ? FIN : ere(annee).year_range[1]);
+
+/* Ce que l'avatar dit à voix haute pour ce tour. Les réponses qui donnent un numéro d'aide ne se lisent pas. */
+function partition(tour: Tour | undefined, repliques: Repliques | null): Partie[] {
+  if (!repliques || (tour?.fixe && /\b3114\b/.test(tour.texte))) return [];
+  const texte = tour?.texte ?? ACCUEIL;
+  const entree = tour?.passage && repliques.entries.find((e) => e.passage_id === tour.passage!.id);
+  if (entree) return [...(entree.context_bridge.display_text === texte ? [entree.context_bridge] : decouper(texte)), ...entree.chunks];
+  const connue = repliques.avatar_lines.find((l) => l.chunks.map((c) => c.display_text).join(" ") === texte.replace(/\s*\n\s*/g, " "));
+  return connue?.chunks ?? decouper(texte);
+}
+
 const EVENEMENT = "hugo:question";
 
 /* Bouton d'une activité : il pose sa question dans la conversation de la page. */
@@ -28,8 +44,12 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
   const [tours, setTours] = useState<Tour[]>([]);
   const [attente, setAttente] = useState("");
   const [saisie, setSaisie] = useState("");
-  const [annee, setAnnee] = useState(1885);
-  const [prise, setPrise] = useState("");
+  const [annee, setAnnee] = useState(FIN);
+  const [repliques, setRepliques] = useState<Repliques | null>(null);
+  const [voix, setVoix] = useState<SpeechSynthesisVoice | null>(null);
+  /* Le visiteur a demandé la voix : les réponses suivantes se lisent d'elles-mêmes. */
+  const [haute, setHaute] = useState(false);
+  const [lecture, setLecture] = useState<{ tour: number; partie: number; ligne: string; visage: boolean } | null>(null);
   const [bouge, setBouge] = useState(false);
   const [copie, setCopie] = useState("");
   const section = useRef<HTMLElement>(null);
@@ -37,10 +57,11 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
   const boucle = useRef<HTMLVideoElement>(null);
   const parole = useRef<HTMLVideoElement>(null);
   const minuterie = useRef(0);
-  const silence = useRef(0);
+  const son = useRef<HTMLAudioElement>(null);
+  const enCours = useRef<AbortController | null>(null);
   const arret = useRef(false);
-  const etat = useRef({ tours, annee });
-  etat.current = { tours, annee };
+  const etat = useRef({ tours, annee, haute, voix, repliques });
+  etat.current = { tours, annee, haute, voix, repliques };
 
   /* La boucle d'écoute ne tourne qu'à l'écran, et jamais si le visiteur a demandé moins d'animations. */
   useEffect(() => {
@@ -48,17 +69,28 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
     if (!v) return;
     arret.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const vue = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) {
-        v.pause();
-        parole.current?.pause();
-      } else if (!arret.current) v.play().catch(() => {});
+      if (!e.isIntersecting) v.pause();
+      else if (!arret.current) v.play().catch(() => {});
     });
     vue.observe(v);
+    /* La voix s'arrête quand toute la conversation a quitté l'écran. */
+    const presence = new IntersectionObserver(([e]) => { if (!e.isIntersecting) taire(); });
+    if (section.current) presence.observe(section.current);
     return () => {
       vue.disconnect();
+      presence.disconnect();
       clearTimeout(minuterie.current);
-      clearTimeout(silence.current);
+      enCours.current?.abort();
     };
+  }, []);
+
+  useEffect(() => {
+    fetch("/media/repliques-hugo.json").then((r) => (r.ok ? r.json() : null)).then(setRepliques).catch(() => {});
+    if (typeof speechSynthesis === "undefined") return;
+    const choisir = () => setVoix(voixLocale());
+    choisir();
+    speechSynthesis.addEventListener("voiceschanged", choisir);
+    return () => speechSynthesis.removeEventListener("voiceschanged", choisir);
   }, []);
 
   useEffect(() => {
@@ -70,41 +102,40 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
   useEffect(() => {
     const recevoir = (e: Event) => {
       const { question, annee: a } = (e as CustomEvent<{ question: string; annee?: number }>).detail;
-      if (a) setAnnee(a);
+      if (a) setAnnee(finEpoque(a));
       section.current?.scrollIntoView({ behavior: arret.current ? "auto" : "smooth" });
-      poser(question, a);
+      poser(question, a && finEpoque(a));
     };
     addEventListener(EVENEMENT, recevoir);
     return () => removeEventListener(EVENEMENT, recevoir);
   });
 
-  function jouer(nom: string) {
-    const v = parole.current;
-    if (!v) return;
-    clearTimeout(silence.current);
-    v.muted = v.loop = false;
-    v.src = `/films/${nom}.mp4`;
-    setPrise(nom);
-    v.play().catch(() => setPrise(""));
-  }
-
-  /* Réponse écrite : le visage parle sans le son, le temps de la lire à peu près, puis revient à l'écoute. */
-  function remuer(texte: string) {
-    const v = parole.current;
-    if (!v || arret.current) return;
-    clearTimeout(silence.current);
-    v.muted = v.loop = true;
-    /* La parole commence à 0,5 s dans la prise d'accueil. */
-    v.src = `/films/${PRISES.accueil}.mp4#t=0.5`;
-    setPrise(MUET);
-    v.play().catch(() => setPrise(""));
-    silence.current = window.setTimeout(taire, Math.min(2500 + texte.length * 35, 9000));
+  /* tour vaut -1 pour le message d'accueil. */
+  async function dire(tour: number, parties: Partie[]) {
+    enCours.current?.abort();
+    const { voix: v } = etat.current;
+    if (!parole.current || !son.current || !lisible(parties, v)) return;
+    const c = (enCours.current = new AbortController());
+    /* Safari n'autorise la voix que si elle a été sollicitée pendant un clic. */
+    if (v && !speechSynthesis.speaking) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    try {
+      await lire(parties, { image: parole.current, son: son.current, voix: v, arret: c.signal, montrer: (e) => setLecture({ tour, ...e }) });
+    } catch {
+      /* Lecture refusée par le navigateur : le texte reste affiché. */
+    }
+    if (enCours.current === c) taire();
   }
 
   function taire() {
-    clearTimeout(silence.current);
-    parole.current?.pause();
-    setPrise("");
+    enCours.current?.abort();
+    enCours.current = null;
+    setLecture(null);
+  }
+
+  function ecouter() {
+    setHaute(true);
+    const i = etat.current.tours.length - 1;
+    dire(i, partition(etat.current.tours[i], repliques));
   }
 
   /* Rend null en cas de panne, de quota ou de réponse écartée : la conversation continue avec les textes. */
@@ -142,10 +173,8 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
       const tour = (libre && accord && !local.fixe && (await demander(question, en ?? a, precedents))) || local;
       setTours([...precedents, tour]);
       setAttente("");
-      const nom = tour.passage && PRISES[tour.passage.id];
-      if (nom) jouer(nom);
-      /* Pas de mise en scène sur les numéros d'aide. */
-      else if (!tour.fixe || tour.suites.length) remuer(tour.texte);
+      const e = etat.current;
+      if (e.haute) dire(precedents.length, partition(tour, e.repliques));
     }, 700);
   }
 
@@ -163,29 +192,44 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
     if (!v) return;
     arret.current = !v.paused;
     if (v.paused) v.play().catch(() => {});
-    else {
-      v.pause();
-      taire();
-    }
+    else v.pause();
+  }
+
+  /* Pendant la lecture, le segment prononcé ressort dans la citation. */
+  function suivre(passage: Passage, tour: number): ReactNode {
+    const chunks = lecture?.tour === tour && repliques?.entries.find((e) => e.passage_id === passage.id)?.chunks;
+    if (!chunks) return passage.texte;
+    const rang = lecture!.partie - (partition(tours[tour], repliques).length - chunks.length);
+    let fin = 0;
+    return chunks.map((c, k) => {
+      const debut = fin;
+      fin = passage.texte.indexOf(c.display_text, debut) + c.display_text.length;
+      return <span key={k} className={k === rang ? "dit" : "tu"}>{passage.texte.slice(debut, fin)}</span>;
+    });
   }
 
   const dernier = tours[tours.length - 1];
   const millesime = dernier?.ressource?.annee ?? dernier?.allerEn;
+  const aLire = partition(dernier, repliques);
+  const appareil = voix && aLire.some((p) => p.media.mode === "tts_over_idle" && !p.media.audio_url);
   const suites = (dernier ? dernier.suites : DEPART).filter((s) => !tours.some((t) => t.question === s));
 
   return (
     <section className="dialogue" id="dialogue" ref={section}>
       <div className="face">
         <video ref={boucle} src="/films/hugo-ecoute.mp4" poster="/films/hugo-ecoute.jpg" muted loop playsInline preload="metadata" aria-label="L’avatar de Victor Hugo écoute, face à vous" onPlay={() => setBouge(true)} onPause={() => setBouge(false)} />
-        <video ref={parole} className={prise ? "parle" : ""} playsInline preload="none" aria-label="L’avatar de Victor Hugo parle" onEnded={() => setPrise("")} />
+        <video ref={parole} className={lecture?.visage ? "parle" : ""} playsInline preload="none" aria-label="L’avatar de Victor Hugo parle" />
+        <audio ref={son} preload="none" />
         {millesime && <p className="millesime" aria-hidden="true" key={tours.length}>{millesime}</p>}
+        {lecture?.ligne && <p className="sous-titre" aria-hidden="true"><span>{lecture.ligne}</span></p>}
         <div className="regie">
-          {prise && prise !== MUET ? (
+          {lecture ? (
             <button type="button" className="bouton" onClick={taire}>Interrompre</button>
           ) : (
-            <button type="button" className="bouton" onClick={() => jouer(PRISES.accueil)}>Écouter Victor Hugo</button>
+            lisible(aLire, voix) && <button type="button" className="bouton" onClick={ecouter}>{dernier ? "Écouter cette réponse" : "Écouter Victor Hugo"}</button>
           )}
-          <button type="button" className="lien" onClick={basculer}>{bouge ? "Figer l’image" : "Animer l’image"}</button>
+          {haute && <button type="button" className="lien" onClick={() => { setHaute(false); taire(); }}>Couper la voix</button>}
+          {!lecture && <button type="button" className="lien" onClick={basculer}>{bouge ? "Figer l’image" : "Animer l’image"}</button>}
         </div>
       </div>
 
@@ -202,7 +246,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
                 <p className="avatar">{t.texte}</p>
                 {t.passage && t.ressource && (
                   <blockquote className={t.passage.texte.includes("\n") ? "vers" : undefined}>
-                    <p>{t.passage.texte}</p>
+                    <p>{suivre(t.passage, i)}</p>
                     <footer>
                       {t.ressource.titre}, {t.ressource.date}.{" "}
                       <a className="lien" href={t.ressource.source} target="_blank" rel="noreferrer">Lire la page complète</a>
@@ -223,7 +267,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
 
           <div className="suites">
             {dernier?.allerEn && (
-              <button type="button" onClick={() => { setAnnee(dernier.allerEn!); poser(dernier.question, dernier.allerEn); }}>
+              <button type="button" onClick={() => { const a = finEpoque(dernier.allerEn!); setAnnee(a); poser(dernier.question, a); }}>
                 Aller en {dernier.allerEn}
               </button>
             )}
@@ -251,10 +295,10 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
 
           <div className="outils">
             <label>
-              Lui parler en{" "}
+              Époque{" "}
               <select value={annee} onChange={(e) => setAnnee(Number(e.target.value))}>
-                {[...new Set([...ANNEES, annee])].sort().map((a) => (
-                  <option key={a} value={a}>{a === 1885 ? "1885, toute sa vie" : a}</option>
+                {EPOQUES.map((e) => (
+                  <option key={e.id} value={e.year_range[1]}>{e.label}</option>
                 ))}
               </select>
             </label>
@@ -271,6 +315,7 @@ export default function Dialogue({ children, libre = false }: { children: ReactN
             {accord
               ? "L’IA peut se tromper dans les autres phrases : vérifiez avec la source."
               : "Vos questions restent sur votre appareil."}
+            {haute && appareil && " Cette réponse est lue par la voix de synthèse de votre appareil."}
           </p>
         </div>
       </div>

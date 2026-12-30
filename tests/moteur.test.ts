@@ -1,7 +1,9 @@
 import { controler, masquer } from "../lib/hugo-libre.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { enLettres, souffler, type Repliques } from "../lib/repliques.ts";
 import { repondre } from "../lib/agent.ts";
 import { converser, DEPART, FILS, type Tour } from "../lib/hugo.ts";
 import {
@@ -164,4 +166,40 @@ test("la conversation libre est relue avant affichage", () => {
   assert.equal(masquer("En 1849 puis 1862"), "En 1849 puis 1862");
   assert.equal(dire("j'ai envie de mourir").fixe, true);
   assert.equal(dire("Quand es-tu né ?").fixe, undefined);
+});
+
+const repliques: Repliques = JSON.parse(readFileSync(new URL("../public/media/repliques-hugo.json", import.meta.url), "utf8"));
+const uni = (t: string) => t.replace(/\s+/g, " ").trim();
+
+test("les répliques sont à jour et fidèles au corpus", () => {
+  assert.equal(repliques.entries.length, vie.flatMap((r) => r.passages).length, "relancer npm run repliques");
+  for (const r of vie)
+    for (const p of r.passages) {
+      const e = repliques.entries.find((x) => x.passage_id === p.id)!;
+      assert.equal(uni(e.chunks.map((c) => c.display_text).join(" ")), uni(p.texte), p.id);
+      assert.equal(e.legal_traceability.text_sha256, createHash("sha256").update(p.texte).digest("hex"), p.id);
+      assert.equal(e.context_bridge.display_text, FILS[r.id].intro, p.id);
+      const ere = repliques.eras.find((x) => x.id === e.era_id)!;
+      assert.ok(e.year >= ere.year_range[0] && e.year <= ere.year_range[1], p.id);
+      for (const c of e.chunks) assert.ok(uni(c.display_text).split(" ").length <= 42, `${p.id} : segment trop long`);
+    }
+  for (const [id, f] of Object.entries(FILS)) {
+    const l = repliques.avatar_lines.find((x) => x.id === `contexte_${id}`)!;
+    assert.equal(l.chunks.map((c) => c.display_text).join(" "), uni(f.contexte), id);
+  }
+});
+
+test("le texte à dire est propre et suit les sous-titres", () => {
+  const segments = [...repliques.entries.flatMap((e) => [e.context_bridge, ...e.chunks]), ...repliques.avatar_lines.flatMap((l) => l.chunks)];
+  for (const s of segments) {
+    const lignes = souffler(s.spoken_text);
+    assert.equal(lignes.length, s.media.mode === "prerendered_lipsync" ? lignes.length : s.media.subtitles.length, s.display_text);
+    for (const l of lignes) assert.doesNotMatch(l.texte, /[0-9<>«»—–[\]]/, l.texte);
+    for (const [i, t] of s.media.subtitles.entries()) assert.ok(t.end > t.start && t.start >= (s.media.subtitles[i - 1]?.end ?? 0));
+    if (s.media.mode === "tts_over_idle") assert.equal(s.media.video_url, null);
+    for (const u of [s.media.video_url, s.media.audio_url]) if (u) assert.ok(existsSync(new URL(`../public${u}`, import.meta.url)), u);
+  }
+  assert.ok(!segments.some((s) => /3114|3018/.test(s.display_text)));
+  for (const [n, t] of [[71, "soixante et onze"], [80, "quatre-vingts"], [81, "quatre-vingt-un"], [1802, "mille huit cent deux"], [1885, "mille huit cent quatre-vingt-cinq"], [1900, "mille neuf cents"]] as const)
+    assert.equal(enLettres(n), t);
 });

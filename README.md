@@ -88,3 +88,18 @@ Le site s'ouvre sur http://localhost:3000.
 
 Vercel publie la branche `main` à chaque commit. Les autres branches reçoivent
 une adresse de prévisualisation.
+
+## La voix de l'avatar de Victor Hugo
+
+`public/media/repliques-hugo.json` décrit chaque réponse : époque, phrase de liaison, segments, texte affiché
+(`display_text`), texte à prononcer (`spoken_text`, SSML), sous-titres et droits. Il est produit à partir du corpus
+par `npm run repliques` : ne pas le modifier à la main.
+
+Pour ajouter un enregistrement, déposer le fichier puis relancer la commande :
+
+- `public/media/clips/<id>_c1.mp4` : clip filmé, joué plein cadre avec ses sous-titres ;
+- `public/media/audio/<id>_c1.mp3` : voix seule, jouée sur la boucle d'écoute, lèvres closes ;
+- `<id>` est celui de l'entrée, sans son numéro et suivi de `_intro` pour la phrase de liaison.
+
+Sans enregistrement, la voix française de l'appareil du visiteur lit `spoken_text`. Si l'appareil n'en a pas,
+la réponse reste écrite.

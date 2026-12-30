@@ -146,6 +146,10 @@
   .face video + video.parle { opacity: 1; }
   .face::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(#0b0c0b00, #0b0c0b); pointer-events: none; }
   .face .millesime { animation: venir 0.9s both; pointer-events: none; font-size: 34vw; bottom: 6%; }
+  .sous-titre { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 80px; text-align: center; font-size: 16px; line-height: 1.6; pointer-events: none; }
+  .sous-titre span { background: #0b0c0bd9; padding: 4px 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .tour blockquote .tu, .tour blockquote .dit { transition: opacity 0.4s; }
+  .tour blockquote .tu { opacity: 0.62; }
   .regie { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 14px; }
   .regie button { cursor: pointer; }
   .echange { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 22px 40px; }
@@ -181,6 +185,7 @@
     .face::after { inset: 0; background: linear-gradient(90deg, #0b0c0b, #0b0c0b00 26%), linear-gradient(#0b0c0b00 70%, #0b0c0bcc); }
     .face .millesime { font-size: clamp(200px, 23vw, 400px); bottom: 15%; right: 3vw; }
     .regie { left: auto; right: max(28px, (100vw - 1240px) / 2); bottom: 28px; }
+    .sous-titre { left: 24%; right: max(28px, (100vw - 1240px) / 2); bottom: 104px; font-size: 20px; }
     .echange { width: 50%; height: clamp(600px, 100vh - 73px, 940px); grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; padding-block: 28px 22px; }
     .fil { max-height: none; }
     .activites li { grid-template-columns: 1fr 1.4fr; gap: 48px; }
