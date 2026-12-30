@@ -25,9 +25,9 @@ export default async function RubriquePage({ params }: Props) {
   if (!r) notFound();
   return (
     <section className="bloc">
-      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(fil(["Actu Tech", "/actu-tech"], [r.nom, `/actu-tech/rubrique/${r.slug}`]))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees(fil(["Raccord", "/actu-tech"], [r.nom, `/actu-tech/rubrique/${r.slug}`]))} />
       <div className="cadre">
-        <p className="date">Actu Tech</p>
+        <p className="date">Raccord</p>
         <h1 className="t1 mt-3">{r.nom}</h1>
         <p className="chapo mt-6">{r.texte}</p>
         <Rubriques active={r.slug} />

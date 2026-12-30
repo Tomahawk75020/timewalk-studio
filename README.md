@@ -26,7 +26,7 @@ déposés à la racine du dépôt, le site ne peut pas être construit.
   l’ordre de `lib/collection.ts` (5 colonnes sur 5 rangs), à refaire si une figure change de place
 - `components/Eventail.tsx` : les métiers en panneaux inclinés
 - `lib/annonces.ts` : les annonces, une page par entrée ; images dans `public/annonces`
-- `lib/actu.ts` : les articles d’Actu Tech, les rubriques et la une (`EN_UNE`) ;
+- `lib/actu.ts` : les articles de Raccord, le journal (adresse `/actu-tech`), les rubriques et la une (`EN_UNE`) ;
   images de partage dans `public/actu-tech`, une par article, avec son titre
 - `lib/motifs.ts` : le dessin de chaque article et de chaque projet, classé par
   adresse. Un article sans dessin reçoit celui de sa rubrique

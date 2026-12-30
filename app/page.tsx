@@ -127,7 +127,10 @@ export default function HomePage() {
       <section className="bloc" aria-labelledby="t-actu">
         <div className="cadre">
           <div className="tete">
-            <h2 id="t-actu" className="t1">Actu Tech</h2>
+            <div>
+              <h2 id="t-actu" className="t1">Raccord</h2>
+              <p className="mt-3">L’actualité de l’image, de l’IA et des expériences immersives</p>
+            </div>
             <Link href="/actu-tech" className="lien">Lire les {FICHES.length} articles</Link>
           </div>
           <Une fiches={UNE} />

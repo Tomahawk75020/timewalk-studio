@@ -47,8 +47,8 @@ export default async function ArticlePage({ params }: Props) {
   };
   return (
     <article className="article bloc">
-      <script type="application/ld+json" dangerouslySetInnerHTML={donnees([article, fil(["Actu Tech", "/actu-tech"], [r.nom, `/actu-tech/rubrique/${r.slug}`], [a.titre, `/actu-tech/${slug}`])])} />
-      <p className="date"><Link href="/actu-tech" className="lien">Actu Tech</Link>, <Link href={`/actu-tech/rubrique/${r.slug}`} className="lien">{r.nom}</Link></p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={donnees([article, fil(["Raccord", "/actu-tech"], [r.nom, `/actu-tech/rubrique/${r.slug}`], [a.titre, `/actu-tech/${slug}`])])} />
+      <p className="date"><Link href="/actu-tech" className="lien">Raccord</Link>, <Link href={`/actu-tech/rubrique/${r.slug}`} className="lien">{r.nom}</Link></p>
       <h1 className="t1 mt-5">{a.titre}</h1>
       <p className="petit mt-5">{actualite(a)}. Article rédigé le <time dateTime={le}>{jour(le)}</time>.</p>
       <figure className="repere mt-10">

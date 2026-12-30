@@ -1,4 +1,4 @@
-/* Actu Tech. Ajouter un article : copier un bloc, changer le slug, citer ses sources.
+/* Raccord, le journal de Timewalk (adresse : /actu-tech). Ajouter un article : copier un bloc, changer le slug, citer ses sources.
    Chaque fait daté doit renvoyer à une source de la liste. */
 
 export type Bloc = { h: string } | { p: string };

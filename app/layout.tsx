@@ -72,7 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <li><Link className="lien" href="/demonstrateur">Parler avec Victor Hugo</Link></li>
               <li><Link className="lien" href="/lyceens">Espace Lycéens</Link></li>
               <li><Link className="lien" href="/droit-et-data">Droits et sources</Link></li>
-              <li><Link className="lien" href="/actu-tech">Actu Tech</Link></li>
+              <li><Link className="lien" href="/actu-tech">Raccord</Link></li>
               <li><Link className="lien" href="/innovation">Innovation</Link></li>
               <li><Link className="lien" href="/annonces">Annonces</Link></li>
               <li><Link className="lien" href="/contact">Nous écrire</Link></li>

@@ -7,7 +7,7 @@ import Visuel from "../../components/Visuel";
 import { FICHES, UNE } from "../../lib/actu";
 import { fiche } from "../../lib/seo";
 
-export const metadata: Metadata = fiche("/actu-tech", "Actu Tech : IA, cinéma et expériences immersives",
+export const metadata: Metadata = fiche("/actu-tech", "Raccord, l’actualité de l’image et de l’IA",
   "L’actualité des expériences immersives culturelles, du cinéma numérique, des avatars et du droit de l’IA. Chaque article cite ses sources.");
 
 const moisDe = (d: string) =>
@@ -20,10 +20,9 @@ export default function ActuTechPage() {
   return (
     <section className="bloc">
       <div className="cadre">
-        <h1 className="t1">Actu Tech</h1>
+        <h1 className="t1">Raccord</h1>
         <p className="chapo mt-6">
-          Expériences immersives, cinéma numérique, avatars, droit de l’IA et
-          rémunération des artistes. Chaque article cite ses sources.
+          L’actualité de l’image, de l’IA et des expériences immersives
         </p>
         <Rubriques />
         <div className="manchette mt-12">
@@ -42,9 +41,10 @@ export default function ActuTechPage() {
           </section>
         ))}
         <div className="mt-20">
-          <h2 className="t2">Suivre Actu Tech</h2>
+          <h2 className="t2">Suivre Raccord</h2>
           <p className="mt-4">
-            Les nouveaux articles sont annoncés sur nos pages. Ils arrivent aussi
+            Raccord est le journal de Timewalk. Chaque article cite ses sources. Les
+            nouveaux sont annoncés sur nos pages. Ils arrivent aussi
             par le <a href="/feed.xml" className="lien">flux RSS</a>.
           </p>
           <Reseaux className="mt-6" />

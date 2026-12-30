@@ -5,7 +5,7 @@ import { useDefilement } from "./defilement";
 import Visuel from "./Visuel";
 import type { Fiche } from "../lib/actu";
 
-/** Les derniers articles d'Actu Tech, qui se relaient à l'accueil. */
+/** Les derniers articles de Raccord, qui se relaient à l'accueil. */
 export default function Une({ fiches }: { fiches: Fiche[] }) {
   const { i, marche, aller, basculer } = useDefilement(fiches.length, 6500);
   const a = fiches[i];

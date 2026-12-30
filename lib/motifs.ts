@@ -1,4 +1,4 @@
-/* Dessins des articles d'Actu Tech, dans un cadre de 800 sur 500.
+/* Dessins des articles de Raccord, dans un cadre de 800 sur 500.
    Un article sans dessin à son nom reçoit celui de sa rubrique, puis l'onde par défaut. */
 const L = "#c8a96a";
 const P = "#f5f3ee";

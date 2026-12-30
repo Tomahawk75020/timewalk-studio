@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 const net = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const jour = (d: string) => new Date(`${d}T08:00:00Z`).toUTCString();
 
-/* Flux RSS : les articles d'Actu Tech, puis les annonces. */
+/* Flux RSS : les articles d'Raccord, puis les annonces. */
 export function GET() {
   const entrees = [
     ...ARTICLES.map((a) => ({ titre: a.titre, texte: a.chapo, url: `${SITE}/actu-tech/${a.slug}`, date: redige(a), rubrique: a.secteur })),
@@ -15,7 +15,7 @@ export function GET() {
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>Timewalk, Actu Tech et annonces</title>
+<title>Raccord, le journal de Timewalk</title>
 <link>${SITE}</link>
 <description>L’actualité de l’IA, des expériences immersives et du cinéma numérique, avec ses sources, et les annonces du studio.</description>
 <language>fr</language>
