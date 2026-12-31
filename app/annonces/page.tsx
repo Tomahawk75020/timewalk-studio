@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CartesAnnonces from "../../components/CartesAnnonces";
+import ListeAnnonces from "../../components/ListeAnnonces";
 import Reseaux from "../../components/Reseaux";
 import Tokens from "../../components/Tokens";
 import { ANNONCES } from "../../lib/annonces";
@@ -14,12 +14,12 @@ export default function AnnoncesPage() {
       <section className="bloc">
         <div className="cadre">
           <h1 className="t1">Annonces</h1>
-          <p className="chapo mt-6 mb-16">
+          <p className="chapo mt-6 mb-12">
             Un stage est ouvert au Studio Ferber. Nous cherchons aussi des
             historiens, des enseignants, des juristes, des artistes et des
             développeurs pour préparer la collection.
           </p>
-          <CartesAnnonces liste={ANNONCES} une />
+          <ListeAnnonces />
         </div>
       </section>
       <Tokens />

@@ -1,5 +1,8 @@
 /* Annonces publiées sous /annonces. Une annonce = une page, une image et une image de partage
    (public/annonces/<slug>.jpg et <slug>-partage.jpg). L'ordre est celui de la rubrique. */
+export const PUBLICS = ["Étudiants", "Enseignement et recherche", "Image, son et 3D", "Droit et patrimoine", "Technologie"] as const;
+export type Public = (typeof PUBLICS)[number];
+
 export type Annonce = {
   slug: string;
   /** Libellé du formulaire de contact. */
@@ -10,6 +13,8 @@ export type Annonce = {
   alt: string;
   /** Mention obligatoire quand l'image a été créée ou retouchée avec l'IA. */
   mention?: string;
+  /** Publics concernés, pour le tri de la rubrique. */
+  pour: Public[];
   faits: [string, string][];
   corps: { h: string; p?: string; l?: string[] }[];
   /** Lien d'action, le formulaire « Répondre à une annonce » par défaut. */
@@ -24,11 +29,13 @@ const TOKENS = "En tokens, selon la part fixée par contrat";
 export const ANNONCES: Annonce[] = [
   {
     slug: STAGE,
-    court: "Stage, avatars 2D et production IA",
-    titre: "Stage : création d’avatars 2D et production IA (H/F)",
+    pour: ["Étudiants", "Image, son et 3D"],
+    court: "Stage, audiovisuel, avatars et immersion",
+    titre: "Stage : création audiovisuelle, avatars 2D-3D et immersion (H/F)",
     etat: "Dès janvier 2027",
-    chapo: "Nous cherchons un ou une stagiaire pour fabriquer nos premiers avatars de figures historiques, du portrait de départ aux séquences prêtes pour le web.",
-    alt: "Le portrait photographique de Victor Hugo, dont la moitié droite se transforme en points",
+    chapo: "D’un côté, des films. De l’autre, des personnages en 2D et en 3D et des expériences immersives. Nous cherchons un ou une stagiaire qui a envie de toucher aux deux, au Studio Ferber.",
+    alt: "Un buste de Victor Hugo en points de lumière, dans une pièce virtuelle quadrillée",
+    mention: "Image réalisée avec l’IA.",
     faits: [
       ["Contrat", "Stage conventionné, de 2 à 6 mois selon le profil"],
       ["Démarrage", "Dès que possible, en janvier 2027"],
@@ -37,25 +44,32 @@ export const ANNONCES: Annonce[] = [
     ],
     corps: [
       { h: "Le studio", p: "Timewalk Studio est un studio de création IA installé au Studio Ferber. Nous préparons vingt-trois avatars de figures historiques, chacun appuyé sur des textes identifiés du domaine public. La production commence avec Victor Hugo." },
-      { h: "Vos missions", l: [
-        "Créer les portraits de départ, à partir de documents d’époque : lumière en clair-obscur, cadrage en buste, costumes et décors justes.",
-        "Animer ces portraits : boucles d’écoute, prises de parole synchronisées, transitions.",
-        "Préparer les ambiances sonores, intégrer les voix et monter des vidéos courtes pour le site, LinkedIn et nos partenaires.",
-        "Exporter des fichiers légers pour le web, suivre la charte graphique et noter la source de chaque élément.",
+      { h: "Création et production audiovisuelle", p: "Vous suivez un film de l’idée au montage : sujets sur le patrimoine, vidéos courtes pour le site, LinkedIn et nos partenaires.", l: [
+        "Chercher une direction artistique, écrire et découper une séquence.",
+        "Générer des images et des plans avec l’IA : lumière, cadre, costumes et décors justes.",
+        "Préparer les ambiances sonores, intégrer les voix et monter.",
+        "Livrer des fichiers propres et noter la source de chaque élément.",
+      ] },
+      { h: "Avatars 2D-3D et expériences immersives", p: "Vous donnez un visage, des gestes et un espace à des figures historiques. La production commence avec Victor Hugo.", l: [
+        "Créer les portraits de départ à partir de documents d’époque.",
+        "Animer les personnages en 2D : boucles d’écoute, parole synchronisée, transitions.",
+        "Participer au passage à la 3D : volumes, textures, mouvements.",
+        "Essayer des mises en scène pour la réalité virtuelle et l’hologramme.",
       ] },
       { h: "Votre profil", l: [
-        "Vous suivez une formation en animation, design graphique, cinéma, audiovisuel, multimédia ou création numérique, de bac+2 à bac+5.",
-        "Vous aimez l’image soignée, le cinéma et le patrimoine.",
-        "Vous utilisez déjà des outils d’IA générative, ou vous voulez les apprendre. Nous travaillons avec les outils de Google et un logiciel de montage comme Premiere, DaVinci Resolve ou After Effects.",
+        "Vous suivez une formation en cinéma, audiovisuel, animation, 3D, design graphique, multimédia ou création numérique, de bac+2 à bac+5.",
+        "Vous êtes plus à l’aise d’un côté que de l’autre ? Dites-le-nous, nous partirons de vos points forts.",
+        "Vous utilisez déjà des outils d’IA générative, ou vous voulez les apprendre.",
         "Vous savez suivre un brief et documenter vos sources.",
-        "Des notions de prompt, d’intégration web ou de son sont un plus.",
+        "Des notions de 3D, de prompt, d’intégration web ou de son sont un plus.",
       ] },
-      { h: "Ce que vous trouverez ici", p: "Des licences professionnelles pour expérimenter, des réalisations mises en ligne pendant le stage et une équipe où se croisent la création, la technique et le droit d’auteur." },
+      { h: "Ce que vous trouverez ici", p: "Des licences professionnelles pour expérimenter, des réalisations mises en ligne pendant le stage et une équipe où se croisent la création, la technique et le droit d’auteur. Nous travaillons avec les outils de Google et un logiciel de montage comme Premiere, DaVinci Resolve ou After Effects." },
       { h: "Pour postuler", p: "Envoyez un lien vers votre portfolio ou votre showreel, un lien vers votre CV et quelques lignes sur vous. Des essais réalisés avec l’IA conviennent aussi." },
     ],
   },
   {
     slug: "co-editeurs-sources",
+    pour: ["Enseignement et recherche", "Droit et patrimoine"],
     court: "Co-éditeurs et chercheurs de sources",
     titre: "Appel aux co-éditeurs et aux chercheurs de sources",
     etat: "Ouvert en continu",
@@ -82,6 +96,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "lycees-enseignants",
+    pour: ["Enseignement et recherche"],
     court: "Classes pilotes, Espace Lycéens",
     titre: "Des classes pilotes pour l’Espace Lycéens",
     etat: "À partir de janvier 2027",
@@ -104,6 +119,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "droits-et-tokens",
+    pour: ["Droit et patrimoine"],
     court: "Juristes, ayants droit et institutions",
     titre: "Appel aux juristes, aux ayants droit et aux institutions",
     etat: "Chantier ouvert",
@@ -125,6 +141,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "createurs-studio-ferber",
+    pour: ["Image, son et 3D"],
     court: "Créateurs, voix et techniciens au Studio Ferber",
     titre: "Image, voix et cinéma : créer au Studio Ferber",
     etat: "À partir de janvier 2027",
@@ -144,6 +161,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "recherche-europe",
+    pour: ["Enseignement et recherche", "Technologie"],
     court: "Partenaires de recherche européens",
     titre: "Appel aux partenaires de recherche européens",
     etat: "Priorité du premier trimestre 2027",
@@ -165,6 +183,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "formateurs-academy",
+    pour: ["Enseignement et recherche", "Image, son et 3D", "Droit et patrimoine"],
     court: "Formateurs de la Timewalk Academy",
     titre: "La Timewalk Academy cherche ses intervenants",
     etat: "Ouvert en continu",
@@ -189,6 +208,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "briques-technologiques",
+    pour: ["Technologie"],
     court: "Briques, modèles et infrastructures",
     titre: "Appel à briques technologiques",
     etat: "Ouvert en continu",
@@ -208,6 +228,7 @@ export const ANNONCES: Annonce[] = [
   },
   {
     slug: "historiens-ayants-droit",
+    pour: ["Enseignement et recherche", "Droit et patrimoine"],
     court: "Historiens référents et ayants droit",
     titre: "Appel aux historiens et aux ayants droit des 23 figures",
     etat: "Ouvert en continu",
